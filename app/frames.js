@@ -35,12 +35,14 @@
     { id: 'h3', n: '列印申請單，送到後台', k: 'b', set: async a => { await form(a, a.P); await t(a.P, '#agree'); await t(a.P, '#submit'); await a.P.until('has', { sel: '#pgo' }); await a.nav('pending'); }, to: [['h4', 'O', '[data-conv]', '立即借出', '']], notes: [
       ['L', 'P', '.page,#parea', '', '列印申請單', '送出後會出現可以列印的申請單，請老師或單位簽章。'],
       ['R', 'O', 'tr', '陳大文', '馬上出現在後台', '紙本期限內會先保留器材，別人訂不到；逾期沒交紙本會自動取消。'],
-      ['R', 'O', '[data-conv]', '立即借出', '立即借出', '人已經在現場時用，會直接打開取件畫面。', 'h4'],
+      ['R', 'O', '[data-conv]', '立即借出', '立即借出', '人已經在現場時用，會直接打開取件畫面。台數不夠時會先提醒。', 'h4'],
       ['R', 'O', '[data-mode="book"]', '', '通過預約', '還沒到借用日時用，先建立預訂，來取件時再借出。']] },
     { id: 'h4', n: '取件：依編號點交', k: 'o', pre: s => s.adm('admPendingConvert', s.call('pubSubmit', FORM).id, false).id, set: open, to: [['h5', 'O', '#dopick', '', '']], notes: [
       ['L', 'O', '[data-unit]', '', '選實際借出的編號', '系統會先勾好；要換一台就改勾別的編號。'],
       ['L', 'O', '.accs', '', '附帶配件', '一起點交的配件都列出來，沒有給的就取消勾選。'],
       ['L', 'O', '.exq', '', '加借配件', '延長線、電池等額外借出的東西，按一下就加入。', async a => { await a.O.click('[data-exq]', '延長線'); }, '加借延長線'],
+      ['R', 'O', '#cancel', '', '修改、取消預訂', '還沒取件都能改器材和日期。取消後可以按「復原」，之後也能「恢復預訂」。', async a => { await a.O.click('#cancel'); await a.idle(); }, '示範取消'],
+      ['R', 'O', '#pdep', '', '抵押證件', '有收證件就選「有」，歸還時會提醒要還給對方。'],
       ['R', 'O', '#signed', '', '確認紙本簽章', '沒有勾選就不能借出。', async a => { await a.O.cur('#signed', { check: true }); }, '勾選'],
       ['R', 'O', '#dopick', '', '確認借出', '記錄時間和借出同仁，15 分鐘內可以復原。', 'h5', '', async a => { await a.O.cur('#signed', { check: true }); }]] },
     { id: 'h5', n: '歸還：逐台點收', k: 'o', pre: s => { const id = s.adm('admPendingConvert', s.call('pubSubmit', FORM).id, false).id, l = s.adm('admLoan', id), pick = ['B6', 'B9'].map(c => { const u = l.units.find(x => x.c === c && x.state === '可借' && !x.out && !x.held); return { u: u.u, acc: (l.itemInfo[c].acc || []) }; }); s.adm('admPickup', id, { units: pick, deposit: '有', extras: [{ n: '延長線', q: 1 }] }); return id; }, set: open, to: [['h6', 'O', '#doret', '', '']], notes: [
@@ -48,12 +50,13 @@
       ['L', 'O', '[data-raccw]', '', '配件逐項核對', '少了配件就取消勾選，會自動寫進紀錄。'],
       ['L', 'O', '.exret', '', '加借配件', '選「已歸還」「還沒還」或「遺失/損壞」。'],
       ['R', 'O', 'input[value="bad"]', '', '標記異常', '要填說明；完成後這台會自動變成「維修中」，暫停借出。', async a => { await a.O.click('input[value="bad"]'); await a.O.type('[data-note]', '鏡頭蓋遺失'); }, '示範標記異常'],
+      ['R', 'O', '#rdep', '', '證件已歸還', '有收抵押證件才會出現。還沒還給對方，就取消勾選。'],
       ['R', 'O', '#doret', '', '完成點收', '記錄歸還時間和收件同仁。', 'h6']] },
     { id: 'h6', n: '結案，紀錄都留著', k: 'o', pre: s => { const f = window.FRAMES.find(x => x.id === 'h5'), id = f.pre(s), l = s.adm('admLoan', id); s.adm('admReturn', id, { items: l.outs.map(o => ({ u: o.u, ok: true, note: '', acc: o.acc })), extras: [{ n: '延長線', q: 1, ok: true }], date: '2026-12-22', time: '14:30', returner: '', tel: '', depositBack: true }); return id; }, set: open, notes: [
       ['L', 'O', '.info', '', '誰借、誰收', '借用資料、借出和收件的人、時間都在。'],
       ['L', 'O', 'table.t', '', '器材明細', '每一台的編號、配件和歸還狀況。'],
       ['R', 'O', '#reprint', '', '重印申請單', '需要紙本時，隨時可以再印。'],
-      ['R', 'O', '#einfo', '', '修改資料', '借用人資料或日期填錯，事後也能改。', async a => { await a.O.click('#einfo'); }, '打開看看'],
+      ['R', 'O', '#einfo', '', '修改資料', '資料填錯，或對方要延後歸還，都從這裡改。', async a => { await a.O.click('#einfo'); }, '打開看看'],
       ['R', 'O', '#ldel', '', '刪除', '只有最高管理員看得到。']] },
 
     // ---------- 申請頁 ----------
@@ -69,7 +72,7 @@
       ['R', 'O', '.tip', '', '使用教學', '影片、文件或網站，由後台設定。'],
       ['R', 'O', '.rel', '', '常一起借', '提醒需要搭配的器材，例如相機配腳架。']] },
     { id: 'n3', n: '填寫借用申請', k: 'o', pub: 1, set: async a => { await form(a, a.O); }, to: [['n4', 'O', '#submit', '', '']], notes: [
-      ['L', 'O', '[data-cq]', '', '調整數量', '可借數量會跟著日期重新計算。'],
+      ['L', 'O', '[data-cq]', '', '調整數量', '不借的按「×」，或勾選多項一次刪除。'],
       ['L', 'O', '#f_dept_b', '', '選申請單位', '輸入簡稱也能找到，例如「影傳系」。', async a => { await a.O.click('#f_dept_b'); await a.O.type('#dpq', '日文系'); }, '示範搜尋'],
       ['R', 'O', '#f_isext', '', '校內分機', '勾選後只要填 4 碼。'],
       ['R', 'O', '#submit', '', '送出並列印', '同一支電話每小時最多送出 5 次；重複的申請會先提醒。', 'n4', '', async a => { await a.O.cur('#agree', { check: true }); }]] },
@@ -79,18 +82,19 @@
       ['R', 'O', '#pback', '', '返回', '送出後 6 小時內，要改內容可以把申請抽回來重填。']] },
     { id: 'n5', n: '找回、重印申請單', k: 'o', pub: 1, pre: s => s.call('pubSubmit', FORM).id, set: async a => { await t(a.O, '[data-act="reprint"]'); await a.O.until('has', { sel: '#rf_n' }); await v(a.O, '#rf_n', FORM.name); await v(a.O, '#rf_p', FORM.phone); }, notes: [
       ['L', 'O', '#rf_n', '', '姓名和電話', '要和申請時填的一樣，才找得到。'],
-      ['R', 'O', '.modal .acts .btn.pri,.modal .acts .btn.dark', '', '找申請單', '還沒處理的申請都會列出來，可以一次選多張一起印。', async a => { await ok(a); await a.idle(); }, '找找看']] },
+      ['R', 'O', '.modal .acts .btn.pri,.modal .acts .btn.dark', '', '找回申請單', '還沒處理的申請都會列出來。有好幾張時選一張印，印完再選下一張。', async a => { await ok(a); await a.idle(); }, '找找看']] },
     { id: 'n6', n: '使用教學', k: 'o', pub: 1, set: async a => { await t(a.O, '[data-go="tips"]'); await a.idle(); }, notes: [
       ['L', 'O', '.tip', '', '所有器材的教學', '依器材排好，借之前就能先看。'],
       ['R', 'O', '.nxhd [data-menu="guide"]', '', '從「借用說明」進來', '辦法、教學、重印申請單都在同一個選單。', async a => { await a.O.click('[data-menu="guide"]'); }, '打開選單']] },
     { id: 'n7', n: '手機版、深色模式', k: 'p', ls: { themePref: '深色' }, notes: [
       ['L', 'P', '.nxhd', '', '手機也能申請', '畫面會自動調整，不用安裝。'],
-      ['R', 'P', '.nc.card', '', '深色模式', '可以跟著手機設定，也可以自己切換。']] },
+      ['R', 'P', '.nc.card', '', '深色模式', '勾「跟隨裝置」就跟著手機，也可以自己切換。']] },
 
     // ---------- 後台：每天處理 ----------
     { id: 'a1', n: '借用總清單', k: 'o', set: into('.lhead'), to: [['a2', 'O', '[data-nav="book"]', '', '']], notes: [
       ['L', 'O', '.chips', '', '依狀態看', '未提領、未歸還、異常分開看，數字就是筆數。', async a => { await a.O.click('[data-st="未歸還"]'); }, '只看未歸還'],
       ['L', 'O', '#lq', '', '搜尋', '單號、姓名、單位、器材或編號都可以。', async a => { await a.O.type('#lq', 'B6'); await sleep(500); }, '找 B6'],
+      ['L', 'O', '#lhow', '', '篩選、排序', '依期間、類別、建立方式、單位篩選；點欄位標題可以排序。', async a => { await a.O.click('[data-sort="start"]'); }, '依借用日排序'],
       ['R', 'O', '#exall', '', '匯出', '把目前篩選的結果存成 Excel 能開的檔案，內含個資，請小心保管。'],
       ['R', 'O', '[data-sel]', '', '勾選多筆', '可以一起匯出或取消預訂。', async a => { await a.O.click('[data-sel]'); }, '勾選一筆'],
       ['R', 'O', '#lold', '', '更早的紀錄', '平常只列近 6 個月和沒結案的，需要時再載入。']] },
@@ -128,16 +132,16 @@
     { id: 'g1', n: '器材管理', k: 'o', set: async a => { await nav('items', '#ilist')(a); await t(a.O, '[data-pick="B6"]'); await a.O.until('has', { sel: '#e_name' }); await a.idle(); }, notes: [
       ['L', 'O', '#inew', '', '新增器材', '代號儲存後就固定，其他欄位隨時可以改。'],
       ['L', 'O', '#ilist', '', '選一項器材', '左邊選，右邊改。'],
-      ['R', 'O', '#ishelf', '', '下架', '申請頁不再顯示，紀錄都保留。借過的器材不能刪除，請用下架。'],
+      ['R', 'O', '#ishelf', '', '下架', '申請頁不再顯示，紀錄都保留，隨時可以「重新上架」。借過的器材不能刪除。'],
       ['R', 'O', '#accrows', '', '附帶配件', '寫上名稱和數量，借出、歸還時會逐項核對。'],
       ['R', 'O', '#isave', '', '儲存', '改完一定要按；沒存就離開會提醒你。']] },
     { id: 'g2', n: '照片和教學', k: 'o', set: async a => { await nav('items', '#ilist')(a); await t(a.O, '[data-pick="B8"]'); await a.O.until('has', { sel: '#pgal img' }); await a.idle(); await a.O.ev('into', { sel: '#pgal', block: 'center' }); }, notes: [
-      ['L', 'O', '#pgal', '', '多張照片', '第一張是封面，可以調順序、換封面、刪除。'],
+      ['L', 'O', '#pgal', '', '多張照片', '可以一次選好幾張。第一張是封面，可以換封面或刪除。'],
       ['L', 'O', '[data-pmv]:not([disabled])', '', '調整順序', '按箭頭移動，會自動儲存。', async a => { await a.O.click('[data-pmv]:not([disabled])'); await a.idle(); }, '換一下順序'],
       ['R', 'O', '#tpanel', '', '教學連結', '貼 YouTube、Google 雲端或網站連結，可以先隱藏。文件要設成「知道連結的任何人都能檢視」。']] },
     { id: 'g3', n: '每一台的資料', k: 'o', set: async a => { await nav('items', '#ilist')(a); await t(a.O, '[data-pick="B6"]'); await a.O.until('has', { sel: '[data-uedit]' }); await a.idle(); await a.O.ev('into', { sel: '#uadd', block: 'start' }); }, notes: [
       ['L', 'O', '#ugrid', '', '像試算表一樣改', '廠牌、型號、財產編號、位置、狀態可以直接改，再按「儲存變更」。'],
-      ['L', 'O', '[data-gsel]', '', '勾選多台', '一次改狀態或存放位置。', async a => { await a.O.click('[data-gsel]'); }, '勾選一台'],
+      ['L', 'O', '[data-gsel]', '', '勾選多台', '一次改狀態或存放位置。建錯的可以刪除，有借用紀錄的不能刪。', async a => { await a.O.click('[data-gsel]'); }, '勾選一台'],
       ['R', 'O', '#uadd', '', '新增一台', '編號會自動往下接。'],
       ['R', 'O', '[data-uedit]', '', '編輯', '備註和維修紀錄寫在這裡。', async a => { await a.O.click('[data-uedit]'); }, '打開看看']] },
     { id: 'g4', n: '批次上架、下架', k: 'o', set: async a => { await nav('items', '#many')(a); await t(a.O, '#many'); await t(a.O, '[data-isel="C1"]'); await t(a.O, '[data-isel="C2"]'); await a.idle(); }, notes: [
@@ -151,7 +155,7 @@
       ['R', 'O', '#ugrid', '', '現場改狀態', '改完按「儲存變更」。借出中的要歸還後才能改。']] },
     { id: 'g6', n: '統計報表', k: 'o', set: nav('stats', '#sbody svg,#sbody table'), notes: [
       ['L', 'O', '#sk', '', '選期間', '學期、月份或自己選日期。'],
-      ['L', 'O', '#sbody .kpis,#sbody section', '', '重點數字', '借用單、借出件次、平均天數、異常。'],
+      ['L', 'O', '#sbody .kpis,#sbody section', '', '重點數字', '借用單、借出件次、平均天數、異常。往下還有每月長條圖、器材和單位排行。'],
       ['R', 'O', '[data-cmp]', '', '和之前比', '對比上一期或去年同期。', async a => { await a.O.click('[data-cmp]:nth-of-type(2)'); await a.idle(); }, '換一種比較'],
       ['R', 'O', '#sprint', '', '列印報告', '也可以下載成 Excel 能開的檔案。']] },
     { id: 'g7', n: '使用率與報告摘要', k: 'o', set: async a => { await nav('stats', '#stext')(a); await a.O.ev('into', { sel: '#sbody h2', text: '器材使用率', block: 'start' }); }, notes: [
@@ -161,7 +165,7 @@
     // ---------- 公告、規則與設定 ----------
     { id: 's1', n: '公告', k: 'o', set: nav('news', '#nadd'), notes: [
       ['L', 'O', '#nadd', '', '新增公告', '可以設開始和結束日期，到期自動不顯示。', async a => { await a.O.click('#nadd'); }, '打開看看'],
-      ['R', 'O', '[data-ned]', '', '編輯', '「跳出」會在打開申請頁時顯示；「置頂」排在最前面。']] },
+      ['R', 'O', '[data-ned]', '', '編輯', '「跳出」會在打開申請頁時顯示，對方可以按「今天不再顯示」；「置頂」固定在最上方。']] },
     { id: 's2', n: '辦法章程', k: 'o', set: nav('rules', '#rfile,#r_x'), notes: [
       ['L', 'O', '#redit', '', '換成新版本', '上傳 Word（.docx）或文字檔，也可以直接改文字。PDF 請先另存成 .docx。'],
       ['R', 'O', '#rprev', '', '先預覽', '確認排版沒問題，再按「更換成這一版」。'],
@@ -169,6 +173,7 @@
     { id: 's3', n: '帳號與權限', k: 'o', set: nav('users', '#psave'), notes: [
       ['L', 'O', 'table.t', '', '帳號', '只有最高管理員看得到這一頁。離職或換人時按「停用」。'],
       ['L', 'O', '[data-uact="edit"]', '', '編輯', '改姓名和身份。', async a => { await a.O.click('[data-uact="edit"]'); }, '打開看看'],
+      ['L', 'O', '.side .me', '', '左下角', '改密碼、登出、切換深色，還有「開啟申請頁」。'],
       ['R', 'O', '[data-pk]', '', '各身份能做什麼', '勾選後自動儲存，對方下次操作就生效。工讀生預設看不到完整電話。'],
       ['R', 'O', 'h2', '新增帳號', '新增帳號、改密碼', '為了安全，只能在試算表的選單做。', 'd2']] },
     { id: 's4', n: '學期與不開放日', k: 'o', set: nav('terms', '#tadd'), notes: [
@@ -176,12 +181,13 @@
       ['L', 'O', '#twk', '', '週末', '勾選後，申請人不能選週末借還。'],
       ['R', 'O', '[data-cpick]', '', '不開放的日期', '國定假日、寒暑假休息都設在這裡，月曆上會反灰。', async a => { await a.O.click('[data-cpick]'); }, '用月曆選']] },
     { id: 's5', n: '申請單位', k: 'o', set: nav('depts', '#dadd'), notes: [
-      ['L', 'O', '#dlist', '', '單位清單', '申請人從這份清單選；可以改名、排序、隱藏。'],
+      ['L', 'O', '#dlist', '', '單位清單', '分成一級、二級兩層，例如教務處和招生組。可以改名、排序、隱藏。'],
       ['L', 'O', '[data-ded]', '', '別名', '填上簡稱，搜尋時就找得到，統計也會算在一起。', async a => { await a.O.click('[data-ded]', '編輯'); }, '打開看看'],
       ['R', 'O', '#dadd', '', '新增單位', '新系所成立時加在這裡。']] },
     { id: 's6', n: '外觀設定', k: 'o', set: nav('look', '#lsave'), notes: [
       ['L', 'O', '#lname', '', '名稱和標誌', '換成自己單位的標誌，建議用去背的 PNG。'],
       ['L', 'O', '[data-sw]', '', '顏色', '選色票或輸入色碼，下面馬上看得到效果。', async a => { await a.O.click('[data-sw]:nth-of-type(3)'); }, '換一個顏色'],
+      ['R', 'O', '[name="lmode"]', '', '深色模式', '自動、永遠淺色、永遠深色。選「自動」時，對方可以自己切換。'],
       ['R', 'O', '#lsave', '', '儲存並套用', '申請頁重新整理後就會換。']] },
     { id: 's7', n: '設定', k: 'o', set: nav('settings', '[data-s]'), notes: [
       ['L', 'O', '[data-s="中心名稱"]', '', '聯絡資料', '中心名稱、分機、位置、服務時間會顯示在申請頁。改完自動儲存。'],
@@ -190,7 +196,7 @@
       ['R', 'O', '#pcnow', '', '舊電話提醒', '設定多久提醒一次，也可以馬上查看。']] },
     { id: 's8', n: 'AI 筆記本', k: 'o', set: async a => { await nav('settings', '#aibox')(a); await t(a.O, '#aion'); await a.idle(); await a.O.ev('into', { sel: '#aibox', block: 'center' }); }, notes: [
       ['L', 'O', '#aibox', '', '器材現況自動更新', '系統會另外建立一份試算表，只有器材說明和未來 30 天可借台數，沒有借用人資料。'],
-      ['R', 'O', '#ainow', '', '立即更新', '平常每 5 分鐘檢查一次，急的時候按這裡。', async a => { await a.O.click('#ainow'); await a.idle(); }, '更新一次'],
+      ['R', 'O', '#ainow', '', '立即更新', '平常每 5 分鐘檢查一次，急的時候按這裡。不用了就按旁邊的「停止自動更新」。', async a => { await a.O.click('#ainow'); await a.idle(); }, '更新一次'],
       ['R', 'O', '[data-s="AI 筆記本網址"]', '', '貼上筆記本網址', '申請頁就會出現「問 AI 怎麼選器材」；留空就不顯示。']] },
 
     // ---------- Google 試算表 ----------
@@ -201,6 +207,7 @@
     { id: 'd1', n: '試算表選單', k: 's', tab: '設定', set: async () => { document.getElementById('ml').hidden = false; }, notes: [
       ['L', 'S', '#mn', '', '器材借用系統選單', '安裝後會出現在試算表上方，只有能編輯試算表的人用得到。'],
       ['L', 'S', '#ml button', '1. 初始化', '初始化', '第一次使用時執行。重跑只會補缺少的項目，不會刪資料。', async a => { await a.sheetMenu('1. 初始化'); }, '執行看看'],
+      ['R', 'S', '#ml button', '3. 修改帳號密碼', '修改帳號密碼', '有人忘記密碼，或連續輸錯被暫停登入時用。'],
       ['R', 'S', '#ml button', '4. 整理版面', '整理版面', '把各分頁的標題和欄寬恢復整齊。']] },
     { id: 'd2', n: '新增帳號', k: 's', tab: '帳號', notes: [
       ['L', 'S', '#sG table', '', '帳號分頁', '密碼不會直接存，只留加密後的亂碼。'],
