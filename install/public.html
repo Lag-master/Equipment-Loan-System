@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<script>var LOOK = <?!= look ?>, CAT0 = <?!= typeof cat === 'undefined' ? 'null' : cat ?>;</script>
+<?!= include('common'); ?>
+</head>
+<body class="nx">
+<div id="app"></div>
+<script>
+var shop = null, printing = false, greeted = false;
+function start(st) {
+  printing = false; shop = null;
+  var first = CAT0; CAT0 = null;   // 頁面一起帶來的器材清單，只有剛打開時用
+  Shop({
+    first: first,
+    root: document.getElementById('app'),
+    cartKey: 'cart',
+    nav: function (state, replace) { Nav.set(state, {}, replace); },
+    onSubmit: function (data) {
+      data.ask = 1;
+      return api('pubSubmit', data).then(function (r) {
+        if (!r || !r.dup) return r;
+        var d = r.dup, held = d.why === 'held';
+        return dialog('這次的申請還沒送出', '<p style="margin:0 0 8px">' + (held ? '你要借的器材，已經被你之前送的這張申請保留了：' : '你之前送過一張一樣的申請，中心還沒處理：') + '</p><p style="margin:0;padding:12px 14px;background:var(--soft)"><b>' + esc(d.id) + '</b>　' + esc(d.at.slice(5).replace('-', '/')) + ' 送出<br>' + esc(d.summary) + '<br>借用 ' + fmtMD(d.start) + '－' + fmtMD(d.end) + '</p>' +
+          '<p class="muted" style="font-size:14px;margin:10px 0 0">' + (held ? '只要補印的話，按「列印之前那張」。要改借用日期或器材，請取消後修改，或聯絡中心。' : '只是要補印的話，按「列印之前那張」就好，不用再送一次。') + '</p>',
+          [{ label: '取消', value: '' }].concat(held ? [] : [{ label: '還是要再送一張', value: 'again' }], [{ label: '列印之前那張', cls: 'pri', value: 'print' }])).then(function (v) {
+          if (v === 'again') { data.again = 1; return api('pubSubmit', data); }
+          if (v === 'print') return api('pubFind', data.name, data.phone).then(function (x) { var a = x.list.filter(function (y) { return y.id === d.id; })[0]; if (!a) throw new Error('找不到申請 ' + d.id + '，可能中心已經處理，請直接聯絡中心。'); reprint(a, x.list); return null; });
+          return null;
+        });
+      });
+    },
+    reprint: findApp,
+    after: function (r, form, back) {
+      printing = true;
+      showPrint(form, {
+        msg: '申請已送出（單號 ' + esc(r.id) + '）。請列印後經教師簽名或單位簽章，' + (r.due ? '在 <b>' + esc(r.due.slice(5).replace('-', '/')) + ' 前</b>' : '') + '交到中心辦理借用，逾期會自動取消；同仁會用你的姓名或電話找到這筆申請，不用重填。不小心關掉的話，可以在申請頁按「重印申請單」找回來。',
+        back: function () { start(); }, backLabel: '返回器材列表',
+        guard: '申請已經送出，但還沒列印申請單。\n之後可以在申請頁上方按「重印申請單」，用姓名和電話找回來。',
+        extra: r.key ? '<button class="btn" id="pwd">回上一步修改（抽回這張申請）</button>' : '',
+        onReady: function (pr) {
+          var b = pr.querySelector('#pwd'); if (!b) return;
+          // 抽單：中心還沒處理前，可以抽回申請、回到上一步修改後再送出
+          b.onclick = function () {
+            confirmBox('抽回申請', '要抽回申請 ' + r.id + ' 嗎？\n抽回後中心不會收到這張申請；你填的資料和借用清單都會保留，修改後再送出即可。', '抽回並修改', true).then(function (ok) {
+              if (!ok) return;
+              busy(b, true, '抽回中…');
+              api('pubWithdraw', r.id, r.key).then(function () {
+                store('cart', back.cart); store('cart_f', back.form);
+                closePrint(); start({ v: 'cart' });
+                toast('已抽回申請 ' + r.id + '，可以修改後再送出');
+              }).catch(function (e) { busy(b, false); toast(errMsg(e), true); });
+            });
+          };
+        }
+      });
+    }
+  }).then(function (a) { shop = a; if (a && st) a.show(st); if (a && !greeted) { greeted = true; News.pop(a.news(), a.today()); } });
+}
+// 用姓名和電話找回還沒處理的申請單，重新列印
+// list：同一個人還有別張時，印完可以直接選下一張，不用重新查詢
+function reprint(a, list, done) {
+  var set = shop && shop.set ? shop.set() : {}, more = list && list.length > 1;
+  done = done || {}; done[a.id] = 1;
+  printing = true;
+  showPrint({ applyDate: a.applyDate, term: a.term, name: a.name, dept: a.dept, phone: a.phone, place: a.place, start: a.start, end: a.end, items: a.items, set: set, id: a.id },
+    { msg: '這是 ' + esc(a.at.slice(5, 10).replace('-', '/')) + ' 送出的申請 <b>' + esc(a.id) + '</b>。' + (a.due ? '請在 <b>' + esc(a.due.slice(5).replace('-', '/')) + ' 前</b>交到中心，逾期會自動取消。' : '') + '要修改內容請聯絡中心。', back: function () { start(); }, backLabel: '返回器材列表',
+      extra: more ? '<button class="btn" id="pmore">列印其他申請單（共 ' + list.length + ' 張）</button>' : '',
+      onReady: function (pr) { var b = pr.querySelector('#pmore'); if (b) b.onclick = function () { closePrint(); start(); pickApp(list, done); }; } });
+}
+// 有一張以上：列出來選
+function pickApp(list, done) {
+  dialog('找到 ' + list.length + ' 張申請單，要列印哪一張？', '<p class="muted" style="font-size:14px;margin:0 0 12px">一次印一張，印完可以再回來選下一張。' + (list.length >= 20 ? '這裡只列出最近的 20 張。' : '') + '</p><div class="fapps">' + list.map(function (a, i) {
+    return '<button type="button" class="btn" data-fa="' + i + '"><b>' + esc(a.id) + '</b>　借用 ' + fmtMD(a.start) + '－' + fmtMD(a.end) + (done[a.id] ? '<span class="fdone">已開啟過</span>' : '') + '<br><span class="fs">' + esc(a.summary) + '</span><br><span class="fs">' + esc(a.at.slice(5).replace('-', '/')) + ' 送出' + (a.due ? '・' + esc(a.due.slice(5).replace('-', '/')) + ' 前交件' : '') + '</span></button>'; }).join('') + '</div>', [{ label: '取消', value: null }]);
+  var l = document.querySelectorAll('.modal'), m = l[l.length - 1];
+  $$('[data-fa]', m).forEach(function (x) { x.onclick = function () { m.remove(); reprint(list[Number(x.dataset.fa)], list, done); }; });
+}
+function findApp(f) {
+  f = f || {};
+  var ph = String(f.phone || ''); if (EXT_RE.test(ph)) ph = ph.slice(-4);
+  var go = function (m) {
+    var n = $('#rf_n', m).value.trim(), p = $('#rf_p', m).value.trim(), er = $('#rf_e', m), b = $('.acts .btn.pri', m);
+    if (/^\d{4}$/.test(p)) p = EXT_PRE + p;
+    er.textContent = !n || !p ? '請填寫姓名和電話。' : phoneErr(p, false);
+    if (er.textContent || b.disabled) return undefined;
+    busy(b, true, '查詢中…');
+    api('pubFind', n, p).then(function (r) {
+      m.remove();
+      if (r.list.length === 1) return reprint(r.list[0]);
+      pickApp(r.list, {});
+    }).catch(function (e) { busy(b, false); er.textContent = errMsg(e); });
+    return undefined;
+  };
+  dialog('重新列印申請單', '<p class="muted" style="font-size:14px;margin:0 0 14px">填送出申請時的姓名和電話，就能找回還沒交件的申請單。</p><div style="display:grid;gap:12px"><div class="field"><label for="rf_n">申請人姓名</label><input id="rf_n" maxlength="30" autocomplete="name" data-nodigit value="' + esc(f.name || '') + '"></div>' +
+    '<div class="field"><label for="rf_p">聯絡電話 <small class="muted">當時填校內分機的，填 4 位數就好</small></label><input id="rf_p" type="tel" maxlength="30" autocomplete="tel" value="' + esc(ph) + '"></div><div id="rf_e" role="alert" class="ferr" style="color:var(--brand-t);font-size:14px"></div></div>',
+    [{ label: '取消', value: null }, { label: '找回申請單', cls: 'pri', value: go }]);
+  var all = document.querySelectorAll('.modal'), m = all[all.length - 1];
+  m.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.target.tagName === 'INPUT') { e.preventDefault(); go(m); } });
+}
+// 手機返回鍵、瀏覽器上一頁
+Nav.on(function (st) {
+  if (st.pr) return;
+  if (printing || !shop) start(st); else shop.show(st);
+});
+start();
+</script>
+</body>
+</html>
