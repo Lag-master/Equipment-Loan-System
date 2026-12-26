@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const $ = i => document.getElementById(i), $$ = s => document.querySelectorAll(s), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), sleep = ms => new Promise(r => setTimeout(r, ms));
-  const W = window.WORLD, F = window.FRAMES, SC = window.SECTIONS, BY = Object.fromEntries(F.map(f => [f.id, f])), H = 780, PW = 390, OX = 430, WD = { b: 1390, p: 390, o: 1100, s: 1100 }, Q = new URLSearchParams(location.search), SHOT = Q.get('shot');
+  const W = window.WORLD, F = window.FRAMES, SC = window.SECTIONS, BY = Object.fromEntries(F.map(f => [f.id, f])), H = 780, PW = 390, OX = 430, WD = { b: 1390, p: 390, o: 1100, s: 1100, n: 1100 }, Q = new URLSearchParams(location.search), SHOT = Q.get('shot');
   F.forEach(f => { f.w = WD[f.k]; });
   const devX = (f, d) => d === 'O' && f.k === 'b' ? OX : 0, devW = (f, d) => f.k === 'b' && d === 'O' ? 960 : d === 'P' ? PW : f.w, ZO = 960 / 1100, dz = (f, d) => f.k === 'b' && d === 'O' && !nar() ? ZO : 1, UA = new URL('.', document.baseURI).href;
 
@@ -49,12 +49,13 @@
   st.addEventListener('scroll', () => { st.scrollLeft = st.scrollTop = 0; });
 
   // ---------- 示範後端：接手機頁、辦公頁和試算表對話框的呼叫 ----------
-  const FR = { P: $('P'), O: $('O') }, BOX = { P: $('ph'), O: $('of'), S: $('sh') }, WT = {}, UP = { P: false, O: false }; let ID = 0, GEN = 0, BUSY = Promise.resolve(), LIVE = false, AUTO = null, EPOCH = 0;
+  const FR = { P: $('P'), O: $('O') }, BOX = { P: $('ph'), O: $('of'), S: $('sh'), N: $('nb') }, WT = {}, UP = { P: false, O: false }; let ID = 0, GEN = 0, BUSY = Promise.resolve(), LIVE = false, AUTO = null, EPOCH = 0;
   const CHANGE = /^pub(Submit|Withdraw)$/;
   const send = (d, act, arg) => new Promise(r => { if (!UP[d]) return r(); const id = ++ID; WT[id] = r; FR[d].contentWindow.postMessage({ type: 'act', id, act, arg }, '*'); setTimeout(() => { if (WT[id]) { delete WT[id]; r(); } }, 15000); });
   addEventListener('message', e => {
     const m = e.data, d = e.source === FR.P.contentWindow ? 'P' : e.source === FR.O.contentWindow ? 'O' : ''; if (!m || !d) return;
     if (m.type === 'act-ret' && WT[m.id]) { WT[m.id](m.r); delete WT[m.id]; }
+    if (m.type === 'link' && /問 AI/.test(m.text)) { stop(); return go('x1'); }
     if (m.type === 'link') note('展示版不會離開這一頁', '正式系統會另開新分頁：' + m.text);
     if (m.type === 'gas') { const src = e.source, ep = EPOCH; setTimeout(() => { if (ep !== EPOCH) return; let r = null, err = ''; try { if (typeof m.fn !== 'string' || !/^(pub[A-Z]\w*|adm[A-Z]\w*|login|logout|whoami|changePw)$/.test(m.fn)) throw new Error('Script function not found'); r = W.call(m.fn, ...m.args); } catch (x) { err = String(x && x.message || x); }
       src.postMessage({ type: 'gas-ret', id: m.id, r, err }, '*'); if (!err && CHANGE.test(m.fn)) setTimeout(() => { if (ep === EPOCH) for (const o of ['P', 'O']) if (o !== d) send(o, 'again'); }, 700); }, SHOT ? 10 : /^admAiSync$/.test(m.fn) ? 60 : 180 + Math.random() * 200); }
@@ -72,6 +73,7 @@
       idle: async () => { await sleep(SHOT ? 40 : 150); const t = Date.now(); while (!dead() && Date.now() - t < 9000) { const n = (await a.P.ev('pend') || 0) + (await a.O.ev('pend') || 0); if (!n) break; await sleep(50); } await sleep(SHOT ? 60 : 120); },
       cell: async (sel, v) => { const L = $$(sel), e = L[L.length - 1]; if (!e || dead()) return; e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); e.style.outline = '3px solid #0d8ce0'; e.value = ''; for (const c of v) { if (dead()) break; e.value += c; await sleep(60 / rate()); } put(e); await sleep(500); e.style.outline = ''; },
       sheetMenu: async t => { $('ml').hidden = false; await sleep(500 / rate()); menu(t); await sleep(600); }, dg: async v => { const i = $('dgi'); if (i && v != null) { i.value = ''; for (const c of v) { if (dead()) return; i.value += c; await sleep(60 / rate()); } } await sleep(900 / rate()); const b = $('dg').querySelector('.ok'); if (b && !dead()) b.click(); await sleep(500 / rate()); }, tab: async t => { sheet(t); await sleep(300); } };
+    a.ask = (i, now) => ask(i, now, dead); a.real = () => real(true);
     return a;
   }
   async function job(fn) { const g = ++GEN; await BUSY; if (g !== GEN) return; BUSY = fn(tool(g)).catch(console.error); await BUSY; }
@@ -86,11 +88,11 @@
     await Promise.all(jobs); if (a.dead()) return;
     const ready = async (d, ad) => d.until('has', { sel: ad ? (f.out ? '#lf' : '#main .ph1') : '.nc.card' });
     if (hasP) await ready(a.P, f.adm); if (hasO) await ready(a.O, !f.pub); await a.idle();
-    if (f.k === 's') sheet(f.tab); if (f.set) await f.set(a, f.x); await a.idle(); if (f.k === 's') { const D = SHOT && Q.get('do'); if (D === 'menu') $('ml').hidden = false; if (D === 'acc') menu('2. 新增帳號'); if (D && W.sheets[D]) sheet(D); }    if (a.dead()) return; await sleep(80); if (a.dead()) return;
-    if (SHOT) await sleep(500); if (hasP) $('ph').classList.add('on'); if (hasO && f.k !== 's') $('of').classList.add('on'); if (f.k === 's') $('sh').classList.add('on'); document.body.classList.add('live'); LIVE = true; $('ld').textContent = ''; poll();
+    if (f.k === 's') sheet(f.tab); if (f.k === 'n') nb(); if (f.set) await f.set(a, f.x); await a.idle(); if (f.k === 's') { const D = SHOT && Q.get('do'); if (D === 'menu') $('ml').hidden = false; if (D === 'acc') menu('2. 新增帳號'); if (D && W.sheets[D]) sheet(D); }    if (a.dead()) return; await sleep(80); if (a.dead()) return;
+    if (SHOT) await sleep(500); if (hasP) $('ph').classList.add('on'); if (hasO && f.k !== 's') $('of').classList.add('on'); if (f.k === 's') $('sh').classList.add('on'); if (f.k === 'n') $('nb').classList.add('on'); document.body.classList.add('live'); LIVE = true; $('ld').textContent = ''; poll();
   }
   function go(id, sec) {
-    const was = SEL; if (nar() && !was && id) sy = scrollY; SEL = id; if (id) SEC = BY[id].s.id; else SEC = sec || ''; LIVE = false; R = []; const f = BY[id]; off(); document.body.classList.toggle('in', !!id); document.body.classList.toggle('two', !!f && f.k === 'b'); $$('.f').forEach(x => x.classList.toggle('on', x.dataset.f === id)); if (f) front((f.notes[0][1] === 'O' && f.k === 'b') || f.k === 'o' ? 'O' : 'P');
+    const was = SEL; if (nar() && !was && id) sy = scrollY; SEL = id; NOW = HOV = -1; if (id) SEC = BY[id].s.id; else SEC = sec || ''; LIVE = false; R = []; const f = BY[id]; off(); document.body.classList.toggle('in', !!id); document.body.classList.toggle('two', !!f && f.k === 'b'); $$('.f').forEach(x => x.classList.toggle('on', x.dataset.f === id)); if (f) front((f.notes[0][1] === 'O' && f.k === 'b') || f.k === 'o' ? 'O' : 'P');
     $('ti').textContent = f ? f.n : ''; $('ti').parentNode.hidden = !f; $('ld').textContent = ''; for (const b of ['bk', 'pv', 'nx']) $(b).hidden = !f; $('nav').hidden = !!f; $('in').hidden = !!f; $$('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.s === SEC)));
     if (!SHOT) try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {}
     $('ns').hidden = !f; $('ns').scrollTop = 0; $('ns').innerHTML = f ? f.notes.map((n, i) => { const t = typeof n[6] === 'string' ? '前往：' + BY[n[6]].n : n[7]; return `<button class="n" data-n="${i}"><b>${n[4]}</b>${n[5]}${t ? `<br><em>${t}</em>` : ''}</button>`; }).join('') : ''; $('lines').innerHTML = '';
@@ -100,11 +102,18 @@
 
   // ---------- 標註：跟著畫面上真正的元件走 ----------
   let R = [], pb = false;
-  const local = q => { const o = $('sh').getBoundingClientRect(), k = o.width / 1100 || 1, g = $('sG').getBoundingClientRect(); if (!q) return null; const e = [...$('sh').querySelectorAll(q.sel)].find(x => x.getClientRects().length && (!q.text || x.textContent.trim().startsWith(q.text))); if (!e) return null; const r = e.getBoundingClientRect(), inG = $('sG').contains(e), x0 = inG ? Math.max(r.left, g.left) : r.left, x1 = inG ? Math.min(r.right, g.right) : r.right, y0 = inG ? Math.max(r.top, g.top) : r.top, y1 = inG ? Math.min(r.bottom, g.bottom) : r.bottom; return { x: (x0 - o.left) / k, y: (y0 - o.top) / k, w: (x1 - x0) / k, h: (y1 - y0) / k }; };
-  async function measure(f) { const pick = d => f.notes.map(n => n[1] === d ? { sel: n[2], text: n[3] } : null), [p, o] = await Promise.all([send('P', 'rects', pick('P')), send('O', 'rects', pick('O'))]); return f.notes.map((n, i) => { const r = n[1] === 'S' ? local({ sel: n[2], text: n[3] }) : (n[1] === 'P' ? p : o) && (n[1] === 'P' ? p : o)[i]; const z = dz(f, n[1]); return r ? { x: r.x * z + devX(f, n[1]), y: r.y * z, w: r.w * z, h: r.h * z, l: devX(f, n[1]), r: devX(f, n[1]) + devW(f, n[1]) } : null; }); }
-  async function poll() { if (pb) return; pb = true; while (SEL && LIVE) { const id = SEL, r = await measure(BY[id]); if (id === SEL && LIVE) { R = r; place(); } await sleep(220); } pb = false; }
+  const local = (q, d) => { const B = BOX[d], G = $(d === 'S' ? 'sG' : 'nbC'), o = B.getBoundingClientRect(), k = nar() ? 1 : o.width / 1100 || 1; if (!q || !G) return null; const g = G.getBoundingClientRect(), e = [...(B.querySelector('.nbp') || B).querySelectorAll(q.sel)].find(x => x.getClientRects().length && (!q.text || x.textContent.trim().startsWith(q.text))); if (!e) return null; const r = e.getBoundingClientRect(), inG = G.contains(e), x0 = inG ? Math.max(r.left, g.left) : r.left, x1 = inG ? Math.min(r.right, g.right) : r.right, y0 = inG ? Math.max(r.top, g.top) : r.top, y1 = inG ? Math.min(r.bottom, g.bottom) : r.bottom; return { x: (x0 - o.left) / k, y: (y0 - o.top) / k, w: (x1 - x0) / k, h: (y1 - y0) / k }; };
+  const near = (f, d, fresh) => { try { const w = FR[d].contentWindow; if (fresh) w.__track(f.notes.map(n => n[1] === d ? { sel: n[2], text: n[3] } : null)); return w.__rects(); } catch (e) { return null; } };
+  function measure(f, fresh) { const p = near(f, 'P', fresh), o = near(f, 'O', fresh); return f.notes.map((n, i) => { const r = !FR[n[1]] ? local({ sel: n[2], text: n[3] }, n[1]) : (n[1] === 'P' ? p : o) && (n[1] === 'P' ? p : o)[i]; const z = dz(f, n[1]); return r ? { x: r.x * z + devX(f, n[1]), y: r.y * z, w: r.w * z, h: r.h * z, l: devX(f, n[1]), r: devX(f, n[1]) + devW(f, n[1]) } : null; }); }
+  // 每一格畫面都重新對位置，捲動時框線才不會落後；每 0.2 秒重新找一次元件
+  function poll() { if (pb) return; pb = true; let last = '', t = -1e9; const next = () => document.hidden ? setTimeout(() => tick(performance.now()), 220) : requestAnimationFrame(tick), tick = now => { if (!SEL || !LIVE) { pb = false; return; } const fresh = now - t > 200; if (fresh) t = now; const r = measure(BY[SEL], fresh), k = SEL + JSON.stringify(r); if (k !== last || !R.length) { last = k; R = r; place(); } next(); }; tick(performance.now()); }
+  // 正在講解的那一則：說明、框、線一起換成強調色
+  let NOW = -1, HOV = -1; const mark = i => { NOW = i; [...$('ns').children].forEach((e, j) => e.classList.toggle('now', j === i)); place(); }, cls = i => i === NOW ? 'on' : i === HOV ? 'hv' : NOW >= 0 ? 'dim' : '';
+  for (const [e, f] of [['mouseover', e => { const n = e.target.closest('.n'); return n ? +n.dataset.n : -1; }], ['mouseleave', () => -1]]) $('ns').addEventListener(e, x => { const i = f(x); if (i !== HOV) { HOV = i; place(); } });
   function place() {
-    const f = BY[SEL]; if (!f || nar()) return; const L = cam.x + f.X * cam.k, T = cam.y + f.Y * cam.k, B = T + H * cam.k, Rt = L + f.w * cam.k, mw = Math.min(300, L - 46); let o = '';
+    const f = BY[SEL]; if (!f) return;
+    if (nar()) { const n = f.notes[NOW], r = n && R[NOW], b = n && BOX[n[1]], q = b && b.getBoundingClientRect(); let o = ''; if (r && q && q.width) { const x0 = Math.max(q.left, q.left + r.x - r.l), y0 = Math.max(q.top, q.top + r.y), x1 = Math.min(q.right, q.left + r.x - r.l + r.w), y1 = Math.min(q.bottom, q.top + r.y + r.h); if (x1 > x0 && y1 > y0) o = `<rect class="on" x="${x0 + 2}" y="${y0}" width="${Math.max(0, x1 - x0 - 4)}" height="${y1 - y0}" rx="5"/>`; } $('lines').innerHTML = o; return; }
+    const L = cam.x + f.X * cam.k, T = cam.y + f.Y * cam.k, B = T + H * cam.k, Rt = L + f.w * cam.k, mw = Math.min(300, L - 46); let o = '', top = '';
     for (const sd of ['L', 'R']) {
       const g = f.notes.map((n, i) => ({ i, n, r: R[i], el: $('ns').children[i] })).filter(x => x.n[0] === sd); g.forEach(x => { x.el.style.width = mw + 'px'; x.h = x.el.offsetHeight; });
       const tot = g.reduce((q, x) => q + x.h, 0), gap = Math.max(10, Math.min(60, (innerHeight - 90 - tot) / (g.length + 1))); let y = Math.max(68, Math.min(T + (B - T - tot - gap * (g.length - 1)) / 2, innerHeight - 14 - tot - gap * (g.length - 1)));
@@ -112,22 +121,22 @@
         const x0 = sd === 'L' ? L - 32 - mw : Rt + 32; x.el.style.left = x0 + 'px'; x.el.style.top = y + 'px'; const ok = x.r && x.r.w > 0 && x.r.h > 0 && x.r.y + x.r.h > 4 && x.r.y < H - 4; x.el.classList.toggle('off', LIVE && R.length > 0 && !ok);
         if (ok) {
           const qx = Math.max(L + x.r.l * cam.k, L + x.r.x * cam.k), qy = Math.max(T, T + x.r.y * cam.k), qw = Math.min(L + (x.r.x + x.r.w) * cam.k, L + x.r.r * cam.k) - qx, qh = Math.min(T + (x.r.y + x.r.h) * cam.k, B) - qy, cy = y + x.h / 2, m = sd === 'L' ? L - 20 - j * 3 : Rt + 20 + j * 3, sx = sd === 'L' ? x0 + mw : x0, ex = sd === 'L' ? qx : qx + qw;
-          o += `<rect x="${qx}" y="${qy}" width="${qw}" height="${qh}" rx="5"/>`; const pd = Math.abs(m - ex) > 90 ? `M${sx} ${cy}H${m}V${qy + qh + 7}H${sd === 'L' ? qx + Math.min(26, qw / 2) : qx + qw - Math.min(26, qw / 2)}V${qy + qh}` : `M${sx} ${cy}H${m}V${qy + qh / 2}H${ex}`; o += `<path class="h" d="${pd}"/><path d="${pd}"/>`;
+          const c = cls(x.i); let z = `<rect class="${c}" x="${qx}" y="${qy}" width="${qw}" height="${qh}" rx="5"/>`; const pd = Math.abs(m - ex) > 90 ? `M${sx} ${cy}H${m}V${qy + qh + 7}H${sd === 'L' ? qx + Math.min(26, qw / 2) : qx + qw - Math.min(26, qw / 2)}V${qy + qh}` : `M${sx} ${cy}H${m}V${qy + qh / 2}H${ex}`; z += `<path class="h" d="${pd}"/><path class="${c}" d="${pd}"/>`; if (c === 'on' || c === 'hv') top += z; else o += z;
         }
         y += x.h + gap;
       });
     }
-    $('lines').innerHTML = o;
+    $('lines').innerHTML = o + top;
   }
   // 執行一個標註：示範操作、前往下一個畫面，或只是把畫面捲到那裡
   async function run(a, id, i) {
-    const x = BY[id].notes[i], el = $('ns').children[i], d = x[1] === 'S' ? null : a[x[1]], seen = async () => !d || !!(await d.ev('has', { sel: x[2], text: x[3] })); if (!LIVE) await enter(a, id); if (a.dead()) return;
+    const x = BY[id].notes[i], el = $('ns').children[i], d = FR[x[1]] ? a[x[1]] : null, seen = async () => !d || !!(await d.ev('has', { sel: x[2], text: x[3] })); if (!LIVE) await enter(a, id); if (a.dead()) return;
     if (x[6] && !(await seen())) await enter(a, id); if (a.dead()) return;
-    $$('.n.now').forEach(e => e.classList.remove('now')); el.classList.add('now'); if (nar()) { el.scrollIntoView({ block: 'nearest' }); if (d) front(x[1]); } document.body.classList.add('run');
-    if (!x[6]) { if (d) await d.ev('into', { sel: x[2], text: x[3] || undefined, block: 'nearest' }); else { const e = $('sh').querySelector(x[2]); if (e) e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } await sleep(AUTO ? 0 : 700); }
+    mark(i); if (nar()) { el.scrollIntoView({ block: 'nearest' }); if (d) front(x[1]); } document.body.classList.add('run');
+    if (!x[6]) { if (d) await d.ev('into', { sel: x[2], text: x[3] || undefined, block: 'nearest' }); else { const e = BOX[x[1]].querySelector(x[2]); if (e) e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } await sleep(AUTO ? 0 : 700); }
     else if (typeof x[6] === 'string') { if (d && BY[id].k !== 's' && !x[9]) { if (x[8]) await x[8](a); await d.cur(x[2], { text: x[3] || undefined, click: !!x[7] }); await sleep(420); } if (!a.dead()) setTimeout(() => go(x[6])); }
     else { await x[6](a); await sleep(400); await a.P.ev('hide'); await a.O.ev('hide'); }
-    if (!a.dead()) { el.classList.remove('now'); document.body.classList.remove('run'); }
+    if (!a.dead()) { document.body.classList.remove('run'); }
   }
 
   // ---------- 自動展示 ----------
@@ -136,7 +145,7 @@
     const my = AUTO = { p: false }; document.body.classList.add('auto'); $('au').textContent = '停止'; $('pz').hidden = $('rate').hidden = false; $('pz').textContent = '暫停';
     for (const id of ORD.slice(Math.max(0, ORD.indexOf(SEL)))) {
       const f = BY[id], act = i => typeof f.notes[i][6] === 'function'; go(id); for (let i = 0; i < 400 && !LIVE && AUTO === my; i++) await sleep(60); await nap(my, 900);
-      for (const i of f.notes.map((n, i) => i).sort((x, y) => act(x) - act(y))) { if (AUTO !== my) return; if (typeof f.notes[i][6] === 'string') { const e = $('ns').children[i]; e.classList.add('now'); if (nar()) { e.scrollIntoView({ block: 'nearest' }); if (f.k === 'b') front(f.notes[i][1]); } await nap(my, 1700); e.classList.remove('now'); } else { await job(a => run(a, id, i)); if (AUTO !== my) return; const e = $('ns').children[i]; e && e.classList.add('now'); await nap(my, 1700); e && e.classList.remove('now'); } }
+      for (const i of f.notes.map((n, i) => i).sort((x, y) => act(x) - act(y))) { if (AUTO !== my) return; if (typeof f.notes[i][6] === 'string') { const e = $('ns').children[i], n = f.notes[i]; mark(i); if (nar()) { e.scrollIntoView({ block: 'nearest' }); if (f.k === 'b') front(n[1]); } if (FR[n[1]]) await send(n[1], 'into', { sel: n[2], text: n[3] || undefined, block: 'nearest' }); await nap(my, 1700); } else { await job(a => run(a, id, i)); if (AUTO !== my) return; await nap(my, 1700); } }
     }
     if (AUTO === my) { stop(); go(''); }
   }
@@ -171,6 +180,22 @@
     const b = e.target.closest('.f'); if (b && mv < 7 && !SEL) return go(b.dataset.f);
     const n = e.target.closest('.n'); if (n) { stop(); const id = SEL, i = +n.dataset.n; job(a => run(a, id, i)); }
   });
+  // ---------- AI 筆記本：回答是實際問 Gemini Notebook 得到的原文 ----------
+  const QA = window.AIQA, md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  function nb() {
+    $('nb').innerHTML = `<div class="nbh">器材借用現況總覽<small>Gemini Notebook</small><button class="nbr">看實際截圖</button></div><div class="nbg"><div class="nbs"><b>來源</b><span>器材現況（給 AI 筆記本用）</span><p>系統每 5 分鐘檢查一次，有變動就更新。</p></div><div class="nbm"><div id="nbC" tabindex="0" aria-label="對話"><h2>器材借用現況總覽</h2><p>${esc(QA.sum)}</p></div><div class="nbq">${QA.list.map((x, i) => `<button data-q="${i}">${esc(x.q)}</button>`).join('')}</div><div class="nbi">點上面的問題，看 AI 怎麼回答</div><p class="nbw">Gemini Notebook 可能會出錯，能不能借以申請頁為準。</p></div></div>`;
+  }
+  const real = on => { const o = $('nb').querySelector('.nbp'); if (o) o.remove(); if (on) $('nb').insertAdjacentHTML('beforeend', '<div class="nbp"><div><span>實際問 Gemini Notebook 的畫面</span><button class="bt" data-nbx>關閉</button></div><img src="img/ai-real.jpg" alt="Gemini Notebook 實際回答大型擴音器借不到，建議改借手提擴音器"></div>'); };
+  async function ask(i, now, dead) {
+    const C = $('nbC'), I = $('nb').querySelector('.nbi'), x = QA.list[i], gone = () => dead() || $('nbC') !== C, w = ms => now ? 0 : sleep(ms / rate()); if (!C) return; real(false);
+    if (!now) { I.classList.add('on'); I.textContent = ''; for (const c of x.q) { if (gone()) return; I.textContent += c; await w(32); } await w(300); } if (gone()) return;
+    C.querySelectorAll(`[data-a="${i}"]`).forEach(e => e.removeAttribute('data-a')); I.classList.remove('on'); I.textContent = '點上面的問題，看 AI 怎麼回答';
+    const b = document.createElement('div'); b.dataset.a = i; b.innerHTML = `<div class="q">${esc(x.q)}</div><p class="th">思考中…</p>`; C.append(b); const top = () => { C.scrollTop += b.getBoundingClientRect().top - C.getBoundingClientRect().top; }; top(); await w(1100); if (gone()) return; b.querySelector('.th').remove();
+    let ul = null, li = null; for (const [k, t] of x.a) {
+      if (gone()) return; if (k === 'li' || k === 's') { if (k === 'li') { if (!ul) b.append(ul = document.createElement('ul')); ul.append(li = document.createElement('li')); li.innerHTML = md(t); } else { let s = li.querySelector('ul'); if (!s) li.append(s = document.createElement('ul')); s.insertAdjacentHTML('beforeend', `<li>${md(t)}</li>`); } }
+      else { ul = null; b.insertAdjacentHTML('beforeend', k === 'hr' ? '<hr>' : `<${k}>${md(t)}</${k}>`); } top(); await w(230); }
+  }
+  $('nb').addEventListener('click', e => { if (e.target.closest('.nbr')) return real(true); if (e.target.closest('[data-nbx]')) return real(false); const b = e.target.closest('[data-q]'); if (b) { stop(); job(a => a.ask(+b.dataset.q)); } });
   const step = k => { stop(); go(ORD[(ORD.indexOf(SEL) + k + ORD.length) % ORD.length]); };
   $('bk').onclick = () => { stop(); go('', nar() ? undefined : ''); }; $('pv').onclick = () => step(-1); $('nx').onclick = () => step(1); addEventListener('keydown', e => { if (e.key !== 'Escape') return; stop(); if (SEL || SEC) go(''); });
   const start = () => { const h = location.hash.slice(1); go(BY[h] ? h : ''); };

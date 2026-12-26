@@ -69,6 +69,11 @@
       return true;
     }
   };
+  // 標註要跟著捲動走：外層每一格畫面直接來問位置，不等訊息來回
+  let TK = [], TL = [];
+  const boxes = e => { const a = []; for (let p = e; p && p !== document.body; p = p.parentElement) { const c = getComputedStyle(p); if (p !== e && /(auto|scroll|hidden)/.test(c.overflowY)) a.push(p); if (c.position === 'fixed') break; } return a; };
+  window.__track = L => { TL = L; TK = L.map(o => { const e = o && find(o.sel, o.text); return e ? { e, b: boxes(e) } : null; }); };
+  window.__rects = () => { if (TK.some(t => t && !t.e.isConnected)) window.__track(TL); return TK.map(t => { if (!t) return null; const r = t.e.getBoundingClientRect(); let [x0, y0, x1, y1] = [r.left, r.top, r.right, r.bottom]; for (const p of t.b) { const q = p.getBoundingClientRect(); x0 = Math.max(x0, q.left); y0 = Math.max(y0, q.top); x1 = Math.min(x1, q.right); y1 = Math.min(y1, q.bottom); } return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) }; }); };
   window.addEventListener('message', async e => {
     const m = e.data; if (!m || e.source !== window.parent) return;
     if (m.type === 'gas-ret') { const w = WAIT[m.id]; if (!w) return; delete WAIT[m.id]; if (!w.poll) pend = Math.max(0, pend - 1); if (m.err) { if (w.ng) w.ng(new Error(m.err)); } else if (w.ok) w.ok(m.r); return; }
