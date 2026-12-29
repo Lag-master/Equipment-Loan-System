@@ -5,7 +5,7 @@
  */
 
 const TZ = 'Asia/Taipei';
-const SH = { SET: '設定', ITEM: '器材', UNIT: '器材單位', APP: '待處理申請', LOAN: '借用單', USER: '帳號', PERM: '權限', TERM: '學期', CLOSE: '不開放借用日', TIP: '教學', DEPT: '申請單位', PHOTO: '器材照片', NEWS: '公告', RULE: '辦法章程', LOG: '操作紀錄' };
+const SH = { SET: '設定', ITEM: '器材', UNIT: '器材單位', APP: '待處理申請', LOAN: '借用單', USER: '帳號', PERM: '權限', TERM: '學期', CLOSE: '不開放借用日', TIP: '教學', DEPT: '申請單位', PHOTO: '器材照片', NEWS: '公告', RULE: '辦法章程', FORM: '申請單版本', PIC: '頭像', LOG: '操作紀錄' };
 const HEAD = {};
 HEAD[SH.SET] = ['項目', '值', '說明'];
 HEAD[SH.ITEM] = ['代號', '類別', '名稱', '標籤', '附帶配件', '常一起借', '說明', '顯示', '排序', '照片', '每單限借'];
@@ -19,10 +19,12 @@ HEAD[SH.PERM] = ['功能代碼', '功能', '管理員', '工讀生'];
 HEAD[SH.TERM] = ['學年度', '學期', '開始', '結束'];
 HEAD[SH.CLOSE] = ['開始', '結束', '說明', '日期'];
 HEAD[SH.TIP] = ['編號', '器材代號', '類型', '標題', '連結', '狀態', '排序', '建立時間'];
-HEAD[SH.DEPT] = ['名稱', '分類', '別名', '顯示'];   // 分類＝所屬的一級單位（和名稱一樣代表它本身就是一級單位）
+HEAD[SH.DEPT] = ['名稱', '分類', '別名', '顯示', '大類'];   // 分類＝所屬的一級單位（和名稱一樣代表它本身就是一級單位）
 HEAD[SH.PHOTO] = ['代號', '編號', '排序', '照片', '建立時間'];   // 第 2 張以後的照片（第 1 張是「器材」分頁的照片欄）
 HEAD[SH.NEWS] = ['編號', '標題', '內容', '開始', '結束', '跳出', '置頂', '狀態', '建立時間'];
 HEAD[SH.RULE] = ['編號', '標題', '修訂日期', '內容', '來源', '狀態', '建立時間', '建立者'];   // 每次更換留一版，狀態「使用中」的只有一版
+HEAD[SH.FORM] = ['編號', '名稱', '更新日期', '內容', '來源', '狀態', '建立時間', '建立者'];   // 紙本申請單，換版方式和辦法章程一樣
+HEAD[SH.PIC] = ['帳號', '圖片', '設定', '更新時間'];
 HEAD[SH.LOG] = ['時間', '帳號', '動作', '單號', '內容'];
 
 const CATS = ['錄音設備', '攝影設備', '繪圖設備', '視訊設備', '電腦設備', '擴音設備'];
@@ -34,7 +36,7 @@ function unitState_(s) { return s === '停用' ? '遺失/損壞' : s === '不可
 const ACTIVE = ['預訂', '借出中', '部分歸還'];
 // 功能代碼、名稱、管理員預設、工讀生預設
 const PERMS = [
-  ['home', '今日總覽、行事曆、可用器材反查', '是', '是'],
+  ['home', '今日總覽、行事曆、器材反查', '是', '是'],
   ['pending', '待處理申請：查看、轉成借出或預訂', '是', '是'],
   ['pending_del', '待處理申請：刪除', '是', '否'],
   ['booking', '代訂借用單（建立預訂）', '是', '是'],
@@ -42,20 +44,20 @@ const PERMS = [
   ['abnormal', '標記器材異常', '是', '是'],
   ['edit', '取消預訂、修改已建立的借用單', '是', '否'],
   ['resolve', '異常結案', '是', '否'],
-  ['loans', '借用紀錄：查看', '是', '是'],
-  ['phone', '借用紀錄：看到借用人電話', '是', '否'],
+  ['loans', '借用總清單：查看', '是', '是'],
+  ['phone', '借用總清單：看到借用人電話', '是', '否'],
   ['export', '匯出借用紀錄（含個資）', '是', '否'],
   ['items', '器材管理', '是', '否'],
   ['terms', '學期設定、不開放借用日', '是', '否'],
-  ['settings', '設定', '是', '否'],
+  ['settings', '公告、辦法章程、紙本申請單、申請單位、AI 選器材、安全與隱私', '是', '否'],
   ['stats', '統計報表', '是', '否'],
-  ['tips', '教學管理', '是', '否'],
+  ['tips', '器材教學', '是', '否'],
   ['inventory', '盤點', '是', '是'],
-  ['look', '外觀設定', '是', '否']
+  ['look', '外觀設定、中心資訊、頁尾', '是', '否']
 ];
 const SET_DEFS = [
   ['網頁網址', '', '部署後，把網頁應用程式網址（/exec 結尾）貼在這裡'],
-  ['中心名稱', '數位學習中心', '顯示在申請頁與申請單'],
+  ['中心名稱', '數位學習中心', '顯示在申請頁頁尾'],
   ['分機', '', '顯示在申請頁頁尾'],
   ['辦公室位置', '', '顯示在申請頁頁尾'],
   ['服務時間', '', '顯示在申請頁頁尾'],
@@ -67,6 +69,7 @@ const SET_DEFS = [
   ['更多注意事項', '', '只顯示在申請頁（不印在申請單）；一行一條，可以留空'],
   ['紙本單繳交期限', '24', '1～720 小時：線上送出後幾小時內要把簽好的紙本申請單交到中心；週末與不開放借還的日子不算。逾期沒交的申請會自動取消，送出到交紙本之間會先保留器材'],
   ['常用加借配件', '電池、記憶卡、充電器、HDMI 線、USB 線、延長線、轉接頭', '借出時可以一鍵加入的配件，用頓號「、」分隔；沒列到的，借出時也能自己輸入'],
+  ['AI 選器材', '上架', '上架：申請頁顯示「問 AI 怎麼選器材」；下架：申請頁相關的地方都隱藏，網址會留著'],
   ['AI 筆記本網址', '', '貼上 Gemini Notebook 的分享連結，申請頁就會出現「問 AI 怎麼選器材」；留空就不顯示'],
   ['錯誤上限', '5', '3～20：密碼連續輸錯幾次就暫停登入'],
   ['鎖定分鐘', '15', '1～120：暫停登入幾分鐘'],
@@ -78,7 +81,8 @@ const SET_DEFS = [
   ['凸顯色', '#00517D', '外觀設定：可借數量、連結、後台側邊選單'],
   ['深色模式', '自動', '外觀設定：自動／永遠淺色／永遠深色'],
   ['淺色Logo', '', '外觀設定：請在後台上傳，空白代表使用預設 Logo'],
-  ['深色Logo', '', '外觀設定：請在後台上傳，空白代表深色模式沿用淺色版']
+  ['深色Logo', '', '外觀設定：請在後台上傳，空白代表深色模式沿用淺色版'],
+  ['頁尾', '', '外觀設定：申請頁頁尾的欄位、連結和文字，請在後台修改；空白代表使用預設']
 ];
 const SET_RANGE = { '紙本單繳交期限': [1, 720], '錯誤上限': [3, 20], '鎖定分鐘': [1, 120], '閒置登出分鐘': [10, 240], '電話清理提醒': [0, 60], '操作紀錄保留筆數': [200, 10000] };
 const LOOK_DEF = { name: '特殊器材借用系統', brand: '#B71939', accent: '#00517D', mode: '自動' };
@@ -101,7 +105,7 @@ function onOpen() {
 
 function setup() {
   const ui = SpreadsheetApp.getUi(); // 從網頁呼叫時會在這裡中止，保護設定
-  const props = PropertiesService.getScriptProperties();
+  const props = props_();
   if (props.getProperty('SSID')) {
     const ans = ui.alert('已經初始化過', '再執行一次只會補上缺少的項目，不會刪除現有資料。要繼續嗎？', ui.ButtonSet.YES_NO);
     if (ans !== ui.Button.YES) return;
@@ -110,6 +114,10 @@ function setup() {
   props.setProperty('SSID', book.getId());
   MEMO_ = {};
   try { if (/^未命名|^Untitled/.test(book.getName())) book.rename('特殊器材借用系統'); } catch (e) {}
+
+  // 舊的申請單位清單先換成新階層，再補欄位
+  const ds = book.getSheetByName(SH.DEPT);
+  if (ds && ds.getLastRow() > 1 && ds.getRange(1, 1, 1, ds.getLastColumn()).getValues()[0].map(String).indexOf('大類') < 0) { MEMO_ = {}; deptWrite_(deptRows_()); }
 
   Object.keys(HEAD).forEach(function (name) {
     const sh = book.getSheetByName(name) || book.insertSheet(name);
@@ -234,7 +242,7 @@ function accountFlow_(ui, role) {
     const raw = String(r.getResponseText() || '').trim();
     acc = cleanAcc_(raw);
     if (!acc) { hint = '「' + raw.slice(0, 20) + '」不能當帳號名。\n請只用英文、數字或底線，3～20 個字，例如 chen'; continue; }
-    if (tbl_(SH.USER).rows.some(function (u) { return u['帳號'] === acc; })) { hint = '帳號名「' + acc + '」已經有人用了，請換一個：'; acc = ''; }
+    if (testHas_(acc) || tbl_(SH.USER).rows.some(function (u) { return u['帳號'] === acc; })) { hint = '帳號名「' + acc + '」已經有人用了，請換一個：'; acc = ''; }
   }
   const pw = askPw_(ui, title);
   if (pw == null) return '';
@@ -344,7 +352,7 @@ function admCatalog(token) {
   return all;
 }
 function catalogAll_() {
-  const key = 'cat6' + ver_('v_set') + ver_('v_photo');
+  const key = 'cat8' + ver_('v_set') + ver_('v_photo');
   const hit = bigGet_(key);
   if (hit) { hit.today = today_(); return hit; }   // 快取可能跨過午夜，日期一律用現在的
   const items = tbl_(SH.ITEM, true).rows.filter(function (x) { return x['代號']; })
@@ -356,6 +364,8 @@ function catalogAll_() {
   const s = getSettings_();
   const set = {};
   SET_PUBLIC.forEach(function (k) { set[k] = s[k] || ''; });
+  set.form = formNow_();   // 紙本申請單目前使用的版本
+  if (s['AI 選器材'] === '下架') set['AI 筆記本網址'] = '';   // 下架：連結不送到申請頁
   const tips = tipList_().filter(function (x) { return x.show; }).map(function (x) { return { id: x.id, c: x.c, type: x.type, title: x.title, url: x.url, yt: x.yt }; });
   const out = { items: items, cats: CATS, set: set, closed: closedList_(), terms: termList_(), today: today_(), tips: tips, pv: ver_('v_photo'), news: newsList_().filter(function (x) { return x.show; }), rule: ruleNow_(),
     depts: deptRows_().filter(function (x) { return x.show; }).map(function (x) { return [x.name, x.cat, x.alias]; }) };
@@ -366,7 +376,7 @@ function catalogAll_() {
 function pubPhotos(codes) {
   const want = (Array.isArray(codes) ? codes : []).map(String).filter(function (k) { return /^[A-Z0-9]{1,10}$/i.test(k); }).slice(0, 60);
   if (!want.length) return {};
-  const c = CacheService.getScriptCache();
+  const c = cache_();
   const pv = 'ph' + ver_('v_photo') + '_';
   const out = {}, miss = [];
   const hit = c.getAll(want.map(function (k) { return pv + k; }));
@@ -403,12 +413,39 @@ function pubAvail(start, end) {
   return out;
 }
 
+// 哪幾天借得到：天數相同、清單裡每一項台數都夠的日期（從想借的日子往後找，也看前兩週）；只回傳日期
+function pubFree(items, start, end) {
+  start = d_(start); end = d_(end);
+  const need = (Array.isArray(items) ? items : []).slice(0, 40).map(function (x) { return { c: String((x || {}).c || ''), q: Math.floor(Number((x || {}).q)) || 1 }; }).filter(function (x) { return x.c && x.q > 0; });
+  if (!start || !end || end < start || addDays_(start, 366) < end || !need.length) return [];
+  let len = 0; while (addDays_(start, len) < end) len++;
+  const today = today_(), a = addDays_(start, -14) < today ? today : addDays_(start, -14), last = addDays_(a, 365);
+  const u = usage_(a, last, ''), why = blockedWhy_(closedSet_(), getSettings_()['週末不開放借還'] !== '否');
+  if (need.some(function (x) { return x.q > (u.total[x.c] || 0); })) return [];
+  const free = {}, isFree = function (d) {
+    if (!(d in free)) free[d] = need.every(function (x) { return x.q <= u.total[x.c] - ((u.occ[x.c] || {})[d] || 0); });
+    return free[d];
+  };
+  const fit = function (s) {
+    if (why(s)) return null;
+    let e = addDays_(s, len);
+    for (let i = 0; i < 40 && why(e); i++) e = addDays_(e, 1);   // 歸還日不開放就順延
+    if (e > last || why(e)) return null;
+    for (let d = s; d <= e; d = addDays_(d, 1)) if (!isFree(d)) return null;
+    return { start: s, end: e };
+  };
+  const pre = [], post = [];
+  for (let s = addDays_(start, -1), i = 0; s >= a && i < 14 && pre.length < 2; s = addDays_(s, -1), i++) { const x = fit(s); if (x) pre.unshift(x); }
+  for (let s = start < today ? today : start, i = 0; i < 120 && post.length < 5; s = addDays_(s, 1), i++) { const x = fit(s); if (x) post.push(x); }
+  return pre.concat(post);
+}
+
 function pubSubmit(f) {
   f = f || {};
   if (f.website) return { ok: true, id: 'A-0000' }; // 機器人填的隱藏欄位
   const form = checkForm_(f);
   // 防止大量送出：同一支電話一小時 5 次、全站一小時 120 次（只算送出成功的）
-  const c = CacheService.getScriptCache();
+  const c = cache_();
   const kp = 'rp_' + form.phone.replace(/\D/g, ''), kg = 'rg_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMddHH');
   return withLock_(function () {
     const np = Number(c.get(kp) || 0), ng = Number(c.get(kg) || 0);
@@ -451,7 +488,7 @@ function myApps_(name, phone) {
 }
 // 查詢次數限制：同一支電話一小時 10 次、全站一小時 200 次
 function findGate_(phone) {
-  const c = CacheService.getScriptCache(), kp = 'ff_' + String(phone || '').replace(/\D/g, '').slice(0, 20), kg = 'fg_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMddHH');
+  const c = cache_(), kp = 'ff_' + String(phone || '').replace(/\D/g, '').slice(0, 20), kg = 'fg_' + Utilities.formatDate(new Date(), TZ, 'yyyyMMddHH');
   const np = Number(c.get(kp) || 0), ng = Number(c.get(kg) || 0);
   if (np >= 10 || ng >= 200) throw new Error('查詢次數太多，請一小時後再試，或直接聯絡中心。');
   c.put(kp, String(np + 1), 3600); c.put(kg, String(ng + 1), 3600);
@@ -474,7 +511,7 @@ function pubFind(name, phone) {
 function pubWithdraw(id, key) {
   id = String(id || ''); key = String(key || '');
   if (!/^A-\d+$/.test(id) || !/^[0-9a-f]{32}$/.test(key)) throw new Error('無法抽單。');
-  const c = CacheService.getScriptCache();
+  const c = cache_();
   if (c.get('wd_' + id) !== key) throw new Error('已超過可以抽單的時間，請直接聯絡中心。');
   return withLock_(function () {
     const t = tbl_(SH.APP);
@@ -489,7 +526,16 @@ function pubWithdraw(id, key) {
 
 /* ===================== 登入 ===================== */
 
+// 先找正式帳號，沒有才找測試帳號
 function login(acc, pw) {
+  const a = cleanAcc_(acc), has = function () { return tbl_(SH.USER).rows.some(function (x) { return x['帳號'] === a; }); };
+  if (a && testProp_('TESTSSID') && !has()) {
+    let hit = false; try { hit = inEnv_('T', has); } catch (e) {}
+    if (hit) return inEnv_('T', function () { return login_(a, pw); });
+  }
+  return login_(acc, pw);
+}
+function login_(acc, pw) {
   acc = cleanAcc_(acc); pw = String(pw || '').slice(0, 100);
   if (!acc || !pw) throw new Error('請輸入帳號和密碼。');
   const s = getSettings_();
@@ -509,7 +555,7 @@ function login(acc, pw) {
       let mins = 0;
       if (n >= maxErr) {
         // 6 小時內又被鎖定：時間加倍，最多 120 分鐘
-        const c = CacheService.getScriptCache(), k = 'lk_' + acc, times = Number(c.get(k) || 0);
+        const c = cache_(), k = 'lk_' + acc, times = Number(c.get(k) || 0);
         mins = Math.max(lockMin, Math.min(120, lockMin * Math.pow(2, Math.min(times, 7))));
         c.put(k, String(times + 1), 21600);
         u['鎖定至'] = Utilities.formatDate(new Date(Date.now() + mins * 60000), TZ, "yyyy-MM-dd'T'HH:mm:ssXXX"); u['錯誤次數'] = '0';
@@ -533,15 +579,16 @@ function login(acc, pw) {
 function stamp_(u) { return String(u['鹽'] || '').slice(0, 10); }
 function tokenPut_(token, o) {
   const idle = num_(getSettings_()['閒置登出分鐘'], 60);
-  o.t = Date.now();
+  o.t = Date.now(); o.e = ENV_;
   CacheService.getScriptCache().put('tk_' + token, JSON.stringify(o), Math.min(idle * 60, 21600));
 }
 // 開啟後台：帳號、器材資料、今日總覽一次拿齊，少等兩趟
 function admBoot(token) {
   const me = auth_(token, '', true), out = { me: meOut_(me.u) };
   if (out.me.mustChange) return out;
+  if (ENV_) out.look = getLook_();
   out.cat = admCatalog(token);
-  out.ai = !!PropertiesService.getScriptProperties().getProperty('AISID');
+  out.ai = !!props_().getProperty('AISID');
   if (me.can.home) { out.home = admHome(token); if (me.can.loans) out.loans = admLoans(token); }
   return out;
 }
@@ -559,6 +606,7 @@ function changePw(token, oldPw, newPw) {
     const t = tbl_(SH.USER);
     const u = t.rows.filter(function (x) { return x['帳號'] === me.u['帳號']; })[0];
     if (hash_(String(oldPw || ''), u['鹽']) !== u['雜湊']) throw new Error('目前的密碼不正確。');
+    if (u['需改密碼'] === '是' && String(oldPw) === newPw) throw new Error('新密碼不能和臨時密碼一樣。');
     setPw_(u, newPw); u['需改密碼'] = '否';
     put_(t, u);
     tokenPut_(token, { u: u['帳號'], s: stamp_(u) });   // 自己不用重新登入，其他裝置的登入失效
@@ -579,8 +627,8 @@ function admHome(token) {
     today: today,
     pending: apps.sort(byStart_),
     pickup: loans.filter(function (l) { return l.status === '預訂' && l.start <= today; }).sort(byStart_),
-    due: loans.filter(function (l) { return (l.status === '借出中' || l.status === '部分歸還') && l.end === today; }),
-    overdue: loans.filter(function (l) { return (l.status === '借出中' || l.status === '部分歸還') && l.end < today; }),
+    due: loans.filter(function (l) { return (l.status === '借出中' || l.status === '部分歸還') && !l.only && l.end === today; }),
+    overdue: loans.filter(function (l) { return (l.status === '借出中' || l.status === '部分歸還') && !l.only && l.end < today; }),
     abnormal: loans.filter(function (l) { return l.status === '歸還異常'; }),
     outCount: 0
   };
@@ -588,7 +636,7 @@ function admHome(token) {
   // 定期提醒：結案很久、還留著借用人電話的單
   if (phoneAdmin_(me) && num_(getSettings_()['電話清理提醒'], 12)) {
     const n = oldPhones_().length;
-    if (n && today >= (PropertiesService.getScriptProperties().getProperty('PHNEXT') || '')) out.oldPhones = { n: n, months: oldPhoneMonths_() };
+    if (n && today >= (props_().getProperty('PHNEXT') || '')) out.oldPhones = { n: n, months: oldPhoneMonths_() };
   }
   return maskPhones_(out, me, ['pickup', 'due', 'overdue', 'abnormal']);
 }
@@ -599,7 +647,7 @@ function admCalendar(token, start, end) {
   const today = today_();
   const loans = tbl_(SH.LOAN).rows.map(loanOut_).filter(function (l) {
     if (l.status === '已取消') return false;
-    const e = (l.status === '借出中' || l.status === '部分歸還') && l.end < today ? today : l.end;
+    const e = (l.status === '借出中' || l.status === '部分歸還') && !l.only && l.end < today ? today : l.end;
     return l.start <= end && e >= start;
   });
   return maskPhones_({ loans: loans, today: today }, me, ['loans']);
@@ -631,7 +679,7 @@ function admAvailMap(token, start, end) {
 }
 
 function admAvail(token, start, end) {
-  auth_(token, 'home');
+  const me = auth_(token, 'home');
   start = d_(start); end = d_(end);
   if (!start || !end || end < start) throw new Error('請選擇正確的日期區間。');
   const r = availability_(start, end, '', true);
@@ -639,7 +687,19 @@ function admAvail(token, start, end) {
     const a = r[x['代號']] || { avail: 0, total: 0, by: [] };
     return { code: x['代號'], cat: x['類別'], name: x['名稱'], avail: a.avail, total: a.total, by: a.by };
   });
-  return { items: items };
+  const want = {}, who = {}, cnt = function (L, f) { const n = {}; L.forEach(function (y) { n[y.c] = (n[y.c] || 0) + f(y); }); return n; };
+  items.forEach(function (x) { x.by.forEach(function (id) { want[id] = true; }); });
+  tbl_(SH.LOAN).rows.forEach(function (r) {
+    if (!want[r['單號']]) return;
+    const o = loanOut_(r);
+    who[o.id] = { id: o.id, name: o.name, start: o.start, end: o.end, status: o.status, n: o.status === '預訂' ? cnt(o.items, function (y) { return num_(y.q, 1); }) : cnt(o.outs.filter(function (y) { return o.outUnits.indexOf(y.u) >= 0; }), function () { return 1; }) };
+  });
+  tbl_(SH.APP).rows.forEach(function (r) {
+    if (!want[r['單號']]) return;
+    const o = appOut_(r);
+    who[o.id] = { id: o.id, app: true, name: me.can.pending ? o.name : '', start: o.start, end: o.end, status: '待處理', n: cnt(o.items, function (y) { return num_(y.q, 1); }) };
+  });
+  return { items: items, who: who };
 }
 
 /* ===================== 後台：待處理申請 ===================== */
@@ -675,9 +735,11 @@ function admPendingConvert(token, id, force) {
     offCheck_(form.items);   // 下架的器材不能再轉成預訂
     if (!force) { const short = shortage_(form, a['單號']); if (short.length) return { need: true, shortage: short }; }
     const loanId = createLoan_(form, '線上申請', me, a['單號'], a['送出時間'].slice(0, 10));
+    const made = tbl_(SH.LOAN).rows.filter(function (x) { return x['單號'] === loanId; })[0];
+    const undo = undoSave_(me, 'pending', { made: rowSnap_(SH.LOAN, made), apps: [snap_(a)] });
     delRows_(t, [a]);
     log_(me.name, '申請轉成預訂', loanId, '來源 ' + a['單號']);
-    return { ok: true, id: loanId };
+    return { ok: true, id: loanId, undo: undo };
   });
 }
 
@@ -697,7 +759,7 @@ function admUndo(token, key) {
   key = String(key || '');
   if (!/^undo_[0-9a-f]{32}$/.test(key)) throw new Error('這個動作不能復原。');
   return withLock_(function () {
-    const c = CacheService.getScriptCache();
+    const c = cache_();
     const u = bigGet_(key);
     if (!u || u.by !== me.u['帳號']) throw new Error('已超過可以復原的時間（15 分鐘），請直接修改資料。');
     if (u.perm && !me.can[u.perm]) throw new Error('你的帳號沒有這項功能的權限。');
@@ -719,12 +781,12 @@ function admUndo(token, key) {
       return { ok: true };
     }
     if (d.rule) {
-      const t = tblMk_(SH.RULE);
+      const t = tblMk_(d.rule.sh || SH.RULE);
       ruleUse_(t, d.rule.use);
       const nw = t.rows.filter(function (y) { return d.rule.drop && y['編號'] === d.rule.drop; });
       delRows_(t, nw);
       c.remove(key);
-      log_(me.name, '復原', d.rule.use, '辦法章程');
+      log_(me.name, '復原', d.rule.use, d.rule.sh ? '紙本申請單' : '辦法章程');
       return { ok: true };
     }
     if (d.items) {   // 刪除的整項器材（一項或多項）
@@ -762,14 +824,16 @@ function admUndo(token, key) {
         back.push(r);
       });
       putMany_(t, back);
-      PropertiesService.getScriptProperties().setProperty('PHNEXT', d.phones.next);
+      props_().setProperty('PHNEXT', d.phones.next);
       c.remove(key);
       log_(me.name, '復原', '', '舊借用單電話 ' + back.length + ' 張');
       return { ok: true };
     }
-    const lt = d.loans || d.gone ? tbl_(SH.LOAN) : null, ut = d.units ? tbl_(SH.UNIT) : null, at = d.apps ? tbl_(SH.APP) : null;
+    const lt = d.loans || d.gone || d.made ? tbl_(SH.LOAN) : null, ut = d.units ? tbl_(SH.UNIT) : null, at = d.apps ? tbl_(SH.APP) : null;
     const findBy = function (t, k, v) { return t.rows.filter(function (x) { return x[k] === v; })[0]; };
     // 先全部檢查，再一起寫回
+    const made = d.made ? findBy(lt, '單號', d.made['單號']) : null;
+    if (d.made && (!made || !same_(rowSnap_(SH.LOAN, made), d.made))) throw new Error('借用單 ' + d.made['單號'] + ' 之後已經取件或修改過，無法復原，請直接修改資料。');
     (d.loans || []).forEach(function (p) {
       const r = findBy(lt, '單號', p.before['單號']);
       if (!r || !same_(snap_(r), p.after)) throw new Error('借用單 ' + p.before['單號'] + ' 之後又被修改過，無法復原，請直接修改資料。');
@@ -813,6 +877,7 @@ function admUndo(token, key) {
     const lrows = (d.loans || []).map(function (p) { const r = findBy(lt, '單號', p.before['單號']); Object.keys(p.before).forEach(function (k) { r[k] = p.before[k]; }); return r; });
     if (lrows.length) putMany_(lt, lrows);
     (d.units || []).forEach(function (p) { const r = findBy(ut, '編號', p.before['編號']); Object.keys(p.before).forEach(function (k) { r[k] = p.before[k]; }); put_(ut, r); });
+    if (made) delRows_(lt, [made]);   // 申請放回待處理，轉出來的單拿掉
     (d.apps || []).forEach(function (a) { add_(at, snap_(a)); });
     (d.gone || []).forEach(function (a) { add_(lt, snap_(a)); });
     c.remove(key);
@@ -856,9 +921,27 @@ function admLoan(token, id) {
   const items = {};
   tbl_(SH.ITEM, true).rows.forEach(function (x) { if (codes[x['代號']]) items[x['代號']] = { name: x['名稱'], acc: splitList_(x['附帶配件']) }; });
   out.itemInfo = items;
-  const ec = getSettings_()['常用加借配件'];
-  out.exCommon = splitList_(ec == null ? SET_DEFS.filter(function (x) { return x[0] === '常用加借配件'; })[0][1] : ec).slice(0, 30);
+  out.exCommon = exCommon_();
   return out;
+}
+
+function exClean_(v) { return (Array.isArray(v) ? v : splitList_(v)).map(function (x) { return clip_(x, 30).replace(/[、,，\n]/g, ' ').trim(); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 30); }
+function exCommon_() { const v = getSettings_()['常用加借配件']; return exClean_(v == null ? SET_DEFS.filter(function (x) { return x[0] === '常用加借配件'; })[0][1] : v); }
+// 加借配件頁：清單、目前各借出幾個、取件時自行輸入過的（只有名稱和數量，沒有借用人資料）
+function admExtras(token) {
+  auth_(token, 'settings');
+  const list = exCommon_(), out = {}, used = {}, own = {};
+  tbl_(SH.ITEM, true).rows.forEach(function (x) { splitList_(x['附帶配件']).forEach(function (a) { own[a.replace(/\s*[×xX*]\s*\d+\s*$/, '')] = true; }); });
+  tbl_(SH.LOAN).rows.forEach(function (r) {
+    if (!r['加借配件'] || r['狀態'] === '已取消') return;
+    parseJ_(r['加借配件'], []).forEach(function (x) {
+      const left = extraLeft_(x);
+      if (left && openLoan_(r)) out[x.n] = (out[x.n] || 0) + left;
+      used[x.n] = (used[x.n] || 0) + x.q;
+    });
+  });
+  const typed = Object.keys(used).filter(function (n) { return list.indexOf(n) < 0 && !own[n]; }).map(function (n) { return { n: n, q: used[n] }; }).sort(function (a, b) { return b.q - a.q; }).slice(0, 12);
+  return { list: list, out: out, typed: typed };
 }
 
 // 加借配件（電池、線材…）：[{n 名稱, q 數量, back:[{q, ok, date, time, by}]}]
@@ -978,12 +1061,37 @@ function admReturn(token, id, d) {
     row['歸還人電話'] = clip_(d.tel, 30) || row['歸還人電話'] || '';
     row['收件同仁'] = me.name;
     if (d.depositBack) row['證件歸還'] = '是';
-    row['狀態'] = all ? (rets.some(function (r) { return !r.ok; }) || extras.some(function (x) { return (x.back || []).some(function (b) { return !b.ok; }); }) ? '歸還異常' : '已歸還') : '部分歸還';
+    row['狀態'] = all && !depOwe_(row) ? endState_(rets, extras) : '部分歸還';
     row['更新時間'] = now_();
     put_(l.t, row);
     clearCache_();
     log_(me.name, '歸還點收', row['單號'], list.map(function (x) { return x.u + (x.ok === false ? '（異常）' : ''); }).concat(exLog).join('、'));
-    return { ok: true, status: row['狀態'], undo: undoSave_(me, 'pickup', { loans: [{ before: before, after: snap_(row) }], units: unitBefore.map(function (b, i) { return { before: b, after: unitAfter[i] }; }) }) };
+    const un = {}, gone = {}; unitAfter.forEach(function (u) { un[u['編號']] = true; gone[u['器材代號']] = 0; });   // 標成異常的已經是維修中，不用再扣
+    return { ok: true, status: row['狀態'], hit: unitAfter.length ? impact_(un, gone) : [], undo: undoSave_(me, 'pickup', { loans: [{ before: before, after: snap_(row) }], units: unitBefore.map(function (b, i) { return { before: b, after: unitAfter[i] }; }) }) };
+  });
+}
+
+// 收了抵押證件、還沒還給借用人
+function depOwe_(r) { return !!r['抵押證件'] && r['抵押證件'] !== '無' && r['證件歸還'] !== '是'; }
+// 東西都還完後的狀態：有異常就是「歸還異常」
+function endState_(rets, extras) { return rets.some(function (r) { return !r.ok; }) || extras.some(function (x) { return (x.back || []).some(function (b) { return !b.ok; }); }) ? '歸還異常' : '已歸還'; }
+
+// 後來補還了。what：acc 少的配件；dep 抵押證件（器材都還了、只差證件的單，這時才結案）
+function admLoanSettle(token, id, what) {
+  const me = auth_(token, 'pickup');
+  return withLock_(function () {
+    const l = findLoan_(id), row = l.row, o = loanOut_(row), before = snap_(row), acc = what !== 'dep' && o.oweAcc, dep = what !== 'acc' && o.oweDep;
+    if (!acc && !dep) throw new Error('這張單沒有還沒還的' + (what === 'dep' ? '證件' : what === 'acc' ? '配件' : '配件或證件') + '，可能已經有人處理了。');
+    const owe = o.owe.filter(function (x) { return x === OWE_DEP ? dep : acc; }), rets = parseJ_(row['歸還明細'], []);
+    if (acc) {
+      rets.forEach(function (x) { if (!x.set && String(x.note || '').indexOf(OWE) >= 0) x.set = today_() + ' ' + me.name; });
+      row['歸還明細'] = JSON.stringify(rets);
+    }
+    if (dep) { row['證件歸還'] = '是'; if (o.only) row['狀態'] = endState_(rets, parseJ_(row['加借配件'], [])); }
+    row['更新時間'] = now_();
+    put_(l.t, row);
+    log_(me.name, '配件或證件補齊', row['單號'], owe.join('；'));
+    return { ok: true, undo: undoSave_(me, 'pickup', { loans: [{ before: before, after: snap_(row) }] }) };
   });
 }
 
@@ -992,6 +1100,7 @@ function admResolve(token, id) {
   return withLock_(function () {
     const l = findLoan_(id);
     if (l.row['狀態'] !== '歸還異常') throw new Error('只有「歸還異常」的單可以結案。');
+    if (depOwe_(l.row)) throw new Error('抵押證件還沒還給借用人，先按「證件已歸還」再結案。');
     l.row['狀態'] = '已歸還'; l.row['更新時間'] = now_();
     put_(l.t, l.row);
     log_(me.name, '異常結案', l.row['單號'], '');
@@ -1144,7 +1253,7 @@ function admPhoneClear(token, ids) {
   if (!phoneAdmin_(me)) throw new Error('你的帳號沒有這項功能的權限，請洽最高管理員。');
   const want = {}; (Array.isArray(ids) ? ids : []).forEach(function (x) { want[String(x)] = true; });
   return withLock_(function () {
-    const p = PropertiesService.getScriptProperties(), prev = p.getProperty('PHNEXT') || '', next = addMonths_(today_(), oldPhoneMonths_());
+    const p = props_(), prev = p.getProperty('PHNEXT') || '', next = addMonths_(today_(), oldPhoneMonths_());
     // 只動真的超過期限、已結案的單
     const rows = oldPhones_().filter(function (r) { return want[r['單號']]; });
     const undo = undoSave_(me, 'settings', { phones: { rows: rows.map(function (r) { return [r['單號'], r['電話'], r['歸還人電話']]; }), next: prev } });
@@ -1164,10 +1273,10 @@ function admItems(token) {
   const busy = outUnits_(tbl_(SH.LOAN).rows, '');
   return {
     items: tbl_(SH.ITEM, true).rows.filter(function (x) { return x['代號']; }).sort(function (a, b) { return (Number(a['排序']) || 999) - (Number(b['排序']) || 999); }).map(function (x) {
-      const o = itemOut_(x); o.show = x['顯示'] !== '否'; o.order = x['排序']; return o;
+      const o = itemOut_(x); o.show = x['顯示'] !== '否'; o.order = x['排序']; o.v = itemSig_(x); return o;
     }),
     units: units.map(function (u) {
-      return { u: u['編號'], c: u['器材代號'], prop: u['財產編號'], model: u['型號'] || '', brand: u['廠牌'] || '', state: unitState_(u['狀態']), place: u['存放位置'], check: u['最後盤點'], result: u['盤點結果'], note: u['備註'], out: busy[u['編號']] || '' };
+      return { u: u['編號'], c: u['器材代號'], prop: u['財產編號'], model: u['型號'] || '', brand: u['廠牌'] || '', state: unitState_(u['狀態']), place: u['存放位置'], check: u['最後盤點'], result: u['盤點結果'], note: u['備註'], out: busy[u['編號']] || '', v: unitSig_(u) };
     }),
     cats: CATS, states: UNIT_STATES
   };
@@ -1185,7 +1294,15 @@ function admItemSave(token, x, isNew) {
     let r = t.rows.filter(function (y) { return y['代號'] === code; })[0];
     if (isNew && r) throw new Error('代號 ' + code + ' 已經有人用了。');
     if (!isNew && !r) throw new Error('找不到這項器材。');
+    if (!isNew) stale_(x.v, itemSig_(r));
     const o = r || { '照片': '' };
+    if (!x.relOk) {
+      const had = splitList_(r ? r['常一起借'] : '').map(function (c) { return c.toUpperCase(); });
+      const add = splitList_(joinList_(x.rel, 10).toUpperCase()).filter(function (c) { return had.indexOf(c) < 0; });
+      if (add.indexOf(code) >= 0) throw new Error('「常一起借」不用填自己的代號（' + code + '）。');
+      const none = add.filter(function (c) { return !t.rows.some(function (y) { return y['代號'] === c; }); });
+      if (none.length) throw new Error('「常一起借」找不到這個代號：' + none.join('、') + '。請確認後再儲存。');
+    }
     o['代號'] = code; o['類別'] = CATS.indexOf(x.cat) >= 0 ? x.cat : CATS[0]; o['名稱'] = name;
     o['標籤'] = joinList_(x.tag, 8); o['附帶配件'] = accJoin_(x.acc); o['常一起借'] = joinList_(x.rel, 10).toUpperCase();
     o['說明'] = clip_(x.desc, 500); o['顯示'] = x.show === false ? '否' : '是'; o['排序'] = String(num_(x.order, t.rows.length + 1));
@@ -1195,7 +1312,7 @@ function admItemSave(token, x, isNew) {
     if (r) put_(t, o); else add_(t, o);
     clearCache_();
     log_(me.name, isNew ? '新增器材' : '修改器材', code, name);
-    return { ok: true };
+    return { ok: true, v: itemSig_(o) };
   });
 }
 
@@ -1246,7 +1363,7 @@ function admPhotoUndo(token, key) {
     const u = bigGet_(String(key));
     if (!u || u.by !== me.u['帳號']) throw new Error('已超過可以復原的時間（15 分鐘）。');
     writePhotos_(photoList_(u.code), u.srcs.map(function (x) { return { id: '', src: x }; }));
-    CacheService.getScriptCache().remove(String(key));
+    cache_().remove(String(key));
     return { ok: true };
   });
 }
@@ -1297,6 +1414,7 @@ function admUnitSave(token, x, isNew) {
     let r = t.rows.filter(function (y) { return y['編號'] === id; })[0];
     if (isNew && r) throw new Error('編號 ' + id + ' 已經存在。');
     if (!isNew && !r) throw new Error('找不到這台器材。');
+    if (!isNew) stale_(x.v, unitSig_(r), id);
     const o = r || {};
     o['編號'] = id;
     if (isNew) { if (items.indexOf(x.c) < 0) throw new Error('找不到器材代號。'); o['器材代號'] = x.c; }
@@ -1305,7 +1423,7 @@ function admUnitSave(token, x, isNew) {
     if (r) put_(t, o); else add_(t, o);
     clearCache_();
     log_(me.name, isNew ? '新增器材單位' : '修改器材單位', id, o['狀態']);
-    return { ok: true };
+    return { ok: true, v: unitSig_(o) };
   });
 }
 
@@ -1323,12 +1441,15 @@ function admUnitsSave(token, list) {
       const r = by[String(x.u)]; if (!r) return;
       if (x.state != null) x.state = unitState_(x.state);
       if (x.state != null && UNIT_STATES.indexOf(x.state) < 0) throw new Error(r['編號'] + ' 的狀態不正確：' + x.state);
+      const col = { prop: '財產編號', model: '型號', brand: '廠牌', place: '存放位置', state: '狀態' };   // 只比對這次改的欄位
+      if (x.was) Object.keys(col).forEach(function (k) { if (x.was[k] != null && x[k] != null && String(k === 'state' ? unitState_(r[col[k]]) : r[col[k]] || '') !== String(x.was[k])) throw new Error(r['編號'] + '：' + STALE); });
       prev.push({ u: r['編號'], prop: r['財產編號'] || '', model: r['型號'] || '', brand: r['廠牌'] || '', place: r['存放位置'] || '', state: unitState_(r['狀態']) });
       if (x.prop != null) r['財產編號'] = clip_(x.prop, 40);
       if (x.model != null) r['型號'] = clip_(x.model, 60);
       if (x.brand != null) r['廠牌'] = clip_(x.brand, 40);
       if (x.place != null) r['存放位置'] = clip_(x.place, 40);
       if (x.state != null) r['狀態'] = x.state;
+      prev[prev.length - 1].v = unitSig_(r);
       done.push(r);
     });
     putMany_(t, done);
@@ -1336,6 +1457,40 @@ function admUnitsSave(token, list) {
     log_(me.name, '修改器材單位', done.map(function (r) { return r['編號']; }).join('、'), '');
     return { saved: done.length, prev: prev };
   });
+}
+
+// 這幾台不能借之後，哪些預訂和待處理申請會受影響。un：不能借的編號；gone：每項器材還要再扣掉幾台
+function impact_(un, gone) {
+  const today = today_(), out = [];
+  const see = function (r, app) {
+    const a = d_(r['借用日']) < today ? today : d_(r['借用日']), b = d_(r['歸還日']), w = [];
+    if (!a || !b || b < today) return;
+    parseJ_(r['器材'], []).forEach(function (x) {
+      if (gone[x.c] == null) return;
+      const mine = (x.u || []).filter(function (u) { return un[u]; });
+      if (mine.length) { w.push('指定 ' + mine.join('、')); return; }
+      if (x.u && x.u.length) return;
+      const av = availability_(a, b, r['單號'], true)[x.c], left = Math.max(0, (av ? av.avail : 0) - gone[x.c]);
+      if (num_(x.q, 1) > left) w.push(x.n + ' 要 ' + x.q + ' 台，只剩 ' + left + ' 台');
+    });
+    if (w.length) out.push({ id: r['單號'], name: r['申請人'], dept: r['單位'], start: d_(r['借用日']), end: b, app: app, why: w.join('；') });
+  };
+  tbl_(SH.LOAN).rows.forEach(function (r) { if (r['狀態'] === '預訂') see(r, false); });
+  liveApps_().forEach(function (r) { see(r, true); });
+  return out.sort(byStart_).slice(0, 200);
+}
+// list：準備改狀態的 [{u, state}]（只查詢，不改資料）
+function admUnitsImpact(token, list) {
+  const me = auth_(token);
+  if (!me.can.items && !me.can.inventory) throw new Error('你的帳號沒有這項功能的權限，請洽最高管理員。');
+  const by = {}, un = {}, gone = {};
+  tbl_(SH.UNIT).rows.forEach(function (r) { by[r['編號']] = r; });
+  (Array.isArray(list) ? list : []).slice(0, 2000).forEach(function (x) {
+    const r = by[String(x && x.u)];
+    if (!r || x.state == null || lendable_(x.state, true) || !lendable_(r['狀態'], true) || un[r['編號']]) return;
+    un[r['編號']] = true; gone[r['器材代號']] = (gone[r['器材代號']] || 0) + 1;
+  });
+  return { list: Object.keys(un).length ? impact_(un, gone) : [] };
 }
 
 function admUnitsState(token, ids, state) {
@@ -1360,9 +1515,9 @@ function admUnitsState(token, ids, state) {
 function admUsers(token) {
   const me = auth_(token, 'users');
   return {
-    users: tbl_(SH.USER).rows.map(function (u) { return { acc: u['帳號'], name: u['姓名'], role: u['角色'], state: u['狀態'], last: u['最後登入'] }; }),
-    perms: tbl_(SH.PERM).rows.map(function (p) { return { key: p['功能代碼'], label: p['功能'], admin: p['管理員'] === '是', staff: p['工讀生'] === '是' }; }),
-    me: me.u['帳號'], roles: ROLES
+    users: tbl_(SH.USER).rows.map(function (u) { return { acc: u['帳號'], name: u['姓名'], role: u['角色'], state: u['狀態'], last: u['最後登入'], pic: picOf_(u['帳號']) }; }),
+    perms: tbl_(SH.PERM).rows.map(function (p) { return { key: p['功能代碼'], label: (PERMS.filter(function (d) { return d[0] === p['功能代碼']; })[0] || [])[1] || p['功能'], admin: p['管理員'] === '是', staff: p['工讀生'] === '是' }; }),
+    me: me.u['帳號'], roles: ROLES, pv: permSig_(), test: ENV_ ? null : testInfo_()
   };
 }
 
@@ -1391,9 +1546,25 @@ function admUserUpdate(token, x) {
   });
 }
 
-function admPermsSave(token, list) {
+// 重設密碼：產生一組臨時密碼，只在這次顯示；對方登入後一定要換成自己的，舊的登入全部失效
+function admUserReset(token, acc) {
   const me = auth_(token, 'users');
+  if (String(acc) === me.u['帳號']) throw new Error('自己的密碼請由另一位最高管理員重設，或從試算表選單「3. 修改帳號密碼」設定。');
+  const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const pw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid(), Utilities.Charset.UTF_8).slice(0, 8).map(function (b) { return abc.charAt((b & 255) % abc.length); }).join('');
   return withLock_(function () {
+    const t = tbl_(SH.USER), u = t.rows.filter(function (y) { return y['帳號'] === String(acc); })[0];
+    if (!u) throw new Error('找不到這個帳號。');
+    setPw_(u, pw); u['需改密碼'] = '是'; u['錯誤次數'] = '0'; u['鎖定至'] = '';
+    put_(t, u);
+    log_(me.name, '重設密碼', u['帳號'], '');
+    return { ok: true, pw: pw };
+  });
+}
+function admPermsSave(token, list, base) {
+  const me = auth_(token, 'users');
+  withLock_(function () {
+    stale_(base, permSig_());
     const t = tbl_(SH.PERM);
     const done = [];
     (list || []).forEach(function (p) {
@@ -1402,18 +1573,34 @@ function admPermsSave(token, list) {
     });
     putMany_(t, done);
     log_(me.name, '修改權限', '', '');
-    return { ok: true };
   });
+  return { ok: true, v: permSig_() };
 }
+
+/* ===================== 避免兩人同時改，後存的蓋掉先存的 =====================
+   讀取時附上內容的指紋，儲存時帶回來比對；不一樣代表中間有人改過，就不寫入。 */
+const STALE = '這份資料剛剛有人改過。為了不蓋掉對方的內容，這次沒有變更。';
+function sig_(v) {
+  const s = JSON.stringify(v); let a = 5381, b = 52711;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a, 33) ^ c; b = Math.imul(b, 31) ^ c; }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36) + s.length.toString(36);
+}
+function stale_(base, now, what) { if (base && String(base) !== now) throw new Error((what ? what + '：' : '') + STALE); }
+function rowSig_(r, keys) { return sig_(keys.map(function (k) { return k === '狀態' ? unitState_(r[k]) : String(r[k] == null ? '' : r[k]); })); }
+function itemSig_(r) { return rowSig_(r, ['類別', '名稱', '標籤', '附帶配件', '常一起借', '說明', '顯示', '排序', '每單限借']); }
+function unitSig_(r) { return rowSig_(r, ['財產編號', '型號', '廠牌', '存放位置', '狀態', '備註']); }
+function permSig_() { return sig_(tbl_(SH.PERM).rows.map(function (p) { return [p['功能代碼'], p['管理員'] === '是', p['工讀生'] === '是']; })); }
+function termSig_() { return sig_([termList_(), closedList_().map(function (x) { return [x.note, x.dates]; }), getSettings_()['週末不開放借還'] !== '否']); }
+function lookSig_() { const s = getSettings_(); return sig_([getLook_(), INFO_KEYS.map(function (k) { return s[k] || ''; })]); }
 
 /* ===================== 後台：學期、不開放借用日、設定 ===================== */
 
 function admTerms(token) {
   auth_(token, 'terms');
-  return { terms: termList_(), closed: closedList_(), weekend: getSettings_()['週末不開放借還'] !== '否' };
+  return { terms: termList_(), closed: closedList_(), weekend: getSettings_()['週末不開放借還'] !== '否', v: termSig_() };
 }
 
-function admTermsSave(token, terms, closed, weekend) {
+function admTermsSave(token, terms, closed, weekend, base) {
   const me = auth_(token, 'terms');
   const tl = (terms || []).map(function (x) {
     const y = clip_(x.year, 4), s = clip_(x.sem, 2), a = d_(x.start), b = d_(x.end);
@@ -1429,14 +1616,37 @@ function admTermsSave(token, terms, closed, weekend) {
     if (uniq.length > 1000) throw new Error('一筆最多 1000 天，請分成幾筆設定。');
     return [uniq[0], uniq[uniq.length - 1], clip_(x.note, 40), packDates_(uniq)];
   }).filter(Boolean).sort(function (p, q) { return p[0] < q[0] ? -1 : 1; });
-  return withLock_(function () {
+  withLock_(function () {
+    stale_(base, termSig_());
     replaceAll_(SH.TERM, tl);
     replaceAll_(SH.CLOSE, cl);
     if (weekend != null) setSetting_('週末不開放借還', weekend ? '是' : '否');
     clearCache_();
     log_(me.name, '修改學期設定', '', '');
-    return { ok: true };
   });
+  return { ok: true, v: termSig_() };
+}
+// 新增不開放的日子之前：列出那幾天要取件或歸還的單（只查詢，不改資料）
+function admClosedImpact(token, dates, weekend) {
+  auth_(token, 'terms');
+  const on = {}, today = today_(), out = [];
+  (Array.isArray(dates) ? dates : []).slice(0, 1000).forEach(function (x) { on[d_(x)] = true; });
+  const hit = function (d) { if (!d || d < today) return false; const w = new Date(d + 'T00:00:00Z').getUTCDay(); return !!on[d] || !!weekend && (w === 0 || w === 6); };
+  const md = function (d) { return Number(d.slice(5, 7)) + '/' + Number(d.slice(8)); };
+  const add = function (r, app, both) {
+    const a = d_(r['借用日']), b = d_(r['歸還日']), w = [];
+    if (both && hit(a)) w.push(md(a) + ' 取件');
+    if (hit(b)) w.push(md(b) + ' 歸還');
+    if (w.length) out.push({ id: r['單號'], name: r['申請人'], dept: r['單位'], start: a, end: b, app: app, why: w.join('、') });
+  };
+  tbl_(SH.LOAN).rows.forEach(function (r) { if (ACTIVE.indexOf(r['狀態']) >= 0) add(r, false, r['狀態'] === '預訂'); });
+  liveApps_().forEach(function (r) { add(r, true, true); });
+  return { list: out.sort(byStart_) };
+}
+// 還在紙本期限內的待處理申請
+function liveApps_() {
+  const due = dueFn_(), now = now_();
+  return tbl_(SH.APP).rows.filter(function (r) { const d = due(r['送出時間']); return !(d && d < now); });
 }
 
 function admSettings(token) {
@@ -1445,10 +1655,17 @@ function admSettings(token) {
   return { list: SET_DEFS.map(function (d) { return { key: d[0], value: s[d[0]] != null ? s[d[0]] : d[1], note: d[2] }; }) };
 }
 
-function admSettingsSave(token, map) {
+function admSettingsSave(token, map, base) {
   const me = auth_(token, 'settings');
   map = map || {};
   return withLock_(function () {
+    const cur = getSettings_();
+    SET_DEFS.forEach(function (def) {
+      const k = def[0];
+      if (!base || !Object.prototype.hasOwnProperty.call(map, k) || !Object.prototype.hasOwnProperty.call(base, k)) return;
+      const nm = function (v) { v = k === '常用加借配件' ? exClean_(v).join('、') : String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); return SET_RANGE[k] && v !== '' && isFinite(Number(v)) ? String(Math.round(Number(v))) : v; };
+      if (nm(cur[k] != null ? cur[k] : def[1]) !== nm(base[k])) throw new Error(STALE);
+    });
     const sh = book_().getSheetByName(SH.SET);
     const v = sh.getDataRange().getValues(), at = {};
     for (let i = 1; i < v.length; i++) at[String(v[i][0])] = i + 1;
@@ -1458,16 +1675,19 @@ function admSettingsSave(token, map) {
       const k = def[0];
       if (!Object.prototype.hasOwnProperty.call(map, k) || /^外觀設定/.test(def[2])) return;
       // 「更多注意事項」一行一條，要保留換行
-      let val = k === '更多注意事項' ? String(map[k] == null ? '' : map[k]).split(/\r?\n/).map(function (x) { return clip_(x, 500); }).filter(String).join('\n').slice(0, 3000) : clip_(map[k], 500);
+      let val = k === '更多注意事項' ? String(map[k] == null ? '' : map[k]).split(/\r?\n/).map(function (x) { return clip_(x, 500); }).filter(String).join('\n').slice(0, 3000) : k === '常用加借配件' ? exClean_(map[k]).join('、') : clip_(map[k], 500);
       if (SET_RANGE[k]) {
         const n = Number(val);
         if (!(n >= SET_RANGE[k][0] && n <= SET_RANGE[k][1])) throw new Error(k + ' 要在 ' + SET_RANGE[k][0] + '～' + SET_RANGE[k][1] + ' 之間。');
         val = String(Math.round(n));
       }
+      if (k === 'AI 選器材' && ['上架', '下架'].indexOf(val) < 0) throw new Error('請選上架或下架。');
       if (k === '網頁網址' && val && !/^https:\/\/script\.google\.com\//.test(val)) throw new Error('網頁網址要是 https://script.google.com/ 開頭。');
       if (k === 'AI 筆記本網址' && val && !AI_URL_RE.test(val)) throw new Error('請貼上 Gemini Notebook 的分享連結（https://notebook.google.com/ 開頭）。');
       todo.push([def, val]);
     });
+    const os = getSettings_();
+    if (!os['申請單中心名稱'] && todo.some(function (x) { return x[0][0] === '中心名稱' && x[1] !== os['中心名稱']; })) sh.appendRow(['申請單中心名稱', safe_(formOrg_()), '紙本申請單原本印的名稱']);
     todo.forEach(function (x) {
       const k = x[0][0];
       if (at[k]) sh.getRange(at[k], 2).setValue(safe_(x[1])); else sh.appendRow([k, safe_(x[1]), x[0][2]]);
@@ -1500,7 +1720,7 @@ function aiRows_() {
 }
 // 內容有變才寫入；force：不管有沒有變都重寫
 function aiWrite_(force) {
-  const p = PropertiesService.getScriptProperties(), id = p.getProperty('AISID');
+  const p = props_(), id = p.getProperty('AISID');
   if (!id) return { on: false };
   const lock = LockService.getUserLock();   // 和借用資料的鎖定分開，不會卡住存檔
   if (!lock.tryLock(15000)) return { on: true, busy: true };
@@ -1534,14 +1754,14 @@ function aiTick(e) { if (e && e.triggerUid) aiWrite_(false); }
 function aiTriggers_() { return ScriptApp.getProjectTriggers().filter(function (g) { return g.getHandlerFunction() === 'aiTick'; }); }
 function admAiStatus(token) {
   auth_(token, 'settings');
-  const p = PropertiesService.getScriptProperties(), id = p.getProperty('AISID');
+  const p = props_(), id = p.getProperty('AISID');
   return { on: !!id, url: id ? 'https://docs.google.com/spreadsheets/d/' + id + '/edit' : '', at: p.getProperty('AIAT') || '', chk: p.getProperty('AICHK') || '', err: p.getProperty('AIERR') || '' };
 }
 // 啟用：建立試算表（已經有就沿用）與每 5 分鐘的自動檢查
 function admAiSetup(token) {
-  const me = auth_(token, 'settings');
+  const me = auth_(token, 'settings'); noTest_();
   withLock_(function () {
-    const p = PropertiesService.getScriptProperties();
+    const p = props_();
     if (!p.getProperty('AISID')) {
       let id = p.getProperty('AISID_OLD');
       if (id) { try { SpreadsheetApp.openById(id).getSheets(); } catch (e) { id = ''; } }
@@ -1554,9 +1774,9 @@ function admAiSetup(token) {
   return admAiStatus(token);
 }
 function admAiStop(token) {
-  const me = auth_(token, 'settings');
+  const me = auth_(token, 'settings'); noTest_();
   withLock_(function () {
-    const p = PropertiesService.getScriptProperties(), id = p.getProperty('AISID');
+    const p = props_(), id = p.getProperty('AISID');
     aiTriggers_().forEach(function (g) { ScriptApp.deleteTrigger(g); });
     if (id) p.setProperty('AISID_OLD', id);   // 試算表留著，下次啟用沿用同一份，筆記本不用重新加
     p.setProperty('AISID', '');
@@ -1586,13 +1806,34 @@ function getLook_() {
     accent: /^#[0-9a-f]{6}$/i.test(o['凸顯色']) ? o['凸顯色'] : LOOK_DEF.accent,
     mode: LOOK_MODES.indexOf(o['深色模式']) >= 0 ? o['深色模式'] : LOOK_DEF.mode,
     logo: /^data:image\//.test(o['淺色Logo']) ? o['淺色Logo'] : '',
-    logoDark: /^data:image\//.test(o['深色Logo']) ? o['深色Logo'] : ''
+    logoDark: /^data:image\//.test(o['深色Logo']) ? o['深色Logo'] : '',
+    foot: footClean_(parseJ_(o['頁尾'], null))
   };
   if (!own) bigPut_(key, look, 21600);
   return look;
 }
 
-function admLook(token) { auth_(token, 'look'); return { look: getLook_(), def: LOOK_DEF, modes: LOOK_MODES }; }
+// 頁尾：on＝顯示哪幾欄、t＝欄位標題、links＝相關網站、tel＝電話的標示、more＝其他資訊、end＝最下面那一行；沒設定過就是 null（用預設）
+const FOOT_COLS = ['cat', 'help', 'site', 'me'];
+const INFO_KEYS = ['中心名稱', '分機', '辦公室位置', '服務時間', '網頁網址'];
+function footClean_(x, strict) {
+  if (!x || typeof x !== 'object') return null;
+  const o = { on: {}, t: {}, links: [], tel: clip_(x.tel, 10), more: String(x.more == null ? '' : x.more).split(/\r?\n/).map(function (y) { return clip_(y, 80); }).filter(String).slice(0, 5).join('\n'), end: clip_(x.end, 80) };
+  FOOT_COLS.forEach(function (k) { o.on[k] = !(x.on && x.on[k] === false); if (k !== 'me') o.t[k] = clip_(x.t && x.t[k], 12); });
+  (Array.isArray(x.links) ? x.links : []).slice(0, 10).forEach(function (y) {
+    const n = clip_(y && y[0], 40), u = clip_(y && y[1], 300);
+    if (!n && !u) return;
+    if (!n || !tipUrlOk_('網站', u)) { if (strict) throw new Error('相關網站「' + (n || u) + '」要有名稱，網址要以 https:// 或 http:// 開頭。'); return; }
+    o.links.push([n, u]);
+  });
+  return o;
+}
+function admLook(token) {
+  auth_(token, 'look');
+  const s = getSettings_(), info = {};
+  INFO_KEYS.forEach(function (k) { info[k] = s[k] || ''; });
+  return { look: getLook_(), def: LOOK_DEF, modes: LOOK_MODES, info: info, v: lookSig_() };
+}
 
 function admLookSave(token, x) {
   const me = auth_(token, 'look');
@@ -1604,12 +1845,18 @@ function admLookSave(token, x) {
     const v = String(x[k] == null ? '' : x[k]);
     if (v && v !== 'keep' && (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) || v.length > 40000)) throw new Error('Logo 圖片格式不正確或太大，請換一張。');
   });
-  return withLock_(function () {
+  const out = withLock_(function () {
+    stale_(x.v, lookSig_());
     const sh = book_().getSheetByName(SH.SET);
     const v = sh.getDataRange().getValues();
     const want = { '系統名稱': name, '主題色': x.brand.toUpperCase(), '凸顯色': x.accent.toUpperCase(), '深色模式': x.mode };
     if (x.logo !== 'keep') want['淺色Logo'] = x.logo || '';
     if (x.logoDark !== 'keep') want['深色Logo'] = x.logoDark || '';
+    if (x.foot !== undefined) { const ft = footClean_(x.foot, true); want['頁尾'] = ft ? JSON.stringify(ft) : ''; }
+    if (x.info && x.info['網頁網址'] && x.info['網頁網址'] !== getSettings_()['網頁網址'] && !/^https:\/\/script\.google\.com\//.test(x.info['網頁網址'])) throw new Error('申請頁網址要是 https://script.google.com/ 開頭。');
+    if (x.info) INFO_KEYS.forEach(function (k) { if (x.info[k] != null) want[k] = clip_(x.info[k], 500); });
+    const os = getSettings_();   // 第一次改網頁的中心名稱時，把申請單原本印的名稱留下來
+    if (want['中心名稱'] != null && want['中心名稱'] !== os['中心名稱'] && !os['申請單中心名稱']) want['申請單中心名稱'] = formOrg_();
     const done = {};
     for (let i = 1; i < v.length; i++) { const k = String(v[i][0]); if (k in want) { sh.getRange(i + 1, 2).setNumberFormat('@').setValue(safe_(want[k])); done[k] = true; } }
     Object.keys(want).forEach(function (k) { if (!done[k]) sh.appendRow([k, safe_(want[k]), '外觀設定']); });
@@ -1617,6 +1864,8 @@ function admLookSave(token, x) {
     log_(me.name, '修改外觀設定', '', name + ' ' + x.brand + ' ' + x.accent + ' ' + x.mode);
     return { ok: true, look: getLook_() };
   });
+  out.v = lookSig_();
+  return out;
 }
 
 /* ===================== 教學 ===================== */
@@ -1875,6 +2124,63 @@ function admRuleUse(token, id) {
     ruleUse_(t, String(id));
     log_(me.name, '改用辦法章程舊版', String(id), '');
     return { ok: true, undo: undoSave_(me, 'settings', { rule: { use: prev } }) };
+  });
+}
+
+/* ===================== 紙本申請單：每次更換留一版，可以換回舊版 ===================== */
+// 還沒換過版本時，用「設定」分頁原本的更新日期和注意事項
+// 申請單上的中心名稱和網頁的分開：版本裡沒有寫的（以前存的），用分開前的名稱
+function formOrg_() { const s = getSettings_(); return s['申請單中心名稱'] || s['中心名稱'] || ''; }
+function formDef_() {
+  const s = getSettings_(), L = function (v) { return String(v || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean); };
+  return { org: formOrg_(), title: '特殊器材借用申請單', date: s['申請單更新日期'] || '', notes: [s['注意事項1'], s['注意事項2'], s['注意事項3']].filter(Boolean), more: L(s['更多注意事項']), rows: 5, labels: {} };
+}
+function formClean_(x) {
+  x = x || {};
+  const list = function (v, n) { return (Array.isArray(v) ? v : []).map(function (y) { return clip_(y, 500); }).filter(String).slice(0, n); };
+  const labels = {}, src = x.labels && typeof x.labels === 'object' ? x.labels : {};
+  Object.keys(src).slice(0, 40).forEach(function (k) { if (/^[a-z][a-zA-Z0-9]{1,11}$/.test(k)) labels[k] = String(src[k] == null ? '' : src[k]).split(/\r?\n/).map(function (y) { return clip_(y, 60); }).filter(String).slice(0, 4).join('\n'); });
+  const who = {}, ws = x.who && typeof x.who === 'object' ? x.who : {};   // 哪些格子由申請人（a）或中心（s）填，只存和預設不同的
+  ['sign', 'ext', 'dep', 'lend', 'back', 'idback', 'cond', 'ret', 'rettel', 'recv'].forEach(function (k) { if (ws[k] === 'a' || ws[k] === 's') who[k] = ws[k]; });
+  return { org: clip_(x.org, 80) || formOrg_(), title: clip_(x.title, 40), date: clip_(x.date, 30), notes: list(x.notes, 12), more: list(x.more, 30), rows: Math.min(12, Math.max(1, Math.round(Number(x.rows)) || 5)), labels: labels, who: who };
+}
+function formNow_() {
+  const r = tblSoft_(SH.FORM).rows.filter(function (x) { return x['狀態'] === '使用中' && x['內容']; })[0];
+  return r ? formClean_(parseJ_(r['內容'], {})) : formDef_();
+}
+// 第一次更換前，先把原本的內容存成一列，之後才換得回來
+function formTbl_() {
+  const def = formDef_(), t = tblMk_(SH.FORM);
+  if (!t.rows.length) add_(t, { '編號': 'F-0000', '名稱': def.title, '更新日期': def.date, '內容': JSON.stringify(def), '來源': '原本的申請單', '狀態': '使用中', '建立時間': now_(), '建立者': '' });
+  return t;
+}
+function admForms(token) {
+  auth_(token, 'settings');
+  const L = tblSoft_(SH.FORM).rows.filter(function (r) { return r['編號']; }).reverse().slice(0, 30).map(function (r) {
+    return { id: r['編號'], src: r['來源'], on: r['狀態'] === '使用中', at: r['建立時間'], by: r['建立者'], f: formClean_(parseJ_(r['內容'], {})) };
+  });
+  return { list: L.length ? L : [{ id: '', src: '原本的申請單', on: true, at: '', by: '', f: formDef_() }], hours: getSettings_()['紙本單繳交期限'] || '24' };
+}
+function admFormSave(token, x) {
+  const me = auth_(token, 'settings'), f = formClean_(x);
+  if (!clip_(x && x.org, 80)) throw new Error('請填寫申請單上的中心名稱。');
+  if (!f.title) throw new Error('請填寫申請單名稱。');
+  if (same_(f, formClean_(formNow_()))) throw new Error('內容和目前的版本一樣，不需要更換。');
+  return withLock_(function () {
+    const t = formTbl_(), prev = ruleCur_(t), id = nextId_('F');
+    add_(t, { '編號': id, '名稱': f.title, '更新日期': f.date, '內容': JSON.stringify(f), '來源': clip_(x.src, 80) || '直接修改', '狀態': '舊版', '建立時間': now_(), '建立者': me.name });
+    ruleUse_(t, id);
+    log_(me.name, '更換紙本申請單', id, f.title + ' ' + f.date);
+    return { ok: true, id: id, undo: undoSave_(me, 'settings', { rule: { use: prev, drop: id, sh: SH.FORM } }) };
+  });
+}
+function admFormUse(token, id) {
+  const me = auth_(token, 'settings');
+  return withLock_(function () {
+    const t = formTbl_(), prev = ruleCur_(t);
+    ruleUse_(t, String(id));
+    log_(me.name, '改用紙本申請單舊版', String(id), '');
+    return { ok: true, undo: undoSave_(me, 'settings', { rule: { use: prev, sh: SH.FORM } }) };
   });
 }
 
@@ -2155,6 +2461,7 @@ function admUnitsRestore(token, list) {
     const done = [];
     (list || []).slice(0, 2000).forEach(function (x) {
       const r = by[String(x.u)]; if (!r) return;
+      stale_(x.v, unitSig_(r), r['編號']);
       if (x.state != null && UNIT_STATES.indexOf(unitState_(x.state)) >= 0) r['狀態'] = unitState_(x.state);
       if (x.place != null) r['存放位置'] = clip_(x.place, 40);
       if (x.prop != null) r['財產編號'] = clip_(x.prop, 40);
@@ -2463,14 +2770,22 @@ function findLoan_(id) {
   return { t: t, row: row };
 }
 
+const OWE = '未歸還配件：', OWE_DEP = '抵押證件還沒還給借用人';
 function loanOut_(r) {
   const outs = parseJ_(r['借出明細'], []), rets = parseJ_(r['歸還明細'], []);
   const ret = {}; rets.forEach(function (x) { ret[x.u] = true; });
   const extras = parseJ_(r['加借配件'], []).map(function (x) { return { n: x.n, q: x.q, back: x.back || [], left: extraLeft_(x) }; });
   // 最後一次點收的時間（器材或加借配件）
   const lastRet = extras.reduce(function (a, x) { return a.concat(x.back); }, rets.slice()).sort(function (a, b) { return String(a.at || '') < String(b.at || '') ? -1 : 1; }).pop() || {};
+  // 已經點收、但配件或證件還沒還的，列出來提醒；按「已補齊」後就不再顯示
+  const owe = rets.filter(function (x) { return !x.set && String(x.note || '').indexOf(OWE) >= 0; }).map(function (x) { return x.u + ' 的配件：' + String(x.note).split(OWE).pop(); });
+  const oweAcc = owe.length > 0, st = r['狀態'];
+  // only：器材和加借配件都還了，只差證件，所以還沒結案
+  const only = st === '部分歸還' && depOwe_(r) && outs.every(function (x) { return ret[x.u]; }) && extras.every(function (x) { return !x.left; });
+  const oweDep = only || (['已歸還', '歸還異常'].indexOf(st) >= 0 && depOwe_(r));
+  if (oweDep) owe.push(OWE_DEP);
   return {
-    extras: extras,
+    extras: extras, owe: owe, oweAcc: oweAcc, oweDep: oweDep, only: only,
     id: r['單號'], status: r['狀態'], how: r['建立方式'], name: r['申請人'], dept: r['單位'], phone: r['電話'], place: r['使用地點'],
     start: d_(r['借用日']), end: d_(r['歸還日']), applyDate: d_(r['申請日']), items: parseJ_(r['器材'], []), summary: r['器材摘要'],
     ext: r['分機'], deposit: r['抵押證件'], outs: outs, outAt: r['借出時間'], outBy: r['借出同仁'], rets: rets,
@@ -2558,8 +2873,9 @@ function unpackDates_(txt) {
 function auth_(token, perm, allowMustChange) {
   if (!/^[0-9a-f-]{44}$/.test(String(token || ''))) throw new Error('LOGIN');
   const c = CacheService.getScriptCache();
-  const tk = cacheGet_('tk_' + token);
+  const tk = parseJ_(c.get('tk_' + token), null);
   if (!tk) throw new Error('LOGIN');
+  if ((tk.e || '') !== ENV_) env_(tk.e === 'T' ? 'T' : '');   // 測試帳號：這次執行全部改用測試資料
   const A = authData_();
   const u = Object.prototype.hasOwnProperty.call(A.users, tk.u) ? A.users[tk.u] : null;
   if (!u || u['狀態'] === '停用' || tk.s !== u.s) { c.remove('tk_' + token); throw new Error('LOGIN'); }
@@ -2592,8 +2908,38 @@ function permsOf_(role, perms) {
 }
 
 function meOut_(u) {
-  return { acc: u['帳號'], name: u['姓名'], role: u['角色'], mustChange: u['需改密碼'] === '是', can: permsOf_(u['角色']), url: getSettings_()['網頁網址'] || '' };
+  return { acc: u['帳號'], name: u['姓名'], role: u['角色'], mustChange: u['需改密碼'] === '是', pic: picOf_(u['帳號']), test: ENV_ ? testProp_('TESTAT') || now_() : '', can: permsOf_(u['角色']), url: getSettings_()['網頁網址'] || '' };
 }
+
+/* ===================== 我的帳號：頭像 ===================== */
+function picRow_(acc) { return tblSoft_(SH.PIC).rows.filter(function (x) { return x['帳號'] === acc; })[0]; }
+function picOf_(acc) { const r = picRow_(acc); return r && /^data:image\//.test(r['圖片']) ? r['圖片'] : ''; }
+function picOk_(v) {
+  v = String(v || '');
+  if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) || v.length > 40000) throw new Error('圖片格式不正確或太大，請換一張。');
+  return v;
+}
+function admMe(token) {
+  const me = auth_(token), r = picRow_(me.u['帳號']);
+  return { me: meOut_(me.u), cfg: r ? parseJ_(r['設定'], null) : null };
+}
+// 每個人只能改自己的頭像；cfg 是自己組合時選的零件，下次打開可以接著改
+function admMeSave(token, x) {
+  const me = auth_(token), acc = me.u['帳號'], cfg = {};
+  x = x || {};
+  const pic = x.pic ? picOk_(x.pic) : '';
+  if (x.cfg && typeof x.cfg === 'object') ['h', 'b', 'i', 'g', 'hc', 'sk', 'cc', 'bg', 'v'].forEach(function (k) { const v = String(x.cfg[k] || ''); if (/^[A-Za-z0-9-]{1,24}$/.test(v)) cfg[k] = v; });
+  return withLock_(function () {
+    const t = tblMk_(SH.PIC), r = t.rows.filter(function (y) { return y['帳號'] === acc; })[0];
+    // 不開放自己上傳：只能用預設頭像，或自己組合的
+    if (pic && !cfg.h && !(r && r['圖片'] === pic)) throw new Error('請從預設頭像挑選，或自己組合。');
+    const o = { '帳號': acc, '圖片': pic, '設定': Object.keys(cfg).length ? JSON.stringify(cfg) : '', '更新時間': now_() };
+    if (!pic) { if (r) delRows_(t, [r]); } else if (r) { Object.keys(o).forEach(function (k) { r[k] = o[k]; }); put_(t, r); } else add_(t, o);
+    log_(me.name, pic ? '更換頭像' : '移除頭像', '', '');
+    return { ok: true, me: meOut_(me.u) };
+  });
+}
+function admAvatarKit(token) { auth_(token); return avatarKit_(); }
 
 function addUser_(acc, name, role, pw) {
   const t = tbl_(SH.USER);
@@ -2612,12 +2958,255 @@ function hash_(pw, salt) {
 }
 function cleanAcc_(s) { s = String(s || '').trim().toLowerCase(); return /^[a-z0-9_]{3,20}$/.test(s) ? s : ''; }
 
+/* ===================== 測試帳號 =====================
+   三個身分各可以有一個測試帳號，由最高管理員在「帳號與權限」建立。用測試帳號登入後，
+   所有讀寫都換到另一份「測試用」試算表，快取、單號、設定值也分開存，碰不到正式資料；申請頁永遠只用正式資料。 */
+let ENV_ = '';   // 空白＝正式；'T'＝測試資料
+const TEST_NAMES = { '最高管理員': '測試最高管理員', '管理員': '測試管理員', '工讀生': '測試工讀生' };
+const TEST_STAFF = [['demo_wang', '王小芸', '管理員'], ['demo_chen', '陳冠宇', '工讀生'], ['demo_lin', '林思妤', '工讀生']];   // 模擬單上的經手人，密碼是亂數，不能登入
+// 快取、設定值：測試時一律加上前綴，和正式的分開
+function cache_() {
+  const c = CacheService.getScriptCache(); if (!ENV_) return c;
+  const p = ENV_ + '~';
+  return {
+    get: function (k) { return c.get(p + k); }, put: function (k, v, s) { c.put(p + k, v, s); }, remove: function (k) { c.remove(p + k); },
+    putAll: function (o, s) { const n = {}; Object.keys(o).forEach(function (k) { n[p + k] = o[k]; }); c.putAll(n, s); },
+    getAll: function (ks) { const r = c.getAll(ks.map(function (k) { return p + k; })), n = {}; Object.keys(r).forEach(function (k) { n[k.slice(p.length)] = r[k]; }); return n; }
+  };
+}
+function props_() {
+  const s = PropertiesService.getScriptProperties(); if (!ENV_) return s;
+  const p = ENV_ + '~';
+  return { getProperty: function (k) { return s.getProperty(p + k); }, setProperty: function (k, v) { s.setProperty(p + k, v); } };
+}
+function env_(e) { ENV_ = e; BOOK_ = null; MEMO_ = {}; V_ = null; DIRTY_ = null; }
+// 暫時切到另一份資料做一件事，做完一定切回來
+function inEnv_(e, fn) {
+  if (ENV_ === e) return fn();
+  if (DIRTY_) throw new Error('程式錯誤：存檔途中不能切換資料。');
+  const old = [ENV_, BOOK_, MEMO_, V_];
+  env_(e);
+  try { return fn(); } finally { ENV_ = old[0]; BOOK_ = old[1]; MEMO_ = old[2]; V_ = old[3]; DIRTY_ = null; }
+}
+function noTest_() { if (ENV_) throw new Error('測試模式不能使用這項功能，它會建立正式的檔案和排程。請用正式帳號操作。'); }
+function testProp_(k, v) { const p = PropertiesService.getScriptProperties(); if (v === undefined) return p.getProperty(k) || ''; p.setProperty(k, String(v)); return v; }
+function testMap_() { return parseJ_(testProp_('TESTACC'), {}); }   // { 角色: 帳號名 }
+function testBook_() {
+  const id = testProp_('TESTSSID');
+  if (!id || id === testProp_('SSID')) throw new Error('還沒有測試資料，請最高管理員用正式帳號到「帳號與權限」建立測試帳號。');
+  try { return SpreadsheetApp.openById(id); } catch (e) { throw new Error('找不到測試用的試算表，可能已經被刪除。請最高管理員用正式帳號到「帳號與權限」重新建立測試帳號。'); }
+}
+function testReady_() { if (!testProp_('TESTSSID') || !testProp_('TESTAT')) return false; try { testBook_(); return true; } catch (e) { return false; } }
+function testHas_(acc) { const m = testMap_(); return Object.keys(m).some(function (r) { return m[r] === acc; }); }
+function testLock_(fn) {
+  const lock = LockService.getUserLock();   // 準備測試資料比較久，不用正式存檔的那個鎖，才不會卡住別人
+  if (!lock.tryLock(30000)) throw new Error('測試資料正在準備中，請稍後再試一次。');
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+function testInfo_() {
+  const m = testMap_(), ok = testReady_();
+  const rows = ok ? inEnv_('T', function () { return tbl_(SH.USER).rows.map(function (u) { return [u['帳號'], u['最後登入']]; }); }) : [];
+  return { at: ok ? testProp_('TESTAT') : '', lost: !ok && Object.keys(m).length > 0,
+    list: ROLES.map(function (r) { const u = m[r] && rows.filter(function (x) { return x[0] === m[r]; })[0]; return { role: r, acc: u ? m[r] : '', last: u ? u[1] : '' }; }) };
+}
+function admTestMake(token, role, acc, pw) {
+  const me = auth_(token, 'users'); noTest_();
+  if (ROLES.indexOf(role) < 0) throw new Error('請選擇身分。');
+  acc = cleanAcc_(acc); pw = String(pw || '');
+  if (!acc) throw new Error('帳號名請用英文、數字或底線，3～20 個字。');
+  if (pwProblem_(pw)) throw new Error(pwProblem_(pw));
+  if (tbl_(SH.USER).rows.some(function (u) { return u['帳號'] === acc; })) throw new Error('「' + acc + '」已經是正式帳號，請換一個帳號名。');
+  testLock_(function () {
+    if (!testReady_()) { testProp_('TESTACC', '{}'); testBuild_(); }
+    const m = testMap_();
+    if (m[role]) throw new Error(role + '的測試帳號已經建立過了。');
+    inEnv_('T', function () { withLock_(function () {
+      if (tbl_(SH.USER).rows.some(function (u) { return u['帳號'] === acc; })) throw new Error('「' + acc + '」已經有人用了，請換一個帳號名。');
+      addUser_(acc, TEST_NAMES[role], role, pw);
+    }); });
+    m[role] = acc; testProp_('TESTACC', JSON.stringify(m));
+  });
+  log_(me.name, '建立測試帳號', acc, role);
+  return { ok: true };
+}
+function admTestPw(token, role, pw) {
+  const me = auth_(token, 'users'); noTest_();
+  const acc = testMap_()[role]; pw = String(pw || '');
+  if (!acc) throw new Error('找不到這個測試帳號。');
+  if (pwProblem_(pw)) throw new Error(pwProblem_(pw));
+  inEnv_('T', function () { withLock_(function () {
+    const t = tbl_(SH.USER), u = t.rows.filter(function (x) { return x['帳號'] === acc; })[0];
+    if (!u) throw new Error('找不到這個測試帳號。');
+    setPw_(u, pw); u['需改密碼'] = '否'; u['錯誤次數'] = '0'; u['鎖定至'] = ''; u['狀態'] = '啟用';
+    put_(t, u);
+  }); });
+  log_(me.name, '修改測試帳號密碼', acc, role);
+  return { ok: true };
+}
+function admTestDrop(token, role) {
+  const me = auth_(token, 'users'); noTest_();
+  const m = testMap_(), acc = m[role];
+  if (!acc) throw new Error('找不到這個測試帳號，可能已經刪除了。');
+  if (testReady_()) inEnv_('T', function () { withLock_(function () { const t = tbl_(SH.USER); delRows_(t, t.rows.filter(function (x) { return x['帳號'] === acc; })); }); });
+  delete m[role]; testProp_('TESTACC', JSON.stringify(m));
+  log_(me.name, '刪除測試帳號', acc, role);
+  return { ok: true };
+}
+// 重設測試資料：測試帳號自己可以按，正式的最高管理員也可以按。設定和器材重新從正式系統抄一份，借用單換成新的模擬單
+function admTestReset(token) {
+  const me = auth_(token);
+  if (!ENV_ && !me.can.users) throw new Error('你的帳號沒有這項功能的權限，請洽最高管理員。');
+  if (!testReady_()) throw new Error('還沒有測試資料，請先建立測試帳號。');
+  testLock_(function () { inEnv_('', testFill_); });
+  return { ok: true, at: testProp_('TESTAT') };
+}
+// 測試帳號的畫面需要照片、可借台數時走這裡，才會讀到測試資料
+function admPub(token, fn, args) {
+  auth_(token);
+  const F = { pubPhotos: pubPhotos, pubPhotosMore: pubPhotosMore, pubAvail: pubAvail, pubFree: pubFree, pubCatalog: pubCatalog };
+  if (!Object.prototype.hasOwnProperty.call(F, String(fn))) throw new Error('不允許。');
+  return F[fn].apply(null, (Array.isArray(args) ? args : []).slice(0, 3));
+}
+function testBuild_() {
+  let ok = false; try { ok = !!testBook_(); } catch (e) {}
+  testProp_('TESTAT', '');
+  if (!ok) testProp_('TESTSSID', SpreadsheetApp.create('測試用：' + (getSettings_()['系統名稱'] || LOOK_DEF.name) + '（可以隨時重設，不影響正式資料）').getId());
+  testFill_();
+}
+// 在正式環境執行：先讀好要抄的分頁，再切過去寫。借用單、申請、帳號、頭像、操作紀錄都不抄，不會帶到任何借用人的資料
+function testFill_() {
+  if (ENV_) throw new Error('程式錯誤：要從正式資料開始抄。');
+  env_('');
+  const copy = [SH.SET, SH.ITEM, SH.UNIT, SH.PERM, SH.TERM, SH.CLOSE, SH.TIP, SH.PHOTO, SH.NEWS, SH.RULE, SH.FORM], src = {};
+  copy.forEach(function (n) { src[n] = tblSoft_(n).rows.map(function (r) { return HEAD[n].map(function (h) { return r[h] == null ? '' : String(r[h]); }); }); });
+  src[SH.SET].forEach(function (r) { if (r[0] === '網頁網址') r[1] = ''; });
+  src[SH.UNIT].forEach(function (r) { r[HEAD[SH.UNIT].indexOf('備註')] = ''; });
+  [SH.RULE, SH.FORM].forEach(function (n) { src[n].forEach(function (r) { r[HEAD[n].indexOf('建立者')] = ''; }); });
+  const depts = deptRows_(), accs = testMap_();
+  testProp_('TESTAT', '');
+  inEnv_('T', function () {
+    const book = book_(), keep = {};
+    const us = book.getSheetByName(SH.USER);
+    if (us && us.getLastRow() > 1) us.getRange(1, 1, us.getLastRow(), HEAD[SH.USER].length).getValues().slice(1).forEach(function (r) { keep[String(r[0])] = r.map(function (v) { return String(v); }); });
+    const put = function (name, rows) {
+      const n = HEAD[name].length; let sh = book.getSheetByName(name);
+      if (!sh) { sh = book.insertSheet(name); sh.setFrozenRows(1); }
+      const last = sh.getLastRow(); if (last > 1) sh.getRange(2, 1, last - 1, Math.max(n, sh.getLastColumn())).clearContent();
+      room_(sh, rows.length + 60);
+      sh.getRange(1, 1, 1, n).setValues([HEAD[name]]).setBackground('#8A4B00').setFontColor('#ffffff').setFontWeight('bold');
+      sh.getRange(2, 1, sh.getMaxRows() - 1, n).setNumberFormat('@');
+      for (let i = 0; i < rows.length; i += 200) { const g = rows.slice(i, i + 200); sh.getRange(i + 2, 1, g.length, n).setValues(g.map(function (r) { return r.map(safe_); })); }
+    };
+    copy.forEach(function (n) { put(n, src[n]); });
+    deptWrite_(depts);
+    bumpAll_(); MEMO_ = {};
+    const sim = testSim_(depts), obj = function (name, list) { return list.map(function (o) { return HEAD[name].map(function (h) { return o[h] == null ? '' : String(o[h]); }); }); };
+    if (Object.keys(sim.bad).length) {   // 異常單上的那一台改成維修中
+      const cu = HEAD[SH.UNIT]; src[SH.UNIT].forEach(function (r) { const b = sim.bad[r[0]]; if (b) { r[cu.indexOf('狀態')] = '維修中'; r[cu.indexOf('備註')] = b; } }); put(SH.UNIT, src[SH.UNIT]);
+    }
+    put(SH.APP, obj(SH.APP, sim.apps)); put(SH.LOAN, obj(SH.LOAN, sim.loans)); put(SH.LOG, sim.log); put(SH.PIC, []);
+    // 測試帳號：密碼留著，姓名、角色、狀態恢復原樣；模擬經手人的密碼是亂數
+    const users = [];
+    ROLES.forEach(function (role) { const r = accs[role] && keep[accs[role]]; if (r) users.push([r[0], TEST_NAMES[role], role, '啟用', r[4], r[5], '否', '0', '', r[9], r[10]]); });
+    TEST_STAFF.forEach(function (x, i) { const u = {}; setPw_(u, Utilities.getUuid()); users.push([x[0], x[1], x[2], '啟用', u['雜湊'], u['鹽'], '否', '0', '', sim.last[i], sim.first]); });
+    put(SH.USER, users);
+    book.getSheets().forEach(function (s) { if (!HEAD[s.getName()] && book.getSheets().length > 1) book.deleteSheet(s); });
+    const p = props_(); p.setProperty('seq_A', String(sim.apps.length)); p.setProperty('seq_R', String(sim.loans.length)); p.setProperty('PHNEXT', '');
+    try { SpreadsheetApp.flush(); } catch (e) {}
+    bumpAll_(); MEMO_ = {};
+  });
+  testProp_('TESTAT', now_());
+}
+/* 模擬單：日期都從今天算起，每一種狀態都有。人名、電話是編的，單位和器材用系統裡現有的 */
+function testSim_(depts) {
+  const today = today_(), nowMs = Date.now(), why = blockedWhy_(closedSet_(), getSettings_()['週末不開放借還'] !== '否');
+  const wd = function (n) { let d = today, k = Math.abs(n), i = 0; while (k && i++ < 200) { d = addDays_(d, n < 0 ? -1 : 1); if (!why(d)) k--; } return d; };
+  const ago = function (min) { return Utilities.formatDate(new Date(nowMs - min * 60000), TZ, 'yyyy-MM-dd HH:mm'); };
+  const D = depts.filter(function (x) { return x.show && x.name !== DEPT_OTHER; }).map(function (x) { return x.name; }), dept = function (i) { return D.length ? D[(i * 7 + 3) % D.length] : '示範單位'; };
+  const N = ['林佳穎', '張育誠', '黃詩涵', '李承翰', '吳雅婷', '劉俊宏', '蔡宜庭', '楊子傑', '許家瑜', '鄭文凱', '謝佩珊', '洪志明', '曾郁文', '賴建宏', '周思齊', '葉欣怡', '蘇柏翰', '江美玲', '何宗翰', '羅婉如', '高偉哲', '簡筱涵', '范志豪', '彭雅雯'];
+  const PL = ['201 教室', '第一會議室', '103 視聽教室', '大禮堂', '301 教室', '502 研討室', '校外拍攝', '337 電腦教室'];
+  const tel = function (i) { return '0900-000-' + ('00' + (101 + i)).slice(-3); }, who = function (i) { return TEST_STAFF[i % TEST_STAFF.length][1]; };
+  // 器材：依類別輪流挑，讓單子看起來是各種設備都有人借。使用中的單，每一台只用一次
+  const byCat = {}, info = {}, pool = {}, all = [];
+  tbl_(SH.ITEM, true).rows.forEach(function (x) { if (x['代號'] && x['顯示'] !== '否') { info[x['代號']] = { n: x['名稱'], acc: splitList_(x['附帶配件']) }; (byCat[x['類別']] = byCat[x['類別']] || []).push(x['代號']); } });
+  tbl_(SH.UNIT).rows.forEach(function (u) { if (info[u['器材代號']] && lendable_(u['狀態'])) (pool[u['器材代號']] = pool[u['器材代號']] || []).push(u['編號']); });
+  const total = {}; Object.keys(pool).forEach(function (c) { total[c] = pool[c].slice(); });
+  for (let i = 0, more = true; more; i++) { more = false; Object.keys(byCat).forEach(function (k) { const c = byCat[k][i]; if (c) { more = true; if (total[c]) all.push(c); } }); }
+  let at = 0;
+  const take = function (kinds, each) {   // 挑幾種、每種幾台
+    const out = [];
+    for (let i = 0; i < all.length && out.length < kinds; i++) { const c = all[at++ % all.length]; if (pool[c].length > (total[c].length > 2 ? 1 : 0)) out.push({ c: c, u: pool[c].splice(0, Math.min(each || 1, Math.max(1, pool[c].length - 1))) }); }
+    return out;
+  };
+  const items = function (g, withU) { return g.map(function (x) { const o = { c: x.c, n: info[x.c].n, q: x.u.length }; if (withU) o.u = x.u; return o; }); };
+  const units = function (g) { return g.reduce(function (a, x) { return a.concat(x.u.map(function (u) { return { u: u, acc: info[x.c].acc.slice(0, 6), c: x.c }; })); }, []); };
+  const apps = [], loans = [], bad = {}; let p = 0;
+  // 待處理申請：今天陸續送進來的
+  [[1, 1, 1, 3, 410], [2, 1, 2, 4, 265], [1, 2, 3, 3, 150], [3, 1, 4, 7, 72], [1, 1, 6, 8, 18]].forEach(function (x, i) {
+    const g = take(x[0], x[1]); if (!g.length) return; const L = items(g), k = p++;
+    apps.push({ '單號': 'A-' + ('000' + (apps.length + 1)).slice(-4), '送出時間': ago(x[4]), '申請人': N[k], '單位': dept(k), '電話': tel(k), '使用地點': PL[k % PL.length], '借用日': wd(x[2]), '歸還日': wd(x[3]), '器材': JSON.stringify(L), '器材摘要': summary_(L), '備註': i === 1 ? '活動當天早上 8 點半會到中心領取。' : '' });
+  });
+  const add = function (g, o) {
+    if (!g.length) return; const k = p++ % N.length, how = o.how || (p % 3 ? '線上申請' : '代填'), L = items(g, how === '代填'), made = o.made + ' ' + ['09:20', '10:45', '13:35', '15:10', '16:25'][p % 5];
+    const r = { '狀態': o.st, '建立方式': how, '申請人': N[k], '單位': dept(p), '電話': tel(p % 90), '使用地點': PL[p % PL.length], '借用日': o.a, '歸還日': o.b, '申請日': o.made, '器材': JSON.stringify(L), '器材摘要': summary_(L), '借出明細': '[]', '歸還明細': '[]', '備註': o.note || '', '建立時間': made, '建立者': who(p), '更新時間': made };
+    if (o.out) {
+      const U = units(g), t = o.out + ' 09:4' + p % 10;
+      r['借出明細'] = JSON.stringify(U); r['借出時間'] = t; r['借出同仁'] = who(p + 1); r['抵押證件'] = o.dep || ''; r['更新時間'] = t;
+      if (o.ex) r['加借配件'] = JSON.stringify(o.ex);
+      if (o.ret) {
+        const B = U.slice(0, o.some ? Math.max(1, U.length - 1) : U.length).map(function (x, i) { const wrong = o.bad && !i; return { u: x.u, ok: !wrong, note: wrong ? o.bad : o.owe && !i ? OWE + o.owe : '', acc: o.owe && !i ? [] : x.acc, date: o.ret, time: '16:10', at: o.ret + ' 16:10', by: who(p + 2) }; });
+        r['歸還明細'] = JSON.stringify(B); r['歸還日期'] = o.ret; r['歸還人'] = N[k]; r['歸還人電話'] = r['電話']; r['收件同仁'] = who(p + 2); r['更新時間'] = o.ret + ' 16:10';
+        if (o.dep && !o.keep) r['證件歸還'] = '是';
+        if (o.bad) bad[U[0].u] = '測試資料：' + o.bad;
+      }
+    }
+    loans.push(r);
+  };
+  // 使用中的單
+  const T = today, open = [
+    [2, 1, { st: '預訂', a: T, b: wd(2), made: wd(-2) }], [1, 2, { st: '預訂', a: T, b: wd(1), made: wd(-1), how: '代填', note: '系辦會派人來領。' }],
+    [1, 1, { st: '預訂', a: wd(-1), b: wd(3), made: wd(-4) }], [1, 1, { st: '預訂', a: wd(1), b: wd(3), made: wd(-1) }], [2, 1, { st: '預訂', a: wd(3), b: wd(6), made: wd(-2) }], [1, 2, { st: '預訂', a: wd(8), b: wd(10), made: wd(-3) }],
+    [1, 2, { st: '借出中', a: wd(-2), b: T, made: wd(-4), out: wd(-2), dep: '學生證' }], [2, 1, { st: '借出中', a: wd(-3), b: T, made: wd(-5), out: wd(-3) }],
+    [1, 1, { st: '借出中', a: wd(-6), b: wd(-2), made: wd(-8), out: wd(-6), dep: '學生證', ex: [{ n: '記憶卡', q: 2, back: [] }] }], [1, 1, { st: '借出中', a: wd(-5), b: wd(-1), made: wd(-6), out: wd(-5) }],
+    [2, 1, { st: '借出中', a: wd(-1), b: wd(2), made: wd(-3), out: wd(-1), ex: [{ n: '延長線', q: 1, back: [] }] }], [1, 2, { st: '借出中', a: wd(-1), b: wd(4), made: wd(-2), out: wd(-1), dep: '教職員證' }], [1, 1, { st: '借出中', a: wd(-4), b: wd(7), made: wd(-6), out: wd(-4) }],
+    [2, 1, { st: '部分歸還', a: wd(-4), b: wd(1), made: wd(-6), out: wd(-4), ret: wd(-1), some: true }],
+    [1, 1, { st: '部分歸還', a: wd(-5), b: wd(-2), made: wd(-7), out: wd(-5), ret: wd(-2), dep: '學生證', keep: true }],
+    [1, 1, { st: '歸還異常', a: wd(-7), b: wd(-3), made: wd(-9), out: wd(-7), ret: wd(-3), bad: '螢幕左下角有刮傷，已請借用人說明' }],
+    [1, 1, { st: '已歸還', a: wd(-6), b: wd(-2), made: wd(-8), out: wd(-6), ret: wd(-2), owe: '充電器' }],
+    [1, 1, { st: '已取消', a: wd(2), b: wd(4), made: wd(-3), note: '活動改期。' }]
+  ].map(function (x) { return function () { add(take(x[0], x[1]), x[2]); }; });
+  open.forEach(function (f) { f(); });
+  // 已經結案的歷史單：往前大約 7 個月，統計報表才有內容。同一台的日期不重疊
+  const used = {};
+  for (let i = 0; i < 34 && all.length; i++) {
+    const a = wd(-14 - i * 4), len = 1 + i % 4, g = [], b = (function () { let d = a, k = len; while (k) { d = addDays_(d, 1); if (!why(d)) k--; } return d; })();
+    for (let j = 0; j < 1 + i % 3; j++) {
+      const c = all[(i * 5 + j * 3) % all.length], u = total[c][i % total[c].length];
+      if (g.some(function (x) { return x.c === c; }) || (used[u] || []).some(function (x) { return x[0] <= b && x[1] >= a; })) continue;
+      (used[u] = used[u] || []).push([a, b]); g.push({ c: c, u: [u] });
+    }
+    add(g, { st: '已歸還', a: a, b: b, made: addDays_(a, -3 - i % 4), out: a, ret: b, dep: i % 4 ? '' : '學生證' });
+  }
+  loans.sort(function (x, y) { return x['建立時間'] < y['建立時間'] ? -1 : 1; }).forEach(function (r, i) { r['單號'] = 'R-' + ('000' + (i + 1)).slice(-4); });
+  // 操作紀錄：照單子上的時間排
+  const log = [];
+  loans.slice(-24).forEach(function (r) {
+    log.push([r['建立時間'], r['建立者'], r['建立方式'] === '代填' ? '代填預訂' : '申請轉成預訂', r['單號'], r['器材摘要']]);
+    const id = function (k) { return parseJ_(r[k], []).map(function (x) { return x.u; }).join('、'); };
+    if (r['借出時間']) log.push([r['借出時間'], r['借出同仁'], '取件借出', r['單號'], id('借出明細')]);
+    if (r['歸還日期']) log.push([r['歸還日期'] + ' 16:10', r['收件同仁'], '歸還點收', r['單號'], id('歸還明細')]);
+  });
+  log.sort(function (x, y) { return x[0] < y[0] ? -1 : 1; });
+  return { apps: apps, loans: loans, bad: bad, log: log, last: [ago(35), ago(190), wd(-1) + ' 16:20'], first: addDays_(today, -240) + ' 10:00' };
+}
+
 /* ===================== 試算表工具 ===================== */
 
 let BOOK_ = null, MEMO_ = {};
 function book_() {
   if (BOOK_) return BOOK_;
-  const id = PropertiesService.getScriptProperties().getProperty('SSID');
+  if (ENV_) { BOOK_ = testBook_(); return BOOK_; }   // 測試帳號：換成測試用的試算表
+  const id = props_().getProperty('SSID');
   BOOK_ = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActive();
   return BOOK_;
 }
@@ -2691,12 +3280,12 @@ function bigPut_(key, obj, sec) {
     const put = {};
     put[key] = z + parts.length + '|' + parts[0];
     for (let i = 1; i < parts.length; i++) put[key + '#' + i] = parts[i];
-    CacheService.getScriptCache().putAll(put, sec);
+    cache_().putAll(put, sec);
   } catch (e) {}
 }
 function bigGet_(key) {
   try {
-    const c = CacheService.getScriptCache(), v = c.get(key);
+    const c = cache_(), v = c.get(key);
     if (!v) return null;
     const z = v.charAt(0) === 'z' ? 1 : 0, k = v.indexOf('|'), n = Number(v.slice(z, k));
     if (!n) return null;
@@ -2796,7 +3385,7 @@ let V_ = null, DIRTY_ = null;
 const VER_KEYS = ['v_photo', 'v_loan', 'v_user', 'v_set'].concat(Object.keys(SH).map(function (k) { return 'tv_' + SH[k]; }));
 // 所有版本號一次讀進來，同一次執行不用一個一個問快取
 function ver_(k) {
-  const c = CacheService.getScriptCache();
+  const c = cache_();
   if (!V_) { try { V_ = c.getAll(VER_KEYS) || {}; } catch (e) { V_ = {}; } }
   if (!V_[k]) { V_[k] = String(Date.now()) + Math.floor(Math.random() * 1e9); try { c.put(k, V_[k], 21600); } catch (e) {} }
   return V_[k];
@@ -2806,7 +3395,7 @@ function bump_(k) { bumpMany_([k]); }
 function bumpMany_(ks) {
   const put = {}, v = String(Date.now()) + Math.floor(Math.random() * 1e9);
   ks.forEach(function (k) { put[k] = v; if (V_) V_[k] = v; });
-  try { CacheService.getScriptCache().putAll(put, 21600); } catch (e) {}
+  try { cache_().putAll(put, 21600); } catch (e) {}
 }
 function changed_(name) {
   if (DIRTY_) { DIRTY_[name] = true; return; }   // 鎖定中：等全部寫完再一次更新
@@ -2820,14 +3409,14 @@ function commit_(names) {
   names.forEach(function (n) {
     ks['tv_' + n] = 1;
     if (VER_OF[n]) ks[VER_OF[n]] = 1;
-    if (n === SH.ITEM || n === SH.UNIT || n === SH.TERM || n === SH.CLOSE || n === SH.TIP || n === SH.SET || n === SH.PHOTO || n === SH.DEPT || n === SH.NEWS || n === SH.RULE) ks.v_set = 1;
+    if (n === SH.ITEM || n === SH.UNIT || n === SH.TERM || n === SH.CLOSE || n === SH.TIP || n === SH.SET || n === SH.PHOTO || n === SH.DEPT || n === SH.NEWS || n === SH.RULE || n === SH.FORM) ks.v_set = 1;
     if (n === SH.SET || n === SH.CLOSE) ks.v_loan = 1;   // 紙本期限、休息日會影響可借數量
   });
   bumpMany_(Object.keys(ks));
   delete MEMO_['#set'];
 }
-function cacheGet_(key) { try { const v = CacheService.getScriptCache().get(key); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-function cachePut_(key, obj, sec) { try { const s = JSON.stringify(obj); if (s.length < 95000) CacheService.getScriptCache().put(key, s, sec); } catch (e) {} }
+function cacheGet_(key) { try { const v = cache_().get(key); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function cachePut_(key, obj, sec) { try { const s = JSON.stringify(obj); if (s.length < 95000) cache_().put(key, s, sec); } catch (e) {} }
 
 // 直接在試算表裡修改資料時，讓網頁立刻讀到新內容
 function onEdit(e) {
@@ -2858,7 +3447,7 @@ function getSettings_() {
 function clearCache_() { changed_(SH.SET); }
 
 function nextId_(prefix) {
-  const props = PropertiesService.getScriptProperties();
+  const props = props_();
   const n = Number(props.getProperty('seq_' + prefix) || 0) + 1;
   props.setProperty('seq_' + prefix, String(n));
   return prefix + '-' + ('000' + n).slice(-Math.max(4, String(n).length));
@@ -2919,11 +3508,9 @@ function d_(v) {
 function addDays_(d, n) { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 
 /* ========== 申請單位清單 ========== */
-// 申請單位的預設清單（範例），之後可以在後台「申請單位」修改
-// 兩層，每行一個一級單位：單位|別名；單位…（底下沒有其他單位的，只寫自己）
+// 申請單位的預設清單（範例），之後可以在後台「申請單位」修改。# 開頭是大類，底下每行：一級單位：單位|別名；單位…（只有一層的單位，底下的組名寫在別名，搜尋和以前的借用單都對得到）
 const DEPT_SEED = [
-  '校長室：校長室',
-  '秘書室：秘書室',
+  '#學院與教學單位',
   '文學院：文學院；中國文學系|中文系；歷史學系|歷史系；哲學系',
   '外語學院：外語學院；英國語文學系|英文系、英語系；日本語文學系|日文系、日語系；法國語文學系|法文系、法語系；德語語文學系|德文系、德語系',
   '傳播學院：傳播學院；新聞傳播學系|新傳系；影像傳播學系|影傳系；廣告傳播學系|廣告系',
@@ -2932,6 +3519,9 @@ const DEPT_SEED = [
   '管理學院：管理學院；企業管理學系|企管系；會計學系|會計系；資訊管理學系|資管系',
   '社會科學院：社會科學院；社會學系|社會系；心理學系|心理系；經濟學系|經濟系',
   '進修部：進修部',
+  '#行政單位',
+  '校長室：校長室',
+  '秘書室：秘書室',
   '教務處：教務處；教務處註冊組|註冊組；教務處課務組|課務組；教務處招生組|招生組；教師發展中心|教發中心',
   '學生事務處：學生事務處|學務處；學生事務處生活輔導組|生輔組；學生事務處課外活動指導組|課外組；學生輔導中心|學輔中心',
   '總務處：總務處；總務處事務組|事務組；總務處保管組|保管組',
@@ -2946,10 +3536,11 @@ const DEPT_OLD = ['教學與研究中心', '其他行政單位', '校級與使�
 const DEPT_OTHER = '其他（自行輸入）';
 function lastOther_(list) { return list.filter(function (x) { return x.name !== DEPT_OTHER; }).concat(list.filter(function (x) { return x.name === DEPT_OTHER; })); }
 function deptDefaults_() {
-  const out = [];
+  const out = []; let group = '';
   DEPT_SEED.forEach(function (line) {
+    if (line.charAt(0) === '#') { group = line.slice(1); return; }
     const i = line.indexOf('：'), cat = line.slice(0, i);
-    line.slice(i + 1).split('；').forEach(function (x) { const p = x.split('|'); out.push({ name: p[0], cat: cat, alias: p[1] || '', show: true }); });
+    line.slice(i + 1).split('；').forEach(function (x) { const p = x.split('|'); out.push({ name: p[0], cat: cat, alias: p[1] || '', show: true, group: group }); });
   });
   return out;
 }
@@ -2968,10 +3559,11 @@ function deptRows_() {
     return deptDefaults_();
   }
   let rows = t.rows.filter(function (r) { return r['名稱']; }).map(function (r) {
-    return { name: String(r['名稱']).trim(), cat: String(r['分類'] || '').trim() || String(r['名稱']).trim(), alias: splitList_(r['別名']).filter(function (a, i, l) { return l.indexOf(a) === i; }).join('、'), show: r['顯示'] !== '否' };
+    return { name: String(r['名稱']).trim(), cat: String(r['分類'] || '').trim() || String(r['名稱']).trim(), alias: splitList_(r['別名']).filter(function (a, i, l) { return l.indexOf(a) === i; }).join('、'), show: r['顯示'] !== '否', group: String(r['大類'] || '').trim() };
   });
   if (!rows.length) return deptDefaults_();
   if (rows.some(function (r) { return DEPT_OLD.indexOf(r.cat) >= 0; })) rows = deptUpgrade_(rows);
+  if (t.head.indexOf('大類') < 0) rows = deptRegroup_(rows);
   return deptOrder_(rows);
 }
 // 舊版建立的分頁：換成現在的層級，自己改過的名稱、別名、隱藏都保留
@@ -2988,10 +3580,29 @@ function deptUpgrade_(rows) {
     if (DEPT_OLD.indexOf(r.cat) >= 0) { moved[r.name] = true; r.cat = hit && hit.cat !== hit.name ? hit.cat : r.name; }
     // 補上後來加的簡稱（別的單位已經在用的不加）
     if (hit && hit.name === r.name) r.alias = splitList_(r.alias).concat(splitList_(hit.alias).filter(function (a) { return !deptFind_(has, a) && splitList_(r.alias).indexOf(a) < 0; })).join('、');
-    if (r.cat === '學生事務處' && r.name !== r.cat) moved[r.name] = true;
+    if (r.cat === '學生事務處' && r.name !== r.cat) moved[r.name] = true;   // 照學務處官網的順序重排
   });
   const at = function (r) { return r.cat in pos ? pos[r.cat] : 9999; };
   return rows.map(function (r, i) { return moved[r.name] ? [at(r), 1, idx[r.name] == null ? 9999 + i : idx[r.name], r] : [at(r), 0, i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[3]; });
+}
+// 還沒有「大類」欄的清單：換成新的階層。改過的名稱、別名、隱藏都保留，併掉的組名留成上層單位的別名
+function deptRegroup_(rows) {
+  const used = [], ren = {};
+  rows = rows.filter(function (r) { return DEPT_GONE.indexOf(r.name) < 0; });
+  const out = deptDefaults_().map(function (d) {
+    const keys = [d.name].concat(splitList_(d.alias)).map(deptKey_), free = rows.filter(function (r) { return used.indexOf(r) < 0; });
+    const own = free.filter(function (r) { return r.name === d.name; })[0] || free.filter(function (r) { return splitList_(r.alias).indexOf(d.name) >= 0; })[0];
+    let al = splitList_(d.alias);
+    free.forEach(function (r) { if (r !== own && keys.indexOf(deptKey_(r.name)) < 0) return; used.push(r); al = al.concat(r === own ? [] : [r.name], splitList_(r.alias)); });
+    const name = own ? own.name : d.name;
+    if (d.name === d.cat && name !== d.name) ren[d.cat] = name;
+    return { name: name, cat: d.cat, alias: al, show: own ? own.show : true, group: d.group };
+  });
+  rows.forEach(function (r) { if (used.indexOf(r) < 0) { const c = out.filter(function (x) { return x.cat === r.cat; })[0]; out.push({ name: r.name, cat: r.cat, alias: splitList_(r.alias), show: r.show, group: c ? c.group : '' }); } });
+  const seen = {};
+  out.forEach(function (x) { x.cat = ren[x.cat] || x.cat; seen[deptKey_(x.name)] = true; });
+  out.forEach(function (x) { x.alias = x.alias.filter(function (a) { const k = deptKey_(a); if (seen[k]) return false; return seen[k] = true; }).join('、'); });
+  return out;
 }
 function deptWrite_(rows) {
   const book = book_(), H = HEAD[SH.DEPT];
@@ -3003,8 +3614,9 @@ function deptWrite_(rows) {
   }
   const old = Math.max(1, sh.getLastRow()) - 1, n = Math.max(old, rows.length);
   room_(sh, n + 1);
-  const v = rows.map(function (x) { return [safe_(x.name), safe_(x.cat), safe_(x.alias), x.show ? '是' : '否']; });
-  while (v.length < n) v.push(['', '', '', '']);
+  const v = rows.map(function (x) { return [safe_(x.name), safe_(x.cat), safe_(x.alias), x.show ? '是' : '否', safe_(x.group || '')]; });
+  while (v.length < n) v.push(['', '', '', '', '']);
+  try { if (sh.getMaxColumns() < H.length) sh.insertColumnsAfter(sh.getMaxColumns(), H.length - sh.getMaxColumns()); sh.hideColumns(H.length); } catch (e) {}   // 最後一欄只是「已換成新階層」的記號，不用看
   sh.getRange(1, 1, n + 1, H.length).setNumberFormat('@').setValues([H].concat(v));
   delete MEMO_[SH.DEPT];
   changed_(SH.DEPT);
@@ -3023,7 +3635,7 @@ function deptMap_(rows) {
   });
   return m;
 }
-function deptFind_(m, s) { const k = deptKey_(s); return m['_' + k] || null; }
+function deptFind_(m, s) { const k = deptKey_(s); return m['_' + k] || m['_' + k] || null; }
 // 寫的是清單上的名稱或別名（例如「英文系」）→ 存成正式名稱；其他照原樣存
 function deptName_(s) { if (!s) return ''; const x = deptFind_(deptMap_(deptRows_()), s); return x ? x.name : s; }
 
@@ -3052,7 +3664,9 @@ function admDeptSave(token, x) {
         if (splitList_(r.alias).some(function (b) { return deptKey_(b) === k; })) throw new Error('「' + a + '」已經是「' + r.name + '」的別名。');
       });
     });
-    const row = { name: name, cat: cat, alias: al.join('、'), show: x.show !== false };
+    const sib = rows.filter(function (r) { return r.cat === cat && r !== cur; })[0], g0 = cur && cur.cat === cat ? cur.group : sib ? sib.group : '';
+    const row = { name: name, cat: cat, alias: al.join('、'), show: x.show !== false, group: name === cat && x.group != null ? plain(x.group, 20) : g0 };
+    if (name === cat) rows.forEach(function (r) { if (r.cat === cat || cur && cur.name === cur.cat && r.cat === cur.name) r.group = row.group; });
     // 一級單位改名：底下的單位一起跟著改上層名稱
     if (cur && cur.name === cur.cat && cat === name) rows.forEach(function (r) { if (r.cat === cur.name) r.cat = name; });
     if (cur && cur.cat === cat) rows[rows.indexOf(cur)] = row;

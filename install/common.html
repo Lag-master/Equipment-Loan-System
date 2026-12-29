@@ -1,11 +1,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#B71939;--accent:#00517D;--brand-t:var(--brand-tl,#B71939);--accent-t:var(--accent-tl,#00517D);--on-brand:#fff;--on-accent:#fff;
+:root{--danger:#B71939;--danger-t:#B71939;--on-danger:#fff;--brand:#B71939;--accent:#00517D;--brand-t:var(--brand-tl,#B71939);--accent-t:var(--accent-tl,#00517D);--on-brand:#fff;--on-accent:#fff;
   --bg:#fff;--surface:#fff;--ink:#1f1f1f;--ink2:#555;--muted:#6b6b6b;--faint:#767676;--line:#d9d9d6;--line2:#e4e4e4;--field:#c9caca;--soft:#f4f4f2;--soft2:#fafaf8;--soft3:#f0f0ec;
   --tile:#F4F4F2;--chip:#fff;--sand:#F7F1E3;--sand-line:#DFCCA0;--sand-ink:#4d3f1f;--sand-ink2:#6E5A2E;--gold:#BEA679;--rel-bg:#FFFBEF;--rel-line:#F6AC00;
   --sel:#F2F7FA;--pre:#EAF2F7;--wait:#FFF3CF;--bad-bg:#FDECEF;--today:#FFF6F7;--done:#e4e4e1;--good:#1d6b35;--solid:#1f1f1f;--on-solid:#fff;--footer:#1f1f1f;color-scheme:light}
-html.dark{--brand-t:var(--brand-td,#ff8a9a);--accent-t:var(--accent-td,#7cc0ec);
+html.dark{--danger-t:#ff8a9a;--brand-t:var(--brand-td,#ff8a9a);--accent-t:var(--accent-td,#7cc0ec);
   --bg:#16181b;--surface:#1e2124;--ink:#ececec;--ink2:#c8cbd0;--muted:#a9adb2;--faint:#8f949a;--line:#3a3e44;--line2:#30343a;--field:#5b6068;--soft:#24272b;--soft2:#202327;--soft3:#2a2d31;
   --sand:#2b281f;--sand-line:#6E5A2E;--sand-ink:#eadbb8;--sand-ink2:#d6c08f;--gold:#BEA679;--rel-bg:#2b2716;--rel-line:#a67400;
   --sel:#1f2d38;--pre:#1d2a35;--wait:#3a3114;--bad-bg:#3a1d23;--today:#33202a;--done:#3a3d42;--good:#6cc58a;--solid:#e8e8e8;--on-solid:#111;--footer:#0e0f11;color-scheme:dark}
@@ -30,7 +30,7 @@ input,select,textarea{font:inherit;font-size:15px;color:var(--ink)}
 .field input,.field select,.field textarea{width:100%;height:44px;border:1px solid var(--field);padding:0 12px;background:var(--surface)}
 .field textarea{height:auto;min-height:80px;padding:10px 12px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.field .err{border-color:var(--brand)}
+.field .err{border-color:var(--danger)}
 /* 聯絡電話：勾「校內分機」後只填 4 位數 */
 .lblrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:5px}.field .lblrow label{margin-bottom:0}
 .field .extck{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px;margin:0;cursor:pointer}
@@ -40,7 +40,7 @@ input,select,textarea{font:inherit;font-size:15px;color:var(--ink)}
 .telbox.ext .pre{display:flex}
 .telbox input{flex:1;min-width:0}
 .telhint{font-size:12px;color:var(--ink2);margin-top:4px}
-.req{color:var(--brand-t)}
+.req{color:var(--danger-t)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
 .stepper{display:inline-flex;border:1px solid var(--field);height:40px}
@@ -60,9 +60,10 @@ input,select,textarea{font:inherit;font-size:15px;color:var(--ink)}
 html.dark .lg-l{display:none!important}html.dark .lg-d{display:block!important}
 html.dark .lg-chip{background:#fff;padding:4px 6px;border-radius:4px}
 /* 提示與對話框 */
+.btn.btn.pri.dng,.btn.btn.pri.dng:hover{background:var(--danger);border-color:var(--danger);color:var(--on-danger)}
 /* 中下方提示列（像 Gmail 寄出信件） */
 #snack{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);opacity:0;z-index:120;min-width:min(300px,94vw);max-width:min(640px,94vw);background:#2b2d31;color:#f1f1f1;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.32);transition:transform .28s cubic-bezier(.2,.9,.3,1.2),opacity .2s;overflow:hidden}
-#snack.on{transform:translate(-50%,0);opacity:1}
+#snack.on{transform:translate(-50%,0);opacity:1}#snack:not(.on){pointer-events:none}
 #snack .row{display:flex;align-items:center;gap:6px;padding:12px 10px 12px 18px;font-size:15px;line-height:1.4}
 #snack .msg{flex:1;min-width:0}
 #snack .ic{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:8px;flex:none;vertical-align:-4px}
@@ -80,7 +81,7 @@ html.dark .lg-chip{background:#fff;padding:4px 6px;border-radius:4px}
 .datebtn:hover{border-color:var(--accent)}
 .datebtn.empty{color:var(--muted)}
 .datebtn.deptbtn{width:100%;height:auto;min-height:44px;min-width:0;padding:6px 12px;line-height:1.35}.deptbtn span{min-width:0;overflow-wrap:anywhere}.deptbtn svg{flex:none}
-input.err+.deptbtn{border-color:var(--brand-t)}
+input.err+.deptbtn{border-color:var(--danger-t)}
 .dp-s{width:100%;height:44px;border:1px solid var(--field);padding:0 12px;background:var(--surface);color:var(--ink);font-size:15px}
 .dp-l{height:min(46vh,380px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);margin-top:10px}
 .dp-l button{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.35;cursor:pointer}
@@ -91,18 +92,17 @@ input.err+.deptbtn{border-color:var(--brand-t)}
 .askbtn,.askbtn:hover{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;font-size:16px;font-weight:700;background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}.askbtn:hover{filter:brightness(1.12)}
 @media(max-width:600px){.askai{grid-template-columns:1fr;gap:10px;padding:14px}.askai>div{grid-row:auto}.askbtn{width:100%}.askai .asknote{margin-top:-4px}}
 .dates .datebtn{height:36px;border-color:var(--gold)}
-.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.dp-grid .wkh{text-align:center;font-size:13px;color:var(--ink2);background:var(--soft);height:28px;line-height:28px}
-.dp-grid button{height:40px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-size:14px;position:relative}
-.dp-grid button.other{color:var(--faint)}
+.dp-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px 0;justify-items:center}
+.dp-grid .wkh{text-align:center;font-size:14px;color:var(--ink2);height:28px;line-height:28px}
+.dp-grid button{width:100%;max-width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+.dp-grid button.other{color:var(--faint);font-weight:400}
 .dp-grid button.inr{background:var(--pre)}
-.dp-grid button.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
-.dp-grid button.today{box-shadow:inset 0 -3px 0 var(--accent)}
-.dp-grid button.no{background:repeating-linear-gradient(45deg,var(--soft2),var(--soft2) 5px,var(--soft3) 5px,var(--soft3) 10px);color:var(--faint);text-decoration:line-through}
-.dp-grid button.rest:not(.on):not(.inr){background:repeating-linear-gradient(45deg,var(--surface),var(--surface) 5px,var(--soft) 5px,var(--soft) 10px)}
+.dp-grid button.no,.dp-grid button.rest{color:var(--faint);font-weight:400;text-decoration:line-through}.dp-grid button.rest{color:var(--muted)}.dp-grid button.past{text-decoration:none}.dp-grid button{-webkit-tap-highlight-color:transparent}
+.dp-grid button.on{background:var(--brand);color:var(--on-brand);font-weight:700;text-decoration:none}
+.dp-grid button.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .dp-grid button:disabled{cursor:not-allowed}
 .rp-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.rp-sum button{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;padding:6px 10px;min-height:52px}
+.rp-sum button{border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;padding:6px 10px;min-height:52px}
 .rp-sum button small{display:block;font-size:12px;color:var(--ink2)}
 .rp-sum button.cur{border:2px solid var(--accent);padding:5px 9px}
 .rp-tip{font-size:13px;color:var(--ink2);margin:8px 0 0;min-height:18px}
@@ -112,14 +112,8 @@ input.err+.deptbtn{border-color:var(--brand-t)}
 #totop.on{opacity:1;visibility:visible;transform:none}#totop:hover{border-color:var(--accent);color:var(--accent-t)}#totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media print{#totop{display:none}}@media (max-width:600px){#totop{right:12px;bottom:16px;width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){#totop{transition:none}}
-.tsw{--trk:var(--surface);--bd:var(--line2);--kn:#8b929c;--ki:#fff;position:relative;width:52px;height:28px;border-radius:14px;border:2px solid var(--bd);background:var(--trk);padding:0;cursor:pointer;flex:none;transition:background .2s,border-color .2s}
-.tsw .knob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--kn);color:var(--ki);display:flex;align-items:center;justify-content:center;transition:left .2s,background .2s}
-.tsw.on{--trk:var(--accent);--bd:var(--accent);--kn:#fff;--ki:var(--accent)}.tsw.on .knob{left:26px}
-.tsw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.thm .tlbl{min-width:2em}.tauto{display:inline-flex;align-items:center;gap:4px;color:var(--ink2);cursor:pointer}.tauto input{width:15px;height:15px;margin:0}
-.thm.onside{color:var(--on-accent)}.thm.onside .tauto{color:var(--on-accent);opacity:.9}
-.thm.onside .tsw{--trk:transparent;--bd:rgba(255,255,255,.55);--kn:rgba(255,255,255,.8);--ki:var(--accent)}.thm.onside .tsw.on{--trk:#fff;--bd:#fff;--kn:var(--accent);--ki:#fff}
-@media (prefers-reduced-motion:reduce){.tsw,.tsw .knob{transition:none}}
+.thb{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:none;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,transform .12s}.thb:hover{background:var(--soft)}.thb:active{transform:scale(.96)}.thb:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.thb svg{width:21px;height:21px;flex:none}.thb b{font-size:14px;font-weight:700;letter-spacing:.03em;line-height:1}.thb.row{width:auto;min-width:0;padding:0 18px;border:1px solid var(--field);font-size:15px;font-weight:500}
+@media (prefers-reduced-motion:reduce){.thb{transition:none}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:90;padding:16px}
 .modal .box{background:var(--surface);max-width:480px;width:100%;padding:24px;border-top:4px solid var(--accent)}
 .modal h3{margin:0 0 8px;font-size:19px}
@@ -246,6 +240,8 @@ h1.title small{font-size:16px;font-weight:400;color:var(--muted)}
 /* 列印 */
 .printbar{background:var(--surface);border-bottom:1px solid var(--line)}
 .printbar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+@media screen{.whon [data-who="a"]{background:#FFF0C2;box-shadow:inset 0 0 0 2px #E09F00}.whon [data-who="a"][data-later]{background:#EEF3F8;box-shadow:inset 0 0 0 2px #8FA9C2}.whon span[data-who="a"]{box-shadow:0 0 0 2px #E09F00}.whon span[data-who="a"][data-later]{box-shadow:0 0 0 2px #8FA9C2}}
+.whk{flex:1 1 100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:14px;color:var(--ink)}.whk i{width:18px;height:18px;border-radius:4px;box-sizing:border-box}.whk i.a{background:#FFF0C2;border:2px solid #E09F00}.whk i.l{background:#EEF3F8;border:2px solid #8FA9C2;margin-left:12px}.whk span{color:var(--ink2);margin-left:12px}
 .printbar .msg{flex:1 1 240px;font-size:14px;color:var(--ink2);min-width:0}
 .printarea{background:var(--soft);padding:28px 12px 48px;display:flex;flex-direction:column;align-items:center;gap:24px;overflow-x:hidden}
 @media(max-width:640px){.printarea{padding:12px 12px 40px;gap:12px}}
@@ -348,13 +344,20 @@ html.dark .nx{--sh:0 2px 16px rgba(0,0,0,.5)}
 .nx .telbox .pre{border-radius:10px 0 0 10px}.nx .telbox.ext input{border-radius:0 10px 10px 0}
 .nx .modal .box{border-radius:22px;border-top:0;padding:28px}.nx .formbox,.nx .rel,.nx .note,.nx .askai{border-radius:var(--r)}.nx .rules,.nx .tip{border-radius:14px}.nx .tip{overflow:hidden}
 .nx .photo,.nx .gth{border-radius:14px}.nx .gmain{border-radius:var(--r)}.nx .citem .photo,.nx .relrow .photo{border-radius:10px}.nx .tag{border-radius:6px;border-color:var(--line)}
-.nx .stepper{border-radius:999px;overflow:hidden}.nx .dp-grid button{border-radius:8px}
+.nx .stepper{border-radius:999px;overflow:hidden}
 .strip{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:38px;padding:7px 16px;border:0;background:var(--accent);color:var(--on-accent);font-size:14px;text-align:center}
 .strip b{font-size:12px;border:1px solid currentColor;border-radius:999px;padding:0 9px;line-height:20px;flex:none}.strip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strip:hover span{text-decoration:underline}
 .nxhd{position:sticky;top:0;z-index:60;padding:12px 0;pointer-events:none}
 .nxhd .in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cap{position:relative;z-index:3;pointer-events:auto;display:flex;align-items:center;gap:8px;height:68px;padding:0 14px 0 26px;border-radius:34px;background:var(--surface);box-shadow:var(--sh)}
-.cap.r{padding:0 10px;gap:4px}
+.cap.r{padding:0 10px;gap:4px;flex:none;transition:padding-left .2s ease-out,margin-left .2s ease-out}.cap.r.hsx{padding-left:calc(10px + var(--hw,280px));margin-left:calc(-1*var(--hw,280px))}
+.pill.cov{opacity:0;pointer-events:none;visibility:hidden}
+.hsw{position:relative;flex:none;width:44px;height:44px}.hsw .sbtn{position:relative;z-index:2}.hsx .sbtn,.hsx .sbtn:hover{background:none}.hsf{position:absolute;right:0;top:0;height:44px;border-radius:22px;background:var(--soft);box-shadow:inset 0 0 0 2px var(--accent);animation:hsin .2s ease-out}@keyframes hsin{from{clip-path:inset(0 0 0 calc(100% - 44px) round 22px)}to{clip-path:inset(0 round 22px)}}
+.hsf input{width:100%;height:100%;padding:0 48px 0 20px;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px}.hsf input::-webkit-search-cancel-button{display:none}
+.hsp{position:absolute;right:0;top:56px;width:max(340px,calc(var(--hw,356px) + 44px));max-height:calc(100vh - 110px);overflow-y:auto;padding:8px;border-radius:22px;background:var(--surface);box-shadow:0 18px 50px rgba(20,30,45,.22)}.hsp:empty{display:none}html.dark .hsp{box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+.hsr{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:8px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:left;font-size:16px}.hsr .photo{width:56px;aspect-ratio:1;border-radius:10px}.hsr .hst b{display:block;font-weight:700;line-height:1.4}.hsr small{font-size:14px;color:var(--ink2)}.hsa{white-space:nowrap}
+.hsr:hover,.hsr:focus-visible,.hsm:hover,.hsm:focus-visible{background:var(--soft)}.hsm{display:block;width:100%;margin-top:4px;padding:12px;border:0;border-radius:14px;background:none;color:var(--accent-t);font-size:15px;font-weight:700;text-align:center;text-decoration:none}.hsn{margin:0;padding:12px 10px 8px;font-size:15px;color:var(--ink2)}
+@media(prefers-reduced-motion:reduce){.cap.r{transition:none}.hsf{animation:none}}
 .nxhd.open .cap{box-shadow:none}
 .cap .brand{gap:12px;margin-right:14px}.cap .brand img{height:40px}.cap .brand b{font-size:18px}.cap .brand .sep{height:28px;background:var(--line)}
 .pill{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 20px;border:1px solid var(--line);border-radius:21px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
@@ -362,7 +365,7 @@ html.dark .nx{--sh:0 2px 16px rgba(0,0,0,.5)}
 .pill.ln{border-color:var(--accent);color:var(--accent-t)}.pill.ln:hover{color:var(--on-accent)}
 .ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--ink);position:relative}.ib:hover{background:var(--soft)}.ib svg{width:21px;height:21px}
 .cap .cartlink{align-self:center;height:48px;min-height:0;margin-left:4px;box-shadow:none}
-.mb,.ib .sun,html.dark .ib .moon{display:none}html.dark .ib .sun{display:block}
+.mb{display:none}
 .mega{position:absolute;left:24px;right:24px;top:0;z-index:2;pointer-events:auto;padding:86px 28px 32px;border-radius:34px;background:var(--surface);box-shadow:0 18px 50px rgba(20,30,45,.2);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;animation:megain .2s ease-out}
 @keyframes megain{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .nxdim{position:fixed;inset:0;z-index:55;background:rgba(15,20,28,.42);animation:dimin .2s}@keyframes dimin{from{opacity:0}}
@@ -395,19 +398,20 @@ html.dark .nx{--sh:0 2px 16px rgba(0,0,0,.5)}
 .nc .nm{border:0;background:none;padding:0;color:var(--ink);text-align:left;font-size:16px;font-weight:700;line-height:1.4}.nc:hover .nm{text-decoration:underline;text-underline-offset:3px}
 .nc .ds{margin:2px 0 0;color:var(--ink2);font-size:14px;line-height:1.5}.nc .qt{grid-column:1;margin-top:6px;font-size:14px;color:var(--ink2)}.nc .qt b{font-size:28px;line-height:1.1;color:var(--ink);margin-right:3px;font-variant-numeric:tabular-nums}
 .nc .add{width:46px;height:46px;border:0;border-radius:23px;background:var(--accent);color:var(--on-accent);display:inline-flex;align-items:center;justify-content:center;transition:transform .12s,filter .15s}.nc .add:hover{filter:brightness(1.18)}.nc .add:active{transform:scale(.92)}
-.nc .cnt{display:inline-flex;align-items:center;height:46px;border-radius:23px;background:var(--accent);color:var(--on-accent);animation:popw .18s ease-out}.nc .cnt button{width:38px;height:46px;border:0;background:none;color:inherit;font-size:20px;line-height:1}.nc .cnt b{min-width:16px;text-align:center;font-size:16px}@keyframes popw{from{transform:scale(.85)}}
-.nc .w{grid-column:1/-1;margin-top:6px;font-size:13px;color:var(--muted)}.nc .w button{border:0;background:none;padding:0;color:var(--ink2);font-size:13px;text-decoration:underline;text-underline-offset:3px}.nc .w button:hover{color:var(--brand-t)}
+.nc .cnt{display:inline-flex;align-items:center;height:46px;border-radius:23px;background:var(--accent);color:var(--on-accent);animation:popw .24s cubic-bezier(.2,.8,.2,1)}.nc .cnt button{width:38px;height:46px;border:0;background:none;color:inherit;font-size:20px;line-height:1}.nc .cnt b{min-width:16px;text-align:center;font-size:16px}@keyframes popw{from{clip-path:inset(0 0 0 calc(100% - 46px) round 23px)}to{clip-path:inset(0 round 23px)}}
+
 .nx .newsbox{border:0;border-radius:var(--r);background:var(--soft);padding:16px 22px 10px}
 /* 頁尾：網站地圖 */
 .fmap{margin-top:72px;background:var(--accent);color:var(--on-accent);font-size:14px}
 html.dark .fmap{background:#0c2230;color:#e6edf2}
-.fmap .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);gap:32px 28px;padding-top:48px;padding-bottom:40px}
+.fmap .cols{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr)) minmax(0,1.5fr);gap:32px 28px;padding-top:48px;padding-bottom:40px}
 .fcol h2{margin:0 0 12px;font-size:15px}.fcol li button,.fcol li a{display:inline-block;border:0;background:none;padding:6px 0;color:inherit;opacity:.88;font-size:14px;text-align:left}.fcol li button:hover,.fcol li a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .fcol.me{justify-self:end;text-align:right}.fcol.me .lgc{display:inline-block;background:#fff;border-radius:16px;padding:12px 18px;margin-bottom:14px}.fcol.me .lgc img{height:38px;max-width:100%;display:block}.fcol.me p{margin:0;line-height:1.9;opacity:.9}
-.fmap .end{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.28);padding-top:16px;padding-bottom:22px;padding-right:84px;font-size:13px}.fmap .end{align-items:center}.fmap .end>span:first-child{opacity:.85}.fmap .thm,.fmap .thm label{color:inherit}
+.fmap .end{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.28);padding-top:16px;padding-bottom:22px;padding-right:84px;font-size:13px}.fmap .end{align-items:center}.fmap .end>span:first-child{opacity:.85}
+@media(min-width:901px){.fmap .cols.nome{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}}
 @media(max-width:1180px){.cap .brand .sep,.cap .brand b{display:none}}
 @media(max-width:900px){
-  .nxhd{padding:8px 0}.cap{height:58px;padding:0 16px}.cap .brand{margin-right:0;flex-direction:row}.cap .brand img{height:30px}.cap.r{padding:0 6px;gap:0}.cap .pill,.cap .thmi,.cap .sbtn{display:none}.mb{display:inline-flex}
+  .nxhd{padding:8px 0}.cap{height:58px;padding:0 16px}.cap .brand{margin-right:0;flex-direction:row}.cap .brand img{height:30px}.cap.r{padding:0 6px;gap:0}.cap .pill,.cap .thmi,.cap .hsw{display:none}.mb{display:inline-flex}
   .cap .cartlink{margin:0;height:46px;padding:0 12px;gap:6px}.cap .cartlink .tx{display:none}
   .mega{left:24px;right:24px;padding:76px 18px 24px;border-radius:29px}.mcols{grid-template-columns:1fr!important;gap:0}.mega .search{margin-bottom:12px}
   .mcol h3{border-bottom:1px solid var(--line)}.mcol details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:50px;font-weight:700;border-bottom:1px solid var(--line);cursor:pointer}.mcol details summary::-webkit-details-marker{display:none}.mcol details summary::after{content:'＋';color:var(--accent-t)}.mcol details[open] summary::after{content:'−'}.mcol details ul{padding:6px 0 10px 12px}.mcol li button,.mcol li a{min-height:42px;padding:9px 0;font-size:15px}
@@ -416,7 +420,103 @@ html.dark .fmap{background:#0c2230;color:#e6edf2}
 }
 @media(max-width:760px){.nx .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.nc .nm{font-size:15px}.nc .b{gap:2px 6px}.nc .add{width:42px;height:42px}.nc .qt b{font-size:24px}.nc .ds{font-size:13px}.nc .cnt{height:42px}.nc .cnt button{width:32px;height:42px}.ctile{flex:0 0 92px;min-width:92px;font-size:13px}.nc .act{grid-column:2;grid-row:2;align-self:end}.nc .tt{grid-column:1/-1}.nc .qt{grid-row:2;align-self:end}.nx .modal .box{padding:22px}}
 @media(max-width:640px){.mega{left:16px;right:16px}}
+/* 按下的回饋、欄位提示、日期預覽 */
+.btn,.cartlink,.datebtn,.stepper button,.dp-grid button,.nc .cnt button,.citem .x{transition:transform .12s ease-out,background .15s,border-color .15s,filter .15s}
+.btn:active:not(:disabled),.cartlink:active,.pill:active,.ib:active,.datebtn:active,#totop:active{transform:scale(.96)}
+.stepper button:active,.dp-grid button:active:not(:disabled),.nc .cnt button:active,.citem .x:active{transform:scale(.88)}.ctile:active .photo{transform:scale(.96)}.ctile .photo{transition:transform .12s ease-out,border-color .15s,box-shadow .15s}
+.fmsg{margin:6px 0 0!important;color:var(--danger-t);font-size:14px;font-weight:500;line-height:1.5}.check+.fmsg{margin-top:-4px!important}.cartlist h2+.fmsg{margin:8px 0 0!important}.field .datebtn.err,.field .err{border-color:var(--danger-t)!important}
+h1[tabindex="-1"],h2[tabindex="-1"]{outline:0}
+.rp-tip{min-height:22px}.dp-grid button.ahd:not(.on){background:var(--pre)}@media(hover:hover){.dp-grid button:hover:not(:disabled):not(.on):not(.inr):not(.ahd){background:var(--soft3)}}
+@media(prefers-reduced-motion:reduce){.btn,.cartlink,.datebtn,.stepper button,.dp-grid button,.nc .cnt button,.citem .x,.ctile .photo{transition:none}.btn:active:not(:disabled),.cartlink:active,.pill:active,.ib:active,.datebtn:active,#totop:active,.stepper button:active,.dp-grid button:active:not(:disabled),.nc .cnt button:active,.citem .x:active,.ctile:active .photo{transform:none}}
 @media(prefers-reduced-motion:reduce){.mega,.nxdim,.nc .cnt,.nx .gmain img{animation:none!important}.nc .trk{transition:none}.nc .photo img,.ctile img,.pill,.pill svg{transition:none}}
+/* 說明文字最小 14px、捲動時選單後面不透字、手機按得到的範圍至少 44px */
+.nx .telhint,.nx .tag,.nx .photo .ph,.nx .dp-l .g small,.nx .dp-l .u small,.nx .askai small,.nx .askai .asknote,.nx .dp-grid .wkh,.nx .rp-sum button small,.nx .rp-tip,.nx .thm,.nx .avail .incart,.nx .crumb,.nx .pcount,.nx .gcount,.nx .rules,.nx .newsbox .nd,.nx .fapps .fs,.nx .fdone,.nx .ntag,.nx .rule .rh,.nx .strip b,.nx .finder small,.nx .nc .flag,.nx .nc .ds,.nx .ctile,.nx .fmap .end,.nx .field label small,.nx .mega small{font-size:14px}
+.nxhd{background:var(--bg);pointer-events:auto}.nxhd.open{background:none;pointer-events:none}
+.nil{padding:24px 0 32px}.nil p{margin:0 0 16px}
+@media(max-width:800px){.nx .detail{grid-template-columns:minmax(0,1fr)}.nx .dinfo{display:flex;flex-direction:column}.nx .dinfo>*{order:3}.nx .dinfo>div:first-child,.nx .dinfo>h1,.nx .dinfo>.dqty{order:0}.nx .dinfo>.dbuy{order:1}.nx .dinfo>.dnote{order:2;margin-bottom:18px}.nx .galwrap .photo{aspect-ratio:4/3}.nx .galwrap .photo img{width:100%;height:100%;object-fit:contain}.nx .gmain .gout{background:inherit}}
+@media(max-width:760px),(pointer:coarse){.nx .stepper{height:46px}.nx .stepper button{width:44px}.nx .citem .x{width:44px;height:44px}.nx .cck,.nx .extck,.nx .btn.sm,.nx .nc .cnt button,.nx .nc .add{position:relative}.nx .cbar2 .cck{min-height:44px}.nx .citem .cck::after,.nx .extck::after,.nx .btn.sm::after,.nx .nc .cnt button::after,.nx .nc .add::after{content:"";position:absolute;inset:-12px}.nx .extck::after{inset:-13px -8px -11px}.nx .btn.sm::after{inset:-6px 0}.nx .nc .add::after{inset:-1px}.nx .nc .cnt button::after{inset:-1px 0 -1px -12px}.nx .nc .cnt button:last-child::after{inset:-1px -12px -1px 0}}
+@media(max-width:480px){.nx .citem{grid-template-columns:26px 56px minmax(0,1fr) 44px}}
+/* 精修：位置和對齊 */
+.stepper input{appearance:textfield;-moz-appearance:textfield;padding:0;font-weight:500;font-variant-numeric:tabular-nums}.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nx .field select,.adm .field select,.adm .main select,.adm .modal select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237b838d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 1.500 6 6l4.500-4.500'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-left:12px;padding-right:32px;text-overflow:ellipsis}
+.nx .crumb{margin:22px 0 14px}
+.nx .finder{overflow:clip}
+.ctiles{margin:7px -3px 23px}.ctile.on .photo{box-shadow:inset 0 0 0 2.5px var(--accent)}
+.ctile .all{gap:5px;padding:0;color:var(--ink2)}.ctile .all i,.ctile .all i:nth-child(2),.ctile .all i:nth-child(3){width:19px;height:19px;border-radius:5px;background:none;border:2px solid currentColor;opacity:1}.ctile.on .all{color:var(--accent-t)}
+.nx .detail{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:52px;margin-top:0}.nx .galwrap .photo{aspect-ratio:4/3}.nx .galwrap .photo img{width:100%;height:100%;object-fit:contain}
+.nx .dinfo{display:flex;flex-direction:column;padding-top:6px}.nx .dmeta{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.nx .detail h1{margin:8px 0 14px;font-size:32px;line-height:1.3;text-wrap:balance}.nx .dqty{margin:0 0 18px}.nx .dqty .avail{color:var(--muted);font-size:15px}.nx .dqty .avail b{font-size:30px!important;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.nx .ddesc{margin:0 0 20px;font-size:16px;line-height:1.75;white-space:pre-line;color:var(--ink2);max-width:36em}.nx .dlim{margin:0 0 14px;font-size:15px;font-weight:700}
+.nx .dbuy{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.nx .dbuy .stepper{height:50px}.nx .dbuy .stepper button{width:46px}.nx .dbuy .stepper input{width:50px;font-size:17px}.nx .dbuy .btn{flex:1 1 180px;min-height:50px;font-size:16px}
+.nx .dnote{margin:14px 0 0;font-size:14px;line-height:1.7}.nx .dacc{border-top:1px solid var(--line2);padding-top:18px;margin-top:22px}.nx .dacc b{font-size:15px}
+.nx .dinfo>.rel{margin-top:22px}.nx .tip .td{color:var(--accent-t)}
+.cbar2{padding-left:0;padding-right:0}.citem .cck{padding-left:0}.citem.sel{box-shadow:-10px 0 0 var(--pre),10px 0 0 var(--pre)}
+.fmap .end{position:relative;border-top:0}.fmap .end::before{content:"";position:absolute;top:0;left:24px;right:24px;border-top:1px solid rgba(255,255,255,.28)}
+@media(min-width:1430px){.fmap .end{padding-right:24px}}
+.mega .mth{display:flex;align-items:center;gap:12px;padding-top:16px;font-size:15px}.mega .mrp{margin-top:16px}.mega .mrp .pill{display:inline-flex}
+@media(max-width:800px){.nx .detail{grid-template-columns:minmax(0,1fr);gap:20px}.nx .dinfo{padding-top:0}.nx .dinfo>*{order:0!important}.nx .detail h1{font-size:26px;margin:6px 0 10px}.nx .dqty{margin-bottom:14px}.nx .dinfo>.dacc{margin-top:4px}}
+@media(max-width:640px){.fmap .end::before{left:16px;right:16px}.ctiles{margin:7px -16px 20px;padding:3px 16px;scroll-padding:16px}}
+/* 選日期：按鈕列不再浮在日期上；畫面矮的時候日期自動縮小，又寬又矮時改成左右兩欄 */
+.dcnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}.dcnav b{flex:1;text-align:center;font-size:18px;white-space:nowrap}.dcnav .btn{padding:0;width:44px;min-width:44px;flex:none}.rp-tip .link{font-size:inherit;min-height:0}@media(hover:none){.rp-tip .ymo{display:none}}
+.modal .box.dcal{max-width:440px}.modal .box.dcal .acts{position:static}
+@media(max-height:740px){.modal .box.dcal{padding:18px 20px}.modal .box.dcal h3{margin-bottom:8px}.modal .box.dcal .acts{margin-top:12px;padding:0}.box.dcal .dp-grid button{height:clamp(30px,calc((100vh - 372px)/6),40px);height:clamp(30px,calc((100dvh - 372px)/6),40px)}}
+@media(max-height:600px) and (min-width:560px){
+.modal .box.dcal{display:grid;grid-template-columns:minmax(200px,1fr) minmax(290px,1.35fr);grid-template-rows:auto auto auto 1fr;column-gap:24px;max-width:700px;padding:16px 20px}
+.box.dcal>div:not(.acts),.box.dcal #rpk,.box.dcal #dpk{display:contents}
+.box.dcal h3,.box.dcal .rp-sum,.box.dcal .rp-tip,.box.dcal #dpk>p,.modal .box.dcal .acts{grid-column:1}.box.dcal h3{grid-row:1}.box.dcal .rp-sum{grid-row:2;grid-template-columns:1fr;margin:0}.box.dcal .rp-tip,.box.dcal #dpk>p{grid-row:3}.modal .box.dcal .acts{grid-row:4;align-self:end;margin-top:8px;gap:8px}
+.box.dcal .dcnav{grid-column:2;grid-row:1;margin:0 0 6px}.box.dcal .dp-grid{grid-column:2;grid-row:2/5;align-self:start}
+.box.dcal .dp-grid button{height:clamp(28px,calc((100vh - 152px)/6),40px);height:clamp(28px,calc((100dvh - 152px)/6),40px)}}
+@media(max-height:420px) and (min-width:560px){.box.dcal .rp-sum button{min-height:44px;padding-top:3px;padding-bottom:3px;line-height:1.3}.box.dcal .rp-sum button.cur{padding-top:2px;padding-bottom:2px}.box.dcal .btn{min-height:40px;padding-left:14px;padding-right:14px}}
+@media(max-width:350px){.modal .box.dcal{padding:16px}.modal .box.dcal .acts{gap:6px}.modal .box.dcal .acts .btn{padding-left:14px;padding-right:14px}}
+/* 搜尋欄：右端的放大鏡 */
+:root{--sic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555B61' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}html.dark{--sic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4BBC2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}
+#lq,#pq,#b_q,#aq,#iq,#iq2,#dq:not([type=number]),#dpq{background-image:var(--sic)!important;background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:18px 18px!important;padding-right:42px!important;text-overflow:ellipsis}
+.search svg{order:2}.search input{min-width:0}
+/* 先選日期的說明、借太久的提醒 */
+.rp-lead{margin:0 0 10px;font-size:15px;line-height:1.5;color:var(--ink)}.rp-tip.lg,.nx .rp-tip.lg{color:var(--brand-t);font-weight:500;font-size:15px}
+@media(max-height:740px){.box.dcal.ld .dp-grid button{height:clamp(30px,calc((100vh - 424px)/6),40px);height:clamp(30px,calc((100dvh - 424px)/6),40px)}}
+@media(max-height:600px) and (min-width:560px){.modal .box.dcal{grid-template-rows:auto auto auto auto 1fr}.box.dcal .rp-lead{grid-column:1;grid-row:2;margin-bottom:8px}.box.dcal .rp-sum{grid-row:3}.box.dcal .rp-tip,.box.dcal #dpk>p{grid-row:4}.modal .box.dcal .acts{grid-row:5}.box.dcal .dp-grid{grid-row:2/6}.box.dcal.ld .dp-grid button{height:clamp(28px,calc((100vh - 152px)/6),40px);height:clamp(28px,calc((100dvh - 152px)/6),40px)}}
+@media(max-height:380px) and (min-width:560px){.box.dcal .rp-lead{font-size:14px;margin-bottom:4px}.box.dcal.ld .rp-sum{grid-template-columns:1fr 1fr;gap:6px}.box.dcal.ld .rp-sum button{padding-left:8px;padding-right:4px}}
+/* 看哪天可借 */
+.freeb{margin-top:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.freeb svg{width:18px;height:18px;flex:none}.freew{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:16px 0 0;padding:12px 16px;border:1px solid var(--danger-t);border-radius:12px;color:var(--danger-t)}.freew .freeb{margin:0}.dbuy .freeb{flex:0 0 auto!important;margin:0}
+.freel p{margin:0 0 14px;line-height:1.7}.frees{display:grid;gap:8px}.frees .btn{display:block;width:100%;min-height:50px;padding:10px 16px;text-align:left;height:auto;line-height:1.5}.frees small{display:block;font-size:14px;color:var(--ink2);font-weight:400}.freel .fnote{margin:12px 0 0;font-size:14px}
+/* 組名提示、姓名說明、AI 入口、英文、跳到器材清單 */
+.dp-l mark{background:var(--pre);color:var(--ink);font-weight:700;padding:1px 3px;border-radius:4px}.ndmsg{margin:6px 0 0;font-size:14px;color:var(--accent-t)}
+.aiq{margin:-6px 0 24px;font-size:16px;color:var(--ink2)}.aiq a{display:inline-block;padding:4px 0;margin-left:4px;font-weight:500;color:var(--accent-t)}
+.en{margin-left:6px;font-size:14px;font-weight:400;color:var(--ink2);letter-spacing:0}.rules .en,.noteol .en,.check .en{display:block;margin:2px 0 6px;line-height:1.55}.check .en{margin:0}.rules b .en,.lblrow .en,h2 .en{display:inline;margin:0 0 0 6px}.btn .en{color:inherit;font-size:15px}.enp{margin:6px 0 0;line-height:1.6}.extck .en{margin-left:-2px}h2 .en,.field .en{white-space:nowrap;display:inline-block}@media(min-width:761px) and (max-width:1240px){.extck .en{display:none}}
+.skipb{position:fixed;left:16px;top:-80px;z-index:95;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--accent);color:var(--on-accent,#fff);font:inherit;font-size:16px;font-weight:700}.skipb:focus{top:14px;outline:3px solid var(--bg);box-shadow:0 0 0 5px var(--accent)}
+@media print{.skipb{display:none}}
+/* 找不到、找到用途相關的器材 */
+.near{margin:-6px 0 20px;font-size:16px;color:var(--ink2)}.nil p{max-width:40em;font-size:16px;line-height:1.7}.nil .nb{display:flex;gap:10px;flex-wrap:wrap}.nil .nb .btn{min-height:46px}.nil small{display:block;margin-top:8px;font-size:14px}
+#ferr.neterr{padding:12px 14px;border:1px solid currentColor;border-radius:12px;font-size:16px!important;line-height:1.7}
+/* 初次使用導覽 */
+#tour{position:fixed;inset:0;z-index:85;pointer-events:none}#tour .tb,#tour .tk{position:fixed;pointer-events:auto}#tour .tk{display:none}#tour.lock .tk{display:block}
+#tour .th{position:fixed;border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 6px var(--brand),0 0 0 200vmax rgba(15,17,20,.6)}
+#tour .tc{position:fixed;width:360px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;padding:18px 20px 16px;background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);pointer-events:auto;outline:none}
+#tour.mv .th,#tour.mv .tc{transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
+#tour .tp{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--brand-t)}#tour .tp i{flex:1;height:4px;border-radius:2px;background:var(--line2);overflow:hidden}#tour .tp em{font-style:normal;font-size:13px;padding:1px 10px;border-radius:999px;background:var(--sand);color:var(--ink);white-space:nowrap}#tour .tp span{white-space:nowrap}#tour .tp b{display:block;height:100%;background:var(--brand);border-radius:2px;transition:width .3s ease}
+#tour h3{margin:12px 0 6px;font-size:20px;line-height:1.35;font-weight:700}#tour p{margin:0;font-size:16px;line-height:1.7;color:var(--ink2)}
+#tour .ta{display:flex;gap:8px;margin-top:16px}#tour .ta .btn{min-height:44px;padding:0 16px}#tour .tskip{margin-right:auto;border-color:transparent;background:none;color:var(--muted)}#tour .tskip:hover{background:var(--soft)}
+@media(prefers-reduced-motion:reduce){#tour.mv .th,#tour.mv .tc,#tour .tp b{transition:none}}
+@media print{#tour,#sbar{display:none!important}}
+/* 器材卡片：同一列的分類、名稱、台數、按鈕都對齊，名稱長短不影響位置 */
+.nx .cards{row-gap:0}.nx .cards .nc{--nm:16px;display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:0;align-content:start;margin-bottom:40px}
+.nx .nc .photo{grid-column:1/-1;grid-row:1}.nx .nc .b{display:contents}.nx .nc .ds{grid-column:1/-1;grid-row:2;margin:14px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx .nc .tt{grid-column:1/-1;grid-row:3;min-height:calc(var(--nm)*2.8)}.nx .nc .nm{display:block;overflow-wrap:anywhere}
+.nx .nc .qt{grid-column:1;grid-row:4;align-self:center;margin:0}.nx .nc .act{grid-column:2;grid-row:4;align-self:center;display:flex;align-items:center;min-height:46px;margin-top:4px}
+@media(max-width:760px){.nx .cards .nc{--nm:15px;margin-bottom:28px;column-gap:4px}.nx .nc .act{min-height:42px}}
+.mcats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.mcats button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:0 16px;border:1px solid transparent;border-radius:16px;background:var(--soft);color:var(--ink);font-size:16px;text-align:left;transition:background .15s,color .15s,transform .12s ease-out}
+.mcats small{color:var(--muted);font-weight:400;white-space:nowrap}.mcats button:hover{background:var(--accent);color:var(--on-accent)}.mcats button:hover small{color:inherit}.mcats button:active{transform:scale(.97)}.mcats button[aria-current]{border-color:var(--accent);background:var(--surface)}.mcats button[aria-current]:hover{background:var(--accent)}
+@media(max-width:900px){.mcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mcats button{min-height:54px;padding:0 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.mcats button{transition:none}.mcats button:active{transform:none}}
+@media(min-width:561px) and (max-width:900px){.mcats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:389px){.nx .nc .qt b{display:block}.mcats button{padding:0 10px;gap:6px}}
+@media(max-width:345px){.nx .cards .nc{grid-row:span 5}.nx .nc .qt{grid-column:1/-1}.nx .nc .qt b{display:inline}.nx .nc .act{grid-column:1/-1;grid-row:5}.mcats{gap:8px}}
+html.wipe::view-transition{pointer-events:none}html.wipe::view-transition-old(root),html.wipe::view-transition-new(root){animation:none;mix-blend-mode:normal}html.wipe::view-transition-old(root){z-index:1}
+html.wipe::view-transition-new(root){z-index:2;animation:wipe .4s cubic-bezier(.4,0,.2,1) both}html.wipe *{transition:none!important}
+@keyframes wipe{from{clip-path:circle(0 at var(--wx) var(--wy))}to{clip-path:circle(var(--wr) at var(--wx) var(--wy))}}
+.nx .fcol.me .lgc.dk{background:none;padding:0;border-radius:0;box-shadow:none}.nx .lgc.inv .lg-l{display:none!important}.nx .lgc.inv .lg-d{display:block!important}
+#tour.hold .tnext,#tour.hold .tprev{opacity:.45;pointer-events:none}
 </style>
 <script>
 /* ========== 共用工具 ========== */
@@ -435,7 +535,7 @@ var Theme = {
   // 往 toward 方向調整，直到和底色的對比達到 4.5（一般文字可讀的標準）
   fit: function (c, bg, toward) { for (var t = 0; t <= 1.0001; t += 0.04) { var x = Theme.mix(c, toward, t); if (Theme.contrast(x, bg) >= 4.5) return x; } return toward; },
   // 先看這次開頁面時選的（瀏覽器擋住儲存空間時也能用），再看之前存的
-  pref: function () { var v = Theme._mem; if (!v) { try { v = localStorage.getItem('themePref'); } catch (e) {} } return v === '淺色' || v === '深色' ? v : '自動'; },
+  pref: function () { var v = Theme._mem; if (!v) { try { v = localStorage.getItem('themePref2'); } catch (e) {} } return v === '淺色' || v === '深色' ? v : '自動'; },
   onColor: function (c) { return Theme.contrast(c, '#FFFFFF') >= Theme.contrast(c, '#111111') ? '#FFFFFF' : '#111111'; },
   apply: function (L) {
     L = L || LOOK;
@@ -463,12 +563,32 @@ function logoHtml(alt, extra) {
   return '<img class="lg ' + (d ? 'lg-l' : 'lg-chip') + '" src="' + esc(LOGO) + '" alt="' + esc(alt || '') + '"' + (extra || '') + '>' +
     (d ? '<img class="lg lg-d" src="' + esc(d) + '" alt="' + esc(alt || '') + '"' + (extra || '') + '>' : '');
 }
+/* ========== 申請頁頁尾（內容在後台「外觀設定」修改，那裡的預覽也用同一段） ========== */
+var FOOT_T = { cat: '器材分類', help: '借用說明', site: '相關網站' };
+function footCfg(f) {
+  f = f || {};
+  var o = { on: {}, t: {}, tel: f.tel || '分機', more: f.more || '', end: f.end || '', links: f.links || [['單位網站', 'https://example.com/'], ['學校首頁', 'https://example.com/']] };
+  ['cat', 'help', 'site', 'me'].forEach(function (k) { o.on[k] = !(f.on && f.on[k] === false); if (k !== 'me') o.t[k] = (f.t && f.t[k]) || FOOT_T[k]; });
+  return o;
+}
+function footInfo(s, F) {
+  return [s['服務時間'] ? '服務時間 ' + s['服務時間'] : '', s['分機'] ? F.tel + ' ' + s['分機'] : '', s['辦公室位置'] || ''].concat(F.more.split('\n')).filter(Boolean).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+}
+// o：s＝中心資訊、foot、cat／help＝各欄的項目、logo＝Logo 圖片、look
+function footHtml(o) {
+  var F = footCfg(o.foot), n = 0, h = '', P = { cat: o.cat, help: o.help, site: F.links.filter(function (x) { return /^https?:\/\//i.test(x[1]); }).map(function (x) { return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + ' ↗</a></li>'; }).join('') };
+  ['cat', 'help', 'site'].forEach(function (k) { if (F.on[k] && P[k]) { n++; h += '<div class="fcol"><h2>' + esc(F.t[k]) + '</h2><ul>' + P[k] + '</ul></div>'; } });
+  if (F.on.me) h += '<div class="fcol me"><span class="lgc' + (o.look.logoDark ? ' dk' + (/^#f/i.test(Theme.onColor(o.look.accent)) ? ' inv' : '') : '') + '">' + o.logo + '</span>' + footInfo(o.s, F) + '</div>';
+  return '<footer class="fmap">' + (h ? '<nav class="wrap cols' + (F.on.me ? '' : ' nome') + '" style="--n:' + Math.max(1, n) + '" aria-label="網站地圖">' + h + '</nav>' : '') +
+    '<div class="wrap end"><span>' + esc(F.end || o.s['中心名稱']) + '</span></div></footer>';
+}
 function api(fn) {
   var args = Array.prototype.slice.call(arguments, 1);
+  var as = window.apiVia && window.apiVia(fn, args);   // 測試帳號：照片、可借台數改讀測試資料
   Net.start(fn);
   return new Promise(function (res, rej) {
     var r = google.script.run.withSuccessHandler(function (v) { Net.end(fn); res(v); }).withFailureHandler(function (e) { Net.end(fn); rej(e); });
-    r[fn].apply(r, args);
+    r[as ? as[0] : fn].apply(r, as ? as[1] : args);
   });
 }
 /* 讀取中：畫面最上方的細進度條（超過 0.15 秒才出現，避免一閃而過） */
@@ -504,13 +624,63 @@ function skel(kind) {
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function errMsg(e) { var m = (e && e.message) || String(e || ''); return m.replace(/^Error:\s*/, '') || '發生錯誤，請稍後再試。'; }
+// 網路斷掉時，Google 只會給「NetworkError…HTTP 0」這種訊息
+function netErr(e) { return /NetworkError|HTTP 0\b|Failed to fetch/i.test((e && e.message) || String(e || '')); }
+function errMsg(e) { var m = (e && e.message) || String(e || ''); if (netErr(e)) return '網路連線中斷，剛才的動作不一定有完成。請確認網路後，重新整理頁面看看，或再試一次。'; return m.replace(/^Error:\s*/, '') || '發生錯誤，請稍後再試。'; }
 var WK = ['日', '一', '二', '三', '四', '五', '六'];
 function dObj(d) { return new Date(d + 'T00:00:00'); }
 function addDays(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 function fmtD(d) { if (!d) return ''; return d.replace(/-/g, '/') + '（' + WK[dObj(d).getDay()] + '）'; }
 function fmtMD(d) { if (!d) return ''; return Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)); }
-/* 聯絡電話：校內分機（總機前段＋4 位數）、手機 09 開頭 10 碼、市話含區碼 9～10 碼，後面可加「#」或「分機」 */
+/* 找器材：先比對名稱、代號、標籤、分類；都沒有時，再用下面的常用說法和英文找用途相關的器材
+   每一行：[大家會打的字, 要找的器材名稱或分類]，都用逗號分開。新增說法直接加在這裡 */
+var Find = {
+  L: [
+    ['錄課,錄製課程,課程錄製,線上課程,數位課程,錄製教材,教材錄製,數位教材,錄教學,教學影片,遠距教學,遠距課程,線上教學,線上授課,磨課師,微課程,mooc,直播,streaming', '錄音設備,攝影機,數位相機,補光燈'],
+    ['錄影,錄影機,攝錄影機,錄影片,錄像,拍影片,拍片,影片,拍攝,camera,camcorder,video,vlog', '攝影機,數位相機'],
+    ['螢幕錄影,螢幕錄製,錄螢幕,錄製螢幕,obs,screen', '錄音設備,網路攝影機'],
+    ['webcam,web cam,視訊鏡頭,視訊攝影機,電腦鏡頭,電腦攝影機', '網路攝影機,視訊教學攝影機,視訊會議'],
+    ['視訊課,線上會議,遠距會議,開會,conference,meeting,google meet,zoom,teams,webex', '視訊會議,網路攝影機'],
+    ['實物投影機,實物投影,實物攝影機,實物提示機,提示機,document camera,document', '視訊教學攝影機,視訊協作攝影'],
+    ['收音,配音,旁白,錄聲音,錄製聲音,訪談,podcast,播客,recording,audio', '錄音設備'],
+    ['microphone,mic,話筒,麥克', '麥克風'],
+    ['小蜜蜂,教學麥克風', '領夾,擴音器'],
+    ['speaker,amplifier,喇叭,音響,音箱,擴音機,大聲公,擴大機', '擴音器'],
+    ['照相,照相機,拍照,單眼,photo,photography', '數位相機'],
+    ['三腳架,三角架,腳架組,tripod,stand', '腳架'],
+    ['打光,燈光,補光,攝影燈,柔光,light,lighting,led', '補光燈,平板燈,棒燈'],
+    ['projector,單槍,放映', '投影機'],
+    ['手寫板,電繪,電繪板,數位板,手寫,觸控筆,畫圖,板書,tablet,drawing', '繪圖板'],
+    ['雷射筆,翻頁筆,翻頁器,簡報器,簡報遙控器,投影筆,presenter,pointer,clicker', '簡報筆'],
+    ['自拍棒,自拍,selfie', '自拍'],
+    ['藍牙,bluetooth', '藍芽'],
+    ['羅技', 'logitech'], ['圓剛', 'avermedia'], ['佳能', 'canon'], ['索尼', 'sony'], ['鐵三角', 'audio-technica'], ['嘉強', 'mipro']
+  ],
+  n: function (s) { s = String(s == null ? '' : s); return (s.normalize ? s.normalize('NFKC') : s).toLowerCase().replace(/\s+/g, ''); },
+  text: function (x) { return Find.n(x.name + ' ' + x.code + ' ' + x.tag + ' ' + x.cat); },
+  // 常用說法 → 要找的字；長的說法先比對，比對過的字拿掉，避免「螢幕錄影」又被當成「錄影」
+  syn: function (t) {
+    if (!Find.K) { Find.K = []; Find.L.forEach(function (g) { var to = g[1].split(',').map(Find.n); g[0].split(',').forEach(function (k) { Find.K.push([Find.n(k), to]); }); }); Find.K.sort(function (a, b) { return b[0].length - a[0].length; }); }
+    var out = [], left = t;
+    Find.K.forEach(function (k) { if (left.indexOf(k[0]) >= 0) { left = left.split(k[0]).join(' '); out = out.concat(k[1]); } });
+    if (!out.length && t.length >= (/^[a-z]+$/.test(t) ? 3 : 2)) Find.K.forEach(function (k) { if (k[0].indexOf(t) === 0) out = out.concat(k[1]); });   // 還沒打完
+    return out;
+  },
+  // 回傳 {list: 找到的器材, near: 是不是用途相關（不是名稱符合）}
+  run: function (items, q) {
+    var all = Find.n(q), near = false; if (!all) return { list: items, near: false };
+    var has = function (w) { return function (x) { return w.some(function (k) { return Find.text(x).indexOf(k) >= 0; }); }; };
+    var L = items.filter(has([all])); if (L.length) return { list: L, near: false };
+    var one = Find.syn(all); L = one.length ? items.filter(has(one)) : [];
+    var ws = String(q).split(/[\s,，、\/]+/).map(Find.n).filter(Boolean);
+    if (ws.length > 1) {   // 用空格分開好幾個字：每個字都要符合
+      var M = items; ws.forEach(function (w) { var d = M.filter(has([w])); if (!d.length) { var s = Find.syn(w); d = s.length ? M.filter(has(s)) : []; near = true; } M = d; });
+      if (M.length) return { list: M, near: near };
+    }
+    return { list: L, near: !!L.length };
+  }
+};
+/* 聯絡電話：校內分機（學校總機前段＋4 碼）、手機 09 開頭 10 碼、市話含區碼 9～10 碼，後面可加「#」或「分機」 */
 var EXT_PRE = '02-1234-';   // 學校總機的前段，請改成你們的（格式：區碼-前四碼-）
 var EXT_RE = new RegExp('^' + EXT_PRE.replace(/-/g, '-?') + '\\d{4}$');
 // 姓名欄（data-nodigit）：打字、貼上時自動去掉數字；注音等輸入法選字中不處理，選完字再檢查
@@ -519,12 +689,24 @@ function nameErr(v) { v = String(v || ''); return /[0-9０-９]/.test(v) ? '申�
   document.addEventListener(ev, function (e) {
     var el = e.target;
     if (!el || !el.hasAttribute || !el.hasAttribute('data-nodigit') || (ev === 'input' && e.isComposing) || !/[0-9０-９]/.test(el.value)) return;
+    var fd = el.closest('.field'), nd = fd && fd.querySelector('.ndmsg');
+    if (fd && !nd) { nd = document.createElement('p'); nd.className = 'ndmsg'; nd.setAttribute('role', 'status'); el.insertAdjacentElement('afterend', nd); }
+    if (nd) { nd.textContent = '姓名不能有數字，已經幫你拿掉。'; clearTimeout(nd._t); nd._t = setTimeout(function () { nd.remove(); }, 8000); }
     var at = el.value.slice(0, el.selectionStart).replace(/[0-9０-９]/g, '').length;
     el.value = el.value.replace(/[0-9０-９]/g, ''); try { el.setSelectionRange(at, at); } catch (x) {}
   }, true);
 });
+// 電話欄：全形的數字和符號自動轉成半形
+['input', 'compositionend'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) {
+    var el = e.target;
+    if (!el || el.type !== 'tel' || (ev === 'input' && e.isComposing) || !/[\uFF01-\uFF5E\u3000]/.test(el.value)) return;
+    var at = el.selectionStart; el.value = el.value.replace(/[\uFF01-\uFF5E]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/\u3000/g, ' ');
+    try { el.setSelectionRange(at, at); } catch (x) {}
+  }, true);
+});
 function phoneErr(v, isExt) {
-  v = String(v || '').trim();
+  v = String(v || '').trim(); if (v.normalize) v = v.normalize('NFKC');
   if (isExt) return EXT_RE.test(v) ? '' : '校內分機請填 4 位數字。';
   var d = v.replace(/[\s\-()（）．.]/g, '').replace(/^\+?886/, '0');
   var m = d.match(/^(\d+)(?:(?:#|分機|轉|ext)\d{1,6})?$/i);
@@ -541,10 +723,13 @@ function accParse(s) {
 function tagList(s) { return String(s || '').split(/[、,，\n]/).map(function (x) { return x.trim(); }).filter(Boolean); }
 function tagsHtml(s) { return tagList(s).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join(''); }
 function accTxt(s) { var a = accParse(s); return a.q > 1 ? a.n + ' ×' + a.q : a.n; }
-// 注意事項：1～3 條（也印在申請單上）＋「更多注意事項」（一行一條，只在申請頁）
-function allNotes(s) {
-  return [s['注意事項1'], s['注意事項2'], s['注意事項3']].concat(String(s['更多注意事項'] || '').split(/\r?\n/)).map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+// 紙本申請單目前的內容（後台「紙本申請單」頁可以換版）
+function formOf(s) {
+  s = s || {}; if (s.form && s.form.notes) return s.form;
+  return { title: '特殊器材借用申請單', date: s['申請單更新日期'] || '', notes: [s['注意事項1'], s['注意事項2'], s['注意事項3']].filter(Boolean), more: String(s['更多注意事項'] || '').split(/\r?\n/), rows: 5, labels: {} };
 }
+// 注意事項：印在申請單上的＋只在申請頁顯示的
+function allNotes(s) { var f = formOf(s); return f.notes.concat(f.more || []).map(function (x) { return String(x || '').trim(); }).filter(Boolean); }
 function roc(d) { if (!d) return ''; return (Number(d.slice(0, 4)) - 1911) + '/' + d.slice(5, 7) + '/' + d.slice(8, 10); }
 /* ========== 中下方提示列：取消、復原 ========== */
 var Snack = {
@@ -558,7 +743,7 @@ var Snack = {
   show: function (msg, o) {
     o = o || {};
     var t = Snack.el();
-    clearTimeout(Snack._t);
+    clearTimeout(Snack._t); Snack.plain = o.icon === 'ok' && !o.action && !o.sticky;   // 單純的提示：換頁就收掉
     t.innerHTML = '<div class="row"><span class="msg">' + (o.icon ? '<span class="ic ' + o.icon + '" aria-hidden="true">' + (o.icon === 'ok' ? '✓' : o.icon === 'bad' ? '!' : '') + '</span>' : '') + esc(msg) + '</span>' +
       (o.action ? '<button class="act" type="button">' + esc(o.action.label) + '</button>' : '') + '<button class="x" type="button" aria-label="關閉提示">×</button></div>' +
       (o.progress ? '<div class="bar" style="animation:shrink ' + o.progress + 'ms linear forwards"></div>' : '');
@@ -568,20 +753,23 @@ var Snack = {
     if (!o.sticky) Snack._t = setTimeout(Snack.hide, o.timeout || (o.icon === 'bad' ? 7000 : o.action ? 9000 : 3500));
   },
   hide: function () { var t = document.getElementById('snack'); if (t) t.classList.remove('on'); },
+  g: 0, off: function () { Snack.g++; clearTimeout(Snack._t); var t = document.getElementById('snack'); if (t) t.remove(); },
   // 按下就立刻儲存；存好後提示列有「復原」可以回到上一步
   // c: {done, run()->Promise, undo(result)->Promise|null, after(result), afterUndo(), onError()}
   commit: function (c) {
-    Snack.show('儲存中…', { icon: 'wait', sticky: true });
+    var g = Snack.g, show0 = c.show || Snack.show, show = function (m, o) { if (g === Snack.g) show0(m, o); };
+    show('儲存中…', { icon: 'wait', sticky: true });
     var turn = Snack.q.then(function () { return c.run(); }), end = function () { Snack.n--; };
     Snack.n++; Snack.q = turn.then(end, end);
     return turn.then(function (r) {
+      if (g !== Snack.g) return;
       if (c.after) c.after(r);
-      Snack.show(c.done || '已儲存', { icon: 'ok', timeout: window.SNACK_UNDO || 12000, action: c.undo ? { label: '復原', fn: function () {
-        Snack.show('復原中…', { icon: 'wait', sticky: true });
-        Promise.resolve(c.undo(r)).then(function () { Snack.show('已復原到上一步', { icon: 'ok' }); if (c.afterUndo) c.afterUndo(); })
-          .catch(function (e) { if (errMsg(e) !== '__handled') Snack.show(errMsg(e), { icon: 'bad' }); });
+      show(c.done || '已儲存', { icon: 'ok', timeout: window.SNACK_UNDO || 12000, action: c.undo ? { label: '復原', fn: function () {
+        show('復原中…', { icon: 'wait', sticky: true });
+        Promise.resolve(c.undo(r)).then(function () { if (g !== Snack.g) return; if (c.afterUndo) c.afterUndo(); show('已復原到上一步', { icon: 'ok' }); })
+          .catch(function (e) { if (errMsg(e) !== '__handled') show(errMsg(e), { icon: 'bad' }); });
       } } : null });
-    }).catch(function (e) { if (errMsg(e) !== '__handled') Snack.show(errMsg(e), { icon: 'bad' }); if (c.onError) c.onError(e); });
+    }).catch(function (e) { if (errMsg(e) !== '__handled') show(errMsg(e), { icon: 'bad' }); if (c.onError && g === Snack.g) c.onError(e); });
   }
 };
 window.addEventListener('beforeunload', function (e) { if (Snack.n > 0) { e.preventDefault(); e.returnValue = ''; } });   // 還在儲存時先別關
@@ -641,129 +829,211 @@ var Nav = {
   }
 };
 
-/* ========== 借用期間：一個月曆選起訖，隨時可以重選或清除 ========== */
-// o: {start, end, focus:'start'|'end', today, blocked(d)->原因, allowBlocked（代訂：不開放日只標示、仍可選）}；回傳 {start,end}、'clear' 或 null（取消）
+/* ========== 只更新有變的部分 ==========
+   照新的內容比對現有畫面，沒變的元素原封不動：圖片不會重新淡入、鍵盤位置和輸入中的文字不會跑掉 */
+function patch(a, b) {
+  if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  if (a.nodeType !== 1) return;
+  var i, n;
+  for (i = a.attributes.length - 1; i >= 0; i--) { n = a.attributes[i].name; if (!b.hasAttribute(n)) a.removeAttribute(n); }
+  for (i = 0; i < b.attributes.length; i++) { n = b.attributes[i]; if (a.getAttribute(n.name) !== n.value) a.setAttribute(n.name, n.value); }
+  if (a.nodeName === 'INPUT') {
+    if (a.type === 'checkbox' || a.type === 'radio') a.checked = b.hasAttribute('checked');
+    else { n = b.getAttribute('value') || ''; if (a.value !== n) a.value = n; }
+    return;
+  }
+  if (a.nodeName === 'TEXTAREA') { if (a.value !== b.value) a.value = b.value; return; }
+  patchKids(a, b);
+}
+function patchKids(a, b) {
+  var old = Array.prototype.slice.call(a.childNodes), nu = Array.prototype.slice.call(b.childNodes);
+  var same = function (x, y) {
+    if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName) return false;
+    if (x.nodeType !== 1) return true;
+    if (x.id !== y.id || x.getAttribute('data-k') !== y.getAttribute('data-k')) return false;
+    return !!(x.id || x.hasAttribute('data-k')) || x.classList[0] === y.classList[0];
+  };
+  var pair = nu.map(function (y) { for (var i = 0; i < old.length; i++) if (same(old[i], y)) return old.splice(i, 1)[0]; return null; });
+  old.forEach(function (x) { a.removeChild(x); });
+  var ref = a.firstChild;
+  nu.forEach(function (y, i) { var x = pair[i]; if (x) patch(x, y); else x = y; if (x === ref) ref = ref.nextSibling; else a.insertBefore(x, ref); });
+}
+function tpl(html) { var x = document.createElement('template'); x.innerHTML = html; return x.content; }
+
+/* ========== 選日期：前台、後台共用同一個月曆 ==========
+   rangePick：選一段期間。點開始、點結束，或按住滑鼠直接拖過去；方向鍵移動。datePick：只選一天，點了就套用 */
+// o: {start, end, focus:'start'|'end', today, max（最晚看得到哪一天）, blocked(d)->原因, allowBlocked（代訂：不開放日只標示、仍可選）,
+//     names:[開始,結束]的名稱, open（可以只填一邊，openTip＝結束留空的意思）, must（不能清除）, far（多給一次跳一年的按鈕）}
+// 回傳 {start,end}、'clear' 或 null（取消）
 function rangePick(o) {
-  var a = o.start || '', b = o.end || '', phase = o.focus === 'end' && a ? 'end' : 'start';
-  var month = ((phase === 'end' ? b || a : a) || o.today).slice(0, 7) + '-01';
-  var okBtn;
-  var p = dialog('選擇借用期間', '<div id="rpk"></div>', [
-    { label: '清除日期', value: 'clear' }, { label: '取消', value: null },
-    { label: '確定', cls: 'pri', value: function () { return a && b ? { start: a, end: b } : undefined; } }]);
-  var m = $$('.modal').pop(), box = $('.box', m); box.style.maxWidth = '440px';
-  var root = $('#rpk', box), btns = $$('.acts .btn', m); okBtn = btns[btns.length - 1];
-  btns[0].style.marginRight = 'auto';
+  var one = !!o.one, nm = o.names || ['借用日期', '歸還日期'], why = o.blocked || function () { return ''; };
+  var a = o.start || '', b = o.end || '', phase = o.focus === 'end' && (a || o.open) ? 'end' : 'start', done = false, drag = null, skip = false;
+  var month = ((phase === 'end' ? b || a : a) || o.today).slice(0, 7) + '-01', give;
+  var L = (o.must ? [] : [{ label: '清除日期', value: 'clear' }]).concat([{ label: '取消', value: null }], one ? [] : [{ label: '確定', cls: 'pri', value: function () { return (o.open ? a || b : a && b) ? { start: a, end: b } : undefined; } }]);
+  var p = dialog(o.title || (one ? '選擇日期' : '選擇借用期間'), '<div id="rpk"></div>', L);
+  var m = $$('.modal').pop(), box = $('.box', m); box.classList.add('dcal'); if (o.lead) box.classList.add('ld');
+  var root = $('#rpk', box), btns = $$('.acts .btn', m), okBtn = one ? null : btns[btns.length - 1], no = btns[o.must ? 0 : 1];
+  if (!o.must) btns[0].style.marginRight = 'auto';
+  m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); no.click(); } });
   function shift(mm, n) { var t = dObj(mm); t.setMonth(t.getMonth() + n); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-01'; }
+  function nav(n, t, l, off, tip) { return '<button type="button" class="btn sm" data-m="' + n + '" aria-label="' + l + '"' + (off ? ' disabled' + (tip ? ' title="' + tip + '"' : '') : '') + '>' + t + '</button>'; }
   function draw() {
     var f = dObj(month), start = addDays(month, -f.getDay()), mm = month.slice(0, 7), cells = '';
     for (var i = 0; i < 42; i++) {
-      var d = addDays(start, i), why = o.blocked(d), cls = [];
+      var d = addDays(start, i), w = why(d), cls = [];
+      if (o.max && d > o.max) { cells += '<span data-k="' + i + '" class="dend"></span>'; continue; }
       if (d.slice(0, 7) !== mm) cls.push('other');
-      if (why) cls.push(o.allowBlocked ? 'rest' : 'no');
+      if (w) cls.push(o.allowBlocked ? 'rest' : w === '已經過去' ? 'no past' : 'no');
       if (a && b && d > a && d < b) cls.push('inr');
       if (d === a || d === b) cls.push('on');
       if (d === o.today) cls.push('today');
-      cells += '<button type="button" class="' + cls.join(' ') + '" data-d="' + d + '"' + (why && !o.allowBlocked ? ' disabled' : '') + ' title="' + esc(why || fmtD(d)) + '" aria-label="' + fmtD(d) + (why ? '，' + esc(why) : '') + '">' + Number(d.slice(8)) + '</button>';
+      cells += '<button type="button" data-k="' + i + '" class="' + cls.join(' ') + '" data-d="' + d + '"' + (w && !o.allowBlocked ? ' disabled' : '') + ' title="' + esc(w || fmtD(d)) + '" aria-label="' + fmtD(d) + (w ? '，' + esc(w) : '') + '">' + Number(d.slice(8)) + '</button>';
     }
-    root.innerHTML = '<div class="rp-sum"><button type="button" data-ph="start" class="' + (phase === 'start' ? 'cur' : '') + '"><small>借用日期</small>' + (a ? fmtD(a) : '請選擇') + '</button>' +
-      '<button type="button" data-ph="end" class="' + (phase === 'end' ? 'cur' : '') + '"><small>歸還日期</small>' + (b ? fmtD(b) : '請選擇') + '</button></div>' +
-      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><button type="button" class="btn sm" data-m="-1" aria-label="上個月">‹</button><b style="flex:1;text-align:center">' + f.getFullYear() + ' 年 ' + (f.getMonth() + 1) + ' 月</b><button type="button" class="btn sm" data-m="1" aria-label="下個月">›</button></div>' +
+    var nd = a && b ? Math.round((dObj(b) - dObj(a)) / 864e5) + 1 : 0, none = o.open ? '不限' : '請選擇';
+    var tip = one ? '點一下就會套用' : done && nd ? '共 ' + nd + ' 天，' + (o.long && nd > o.long ? '超過 ' + o.long + ' 天，請先和中心確認' : '按「確定」套用')
+      : phase === 'start' ? '點一下選' + nm[0] + '<span class="ymo">，或按住拖到' + nm[1] + '</span>' : '再點一下選' + nm[1] + (o.open && !b ? '；' + (o.openTip || '不選就是不限') : '');
+    patchKids(root, tpl((o.lead ? '<p class="rp-lead">' + esc(o.lead) + '</p>' : '') + (one ? '' : '<div class="rp-sum"><button type="button" data-k="s" data-ph="start" class="' + (phase === 'start' && !done ? 'cur' : '') + '"><small>' + nm[0] + '</small>' + (a ? fmtD(a) : none) + '</button>' +
+      '<button type="button" data-k="e" data-ph="end" class="' + (phase === 'end' ? 'cur' : '') + '"><small>' + nm[1] + '</small>' + (b ? fmtD(b) : none) + '</button></div>') +
+      '<div class="dcnav">' + (o.far ? nav(-12, '«', '前一年') : '') + nav(-1, '‹', '上個月', o.max && mm <= o.today.slice(0, 7)) + '<b>' + f.getFullYear() + ' 年 ' + (f.getMonth() + 1) + ' 月</b>' + nav(1, '›', '下個月', o.max && mm >= o.max.slice(0, 7), '只能選 1 年內的日期') + (o.far ? nav(12, '»', '後一年') : '') + '</div>' +
       '<div class="dp-grid">' + WK.map(function (w) { return '<span class="wkh">' + w + '</span>'; }).join('') + cells + '</div>' +
-      '<p class="rp-tip" role="status">' + (phase === 'start' ? '點一下選借用日期' : '再點一下選歸還日期（點到比借用日期早的日子，會改成新的借用日期）') + (o.allowBlocked ? '<br>斜線是不開放借還的日子，代訂仍然可以選。' : '') + '</p>';
-    okBtn.disabled = !(a && b);
+      '<p class="rp-tip' + (done && o.long && nd > o.long ? ' lg' : '') + '" role="status">' + tip + (o.open && a && b ? '　<button type="button" class="link" data-nob>' + nm[1] + '改成不限</button>' : '') + (o.allowBlocked ? '<br>劃掉的是不開放借還的日子，代訂仍然可以選。' : '') + '</p>'));
+    if (okBtn) okBtn.disabled = !(o.open ? a || b : a && b);
     $$('[data-m]', root).forEach(function (x) { x.onclick = function () { month = shift(month, Number(x.dataset.m)); draw(); }; });
-    $$('[data-ph]', root).forEach(function (x) { x.onclick = function () { phase = x.dataset.ph === 'end' && a ? 'end' : 'start'; draw(); }; });
+    $$('[data-ph]', root).forEach(function (x) { x.onclick = function () { phase = x.dataset.ph === 'end' && (a || o.open) ? 'end' : 'start'; done = false; draw(); }; });
+    $$('[data-nob]', root).forEach(function (x) { x.onclick = function () { b = ''; phase = 'end'; done = false; draw(); okBtn.focus(); }; });
     $$('[data-d]', root).forEach(function (x) {
+      x.onmouseenter = x.onfocus = function () { ahead(x.dataset.d); };
       x.onclick = function () {
-        var d = x.dataset.d;
+        var d = x.dataset.d; if (skip) { skip = false; return; }
+        if (one) { m._back(); return give(d); }
+        done = false;
         if (phase === 'start') { a = d; if (b && b < a) b = ''; phase = 'end'; }
-        else if (d < a) { a = d; b = ''; }
-        else { b = d; phase = 'start'; }
+        else if (a && d < a) { a = d; b = ''; }
+        else { b = d; phase = 'start'; done = true; }
         draw();
+        if (done) okBtn.scrollIntoView({ block: 'nearest' });   // 畫面很矮時，選完把「確定」捲進來
       };
     });
   }
+  // 選結束日期時，先預覽會包含哪幾天
+  function ahead(d) { $$('[data-d]', root).forEach(function (x) { x.classList.toggle('ahd', !one && phase === 'end' && !!a && !!d && x.dataset.d > a && x.dataset.d <= d); }); }
+  root.addEventListener('mouseleave', function () { ahead(''); });
+  // 按住滑鼠從開始拖到結束；手機用點的，才不會影響捲動
+  function at(e) { var x = e.target.closest && e.target.closest('[data-d]'); return x && !x.disabled ? x.dataset.d : ''; }
+  root.addEventListener('pointerdown', function (e) { var d = at(e); drag = !one && d && e.pointerType !== 'touch' && !e.button ? { a: d, on: false } : null; });
+  root.addEventListener('pointerover', function (e) {
+    var d = at(e); if (!drag || !d) return;
+    if (!(e.buttons & 1)) { drag = null; return; }
+    if (d === drag.a && !drag.on) return;
+    drag.on = true; a = d < drag.a ? d : drag.a; b = d < drag.a ? drag.a : d; phase = 'start'; done = true; draw(); ahead('');
+  });
+  function up() { if (!root.isConnected) return document.removeEventListener('pointerup', up); if (drag && drag.on) { skip = true; setTimeout(function () { skip = false; }, 0); } drag = null; }
+  document.addEventListener('pointerup', up);
+  root.addEventListener('keydown', function (e) {
+    var d = e.target.dataset && e.target.dataset.d, n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!d || !n) return;
+    e.preventDefault();
+    for (var i = 0; i < 370; i++) { d = addDays(d, n); if (o.max && d > o.max) return; if (!why(d) || o.allowBlocked) break; }
+    if (i === 370) return;
+    if (d.slice(0, 7) !== month.slice(0, 7)) { month = d.slice(0, 7) + '-01'; draw(); }
+    var x = $('[data-d="' + d + '"]', root); if (x) x.focus();
+  });
   draw();
-  return p;
+  var f0 = $('.on', root) || $('.today:not(:disabled)', root) || $('[data-d]:not(:disabled)', root); if (f0) f0.focus();
+  return one ? new Promise(function (res) { give = res; p.then(res); }) : p;
 }
-
-function datePick(o) {
-  var month = (o.value || o.today).slice(0, 7) + '-01';
-  var p = dialog(o.title || '選擇日期', '<div id="dpk"></div>', [{ label: '取消', value: null }]);
-  var box = $('.box', $$('.modal').pop()); box.style.maxWidth = '420px';
-  var root = $('#dpk', box);
-  function shift(m, n) { var t = dObj(m); t.setMonth(t.getMonth() + n); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-01'; }
-  function draw() {
-    var f = dObj(month), start = addDays(month, -f.getDay()), mm = month.slice(0, 7), cells = '';
-    for (var i = 0; i < 42; i++) {
-      var d = addDays(start, i), why = o.blocked(d), cls = [];
-      if (d.slice(0, 7) !== mm) cls.push('other');
-      if (why) cls.push('no');
-      if (o.range && o.range[0] && o.range[1] && d >= o.range[0] && d <= o.range[1]) cls.push('inr');
-      if (d === o.value) cls.push('on');
-      if (d === o.today) cls.push('today');
-      cells += '<button type="button" class="' + cls.join(' ') + '" data-d="' + d + '"' + (why && !o.allowBlocked ? ' disabled' : '') + ' title="' + esc(why || fmtD(d)) + '" aria-label="' + fmtD(d) + (why ? '，' + esc(why) : '') + '">' + Number(d.slice(8)) + '</button>';
-    }
-    root.innerHTML = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><button type="button" class="btn sm" data-m="-1" aria-label="上個月">‹</button><b style="flex:1;text-align:center">' + f.getFullYear() + ' 年 ' + (f.getMonth() + 1) + ' 月</b><button type="button" class="btn sm" data-m="1" aria-label="下個月">›</button></div>' +
-      '<div class="dp-grid">' + WK.map(function (w) { return '<span class="wkh">' + w + '</span>'; }).join('') + cells + '</div>' +
-      '<p class="muted" style="font-size:12px;margin:8px 0 0"><span style="display:inline-block;width:14px;height:10px;vertical-align:middle;background:repeating-linear-gradient(45deg,var(--soft2),var(--soft2) 3px,var(--soft3) 3px,var(--soft3) 6px);border:1px solid var(--line2)"></span> 斜線＝不開放借還的日子' + (o.allowBlocked ? '（代填可以例外，選的時候會再確認）' : '') + '</p>';
-    $$('[data-m]', root).forEach(function (b) { b.onclick = function () { month = shift(month, Number(b.dataset.m)); draw(); }; });
-    $$('[data-d]', root).forEach(function (b) {
-      b.onclick = function () {
-        var d = b.dataset.d, why = o.blocked(d);
-        var pick = function () { var m = $$('.modal').pop(); m.remove(); o.resolve(d); };
-        if (why) confirmBox('不開放借還的日子', d + ' ' + why + '。\n仍要選這一天嗎？', '仍要選').then(function (ok) { if (ok) pick(); });
-        else pick();
-      };
-    });
-  }
-  draw();
-  return new Promise(function (res) { o.resolve = res; p.then(function () { res(null); }); });
-}
+// 只選一天；回傳日期、'clear' 或 null
+function datePick(o) { return rangePick(Object.assign({}, o, { one: true, start: o.value })); }
 
 /* 深淺色切換（外觀設定是「自動」時，每個人可以在頁面上自己選） */
-function themeBtn(onSide) {
+// 三段：淺色（太陽）→ 跟隨裝置（圓圈 A，預設）→ 深色（月亮），按一下換下一段。kind：hd 申請頁頁首、row 手機選單、sd 後台選單
+var THM = { '淺色': ['自動', '淺色'], '自動': ['深色', '跟隨裝置'], '深色': ['淺色', '深色'] };
+function themeBtn(kind) {
   if ((LOOK.mode || '自動') !== '自動') return '';
-  var p = Theme.pref(), dark = document.documentElement.classList.contains('dark'), auto = p === '自動';
-  var moon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-  var sun = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>';
-  return '<span class="thm' + (onSide ? ' onside' : '') + '" data-theme-ui>' +
-    '<button type="button" role="switch" class="tsw' + (dark ? ' on' : '') + '" aria-checked="' + dark + '" data-theme-sw title="切換深色模式" aria-label="深色模式"><span class="knob">' + (dark ? moon : sun) + '</span></button>' +
-    '<span class="tlbl">' + (dark ? '深色' : '淺色') + '</span>' +
-    '<label class="tauto" title="跟著手機或電腦的深淺色設定"><input type="checkbox" data-theme-auto' + (auto ? ' checked' : '') + '>跟隨裝置</label></span>';
+  var p = Theme.pref(), k = kind || 'hd', tip = '畫面明暗：' + THM[p][1] + '。按一下改成' + THM[THM[p][0]][1];
+  var ic = p === '自動' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.4 16.4L12 7.4l3.6 9M9.7 13.4h4.6"/></svg>' : p === '深色' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>';
+  return '<button type="button" class="thb ' + k + (k === 'hd' ? ' thmi' : '') + '" data-theme-sw="' + p + '" data-theme-ui="' + k + '" title="' + tip + '" aria-label="' + tip + '">' + ic + (k === 'row' ? '<span>' + (p === '自動' ? '跟隨裝置' : p + '模式') + '</span>' : '') + '</button>';
 }
-function themeRedraw() { $$('[data-theme-ui]').forEach(function (x) { x.outerHTML = themeBtn(x.classList.contains('onside')); }); }
-function themeSet(p) { Theme._mem = p; try { localStorage.setItem('themePref', p); } catch (err) {} Theme._set && Theme._set(); themeRedraw(); }
+function themeRedraw() {
+  var a = document.activeElement, at = a && a.matches && a.matches('[data-theme-ui]') ? $$('[data-theme-ui]').indexOf(a) : -1;
+  $$('[data-theme-ui]').forEach(function (x) { x.outerHTML = themeBtn(x.dataset.themeUi); });
+  var n = at >= 0 && $$('[data-theme-ui]')[at]; if (n) n.focus({ preventScroll: true });
+}
+// 深淺色切換的墨水：從 (x,y) 潑開到蓋滿整頁。回傳每一格的形狀，每次按都稍微不同
+function inkFrames(x, y) {
+  var W = innerWidth, H = innerHeight, max = Math.sqrt(Math.pow(Math.max(x, W - x), 2) + Math.pow(Math.max(y, H - y), 2)) * 1.12, N = 72, K = 14, i, k, out = [];
+  var rnd = function (a, b) { return a + Math.random() * (b - a); }, n1 = function (v) { return v.toFixed(1); }, unit = Math.max(9, Math.min(W, H) * .016);
+  // 邊緣是一個個往外鼓的圓弧：剛開始瓣數少，擴大後變多；下方多幾道往下流的
+  var lobe = [], drop = [], F = [7, 13, 22].map(function (f) { return { f: f, h: rnd(0, 6.3) }; }), m1 = rnd(0, 6.3), m2 = rnd(0, 6.3);
+  for (i = 0; i < N; i++) lobe.push(i / N * Math.PI * 2);
+  var edge = function (a, p) {
+    var w = [Math.max(0, 1 - p * 2.2), Math.max(.15, 1 - Math.abs(p - .4) * 2.4), Math.min(1, Math.max(0, p * 1.7 - .3))], v = 0, t = 0;
+    F.forEach(function (q, j) { v += w[j] * (2 * Math.abs(Math.sin(q.f * a / 2 + q.h + p * (j - 1) * .5)) - 1.1); t += w[j]; });
+    return v / t * (.75 + .35 * Math.sin(3 * a + m1) + .2 * Math.sin(5 * a + m2)) + Math.max(0, Math.sin(a)) * Math.max(0, Math.sin(9 * a + m2)) * .7;
+  };
+  for (i = 0; i < 16; i++) drop.push({ a: i / 16 * Math.PI * 2 + rnd(-.15, .15), d: max * Math.pow(rnd(.1, .95), 1.3), r: unit * (Math.random() < .35 ? rnd(1.4, 2.6) : rnd(.45, 1.1)) });
+  for (k = 0; k <= K; k++) {
+    var p = k / K, R = max * Math.pow(p, 1.45), P = lobe.map(function (a) { var f = R + edge(a, p) * Math.min(R * .15, unit * 3.4); return [x + Math.cos(a) * f, y + Math.sin(a) * f]; });
+    var s = 'M' + n1(P[0][0]) + ' ' + n1(P[0][1]);
+    for (i = 0; i < N; i++) {
+      var a0 = P[(i + N - 1) % N], a1 = P[i], a2 = P[(i + 1) % N], a3 = P[(i + 2) % N];
+      s += 'C' + [a1[0] + (a2[0] - a0[0]) / 6, a1[1] + (a2[1] - a0[1]) / 6, a2[0] - (a3[0] - a1[0]) / 6, a2[1] - (a3[1] - a1[1]) / 6, a2[0], a2[1]].map(n1).join(' ');
+    }
+    s += 'Z';
+    drop.forEach(function (d) {   // 先濺出去的墨點：在墨水到之前出現，之後被蓋過
+      var g = Math.max(0, Math.min(1, (R - d.d * .55) / (d.d * .18 + 1))), r = Math.max(.1, d.r * g), m = d.d * (.86 + .14 * g);
+      s += 'M' + n1(x + Math.cos(d.a) * m + r) + ' ' + n1(y + Math.sin(d.a) * m) + 'a' + n1(r) + ' ' + n1(r) + ' 0 1 1 ' + n1(-2 * r) + ' 0a' + n1(r) + ' ' + n1(r) + ' 0 1 1 ' + n1(2 * r) + ' 0Z';
+    });
+    out.push('path("' + s + '")');
+  }
+  return out;
+}
+function sysDark() { return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); }
+function themeSet(p, el) {
+  var h = document.documentElement, was = h.classList.contains('dark'), will = p === '深色' || (p === '自動' && sysDark());
+  var run = function () { Theme._mem = p; try { localStorage.setItem('themePref2', p); } catch (err) {} Theme._set && Theme._set(); themeRedraw(); };
+  // 新的顏色像墨水一樣從按鈕的位置潑開到整頁；舊瀏覽器、或裝置設定減少動態效果時直接切換
+  if (was === will || !el || !document.startViewTransition || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return run();
+  var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  h.style.setProperty('--wx', x + 'px'); h.style.setProperty('--wy', y + 'px');
+  h.style.setProperty('--wr', Math.ceil(Math.sqrt(Math.pow(Math.max(x, innerWidth - x), 2) + Math.pow(Math.max(y, innerHeight - y), 2))) + 'px');
+  if (Theme._vt) Theme._vt.skipTransition();
+  h.classList.add('wipe');
+  var t = Theme._vt = document.startViewTransition(run), end = function () { if (Theme._vt === t) { Theme._vt = null; h.classList.remove('wipe'); } };
+  t.ready.then(function () { try { h.animate({ clipPath: inkFrames(x, y) }, { duration: 450, easing: 'linear', fill: 'both', pseudoElement: '::view-transition-new(root)' }); } catch (e) {} }, function () {});   // 不支援這種形狀時，維持圓形擴散
+  t.finished.then(end, end);
+}
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-theme-sw]'); if (!b) return;
-  var dark = document.documentElement.classList.contains('dark');
-  themeSet(dark ? '淺色' : '深色');   // 手動切換：不再跟隨裝置
-  var f = $('[data-theme-sw]'); if (f) f.focus();
+  var p = THM[Theme.pref()][0]; themeSet(p, b);
+  toast(p === '自動' ? '已改成 AUTO：跟隨裝置的明暗設定' : '已固定為' + p + '模式');
 });
-document.addEventListener('change', function (e) {
-  var c = e.target.closest && e.target.closest('[data-theme-auto]'); if (!c) return;
-  var dark = document.documentElement.classList.contains('dark');
-  themeSet(c.checked ? '自動' : (dark ? '深色' : '淺色'));
-  toast(c.checked ? '已改成跟隨裝置的深淺色設定' : '已固定為' + (dark ? '深色' : '淺色') + '模式');
-});
-// 裝置切換深淺色時，跟隨裝置的開關也要更新
+// 裝置切換深淺色時，按鈕也要更新
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(themeRedraw, 0); }); } catch (e) {}
 function dialog(title, html, buttons) {
   return new Promise(function (res) {
+    var back = document.activeElement;
     var m = document.createElement('div'); m.className = 'modal';
     m.innerHTML = '<div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgt"><h3 id="dlgt">' + esc(title) + '</h3><div>' + html + '</div><div class="acts"></div></div>';
     var acts = $('.acts', m);
     (buttons || [{ label: '確定', cls: 'dark', value: true }]).forEach(function (b) {
       var x = document.createElement('button'); x.className = 'btn ' + (b.cls || ''); x.textContent = b.label;
-      x.onclick = function () { var v = b.value; if (typeof v === 'function') v = v(m); if (v === undefined) return; m.remove(); res(v); };
+      x.onclick = function () { var v = b.value; if (typeof v === 'function') v = v(m); if (v === undefined) return; m._back(); res(v); };
       acts.appendChild(x);
+    });
+    m._back = function () { m.remove(); if (back && back !== document.body && back.isConnected) back.focus({ preventScroll: true }); };
+    m.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var L = $$('button,input,select,textarea,a[href],[tabindex="0"]', m).filter(function (x) { return !x.disabled && x.getClientRects().length; });
+      if (!L.length) return;
+      if (e.shiftKey && document.activeElement === L[0]) { e.preventDefault(); L[L.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === L[L.length - 1]) { e.preventDefault(); L[0].focus(); }
     });
     document.body.appendChild(m);
     var f = $('input,select,textarea', m) || $('.acts .btn:last-child', m); if (f) f.focus();
   });
 }
 function confirmBox(title, msg, okLabel, danger) {
-  return dialog(title, '<p style="margin:0;white-space:pre-line">' + esc(msg) + '</p>', [{ label: '取消', value: false }, { label: okLabel || '確定', cls: danger ? 'pri' : 'dark', value: true }]);
+  return dialog(title, '<p style="margin:0;white-space:pre-line">' + esc(msg) + '</p>', [{ label: '取消', value: false }, { label: okLabel || '確定', cls: danger ? 'pri dng' : 'dark', value: true }]);
 }
 /* 公告、辦法章程：內容是純文字，顯示時再排版（一律先轉義，不會執行裡面的程式碼） */
 function linkText(t) {
@@ -775,7 +1045,7 @@ function linkText(t) {
 var News = {
   hash: function (x) { var s = x.id + x.title + x.body, h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return x.id + ':' + h; },
   body: function (x) { return '<div class="newsbody">' + (x.body ? linkText(x.body) : '') + '</div>'; },
-  open: function (x) { return dialog(x.title, News.body(x) + '<p class="muted" style="font-size:13px;margin:12px 0 0">' + esc(x.date.replace(/-/g, '/')) + '</p>', [{ label: '關閉', cls: 'dark', value: true }]); },
+  open: function (x) { return dialog(x.title, News.body(x) + '<p class="muted" style="font-size:14px;margin:12px 0 0">' + esc(x.date.replace(/-/g, '/')) + '</p>', [{ label: '關閉', cls: 'dark', value: true }]); },
   // 進入網站時跳出：按過「今天不再顯示」的今天就不跳，公告改過內容會再跳
   pop: function (list, today) {
     var off = {}; try { var s = JSON.parse(localStorage.getItem('newsHide') || 'null'); if (s && s.d === today) s.k.forEach(function (k) { off[k] = 1; }); } catch (e) {}
@@ -819,8 +1089,8 @@ var Depts = (function () {
   // 清單裡旁邊已經有一級單位，名稱開頭就不用再寫一次（教務處招生組 → 招生組）；存檔和申請單仍用全名
   function short(name, cat) { var s = name !== cat && name.indexOf(cat) === 0 ? name.slice(cat.length).trim() : ''; return s.length > 1 ? s : name; }
   function face(v) { return '<span>' + (v ? esc(v) : '選擇申請單位') + '</span>' + ICON.search; }
-  function field(id, v) {
-    return '<div class="field"><span id="' + id + '_l" style="display:block;font-size:14px;font-weight:500;margin-bottom:5px">申請單位 <span class="req" aria-hidden="true">*</span></span>' +
+  function field(id, v, en) {
+    return '<div class="field"><span id="' + id + '_l" style="display:block;font-size:14px;font-weight:500;margin-bottom:5px">申請單位' + (en || '') + ' <span class="req" aria-hidden="true">*</span></span>' +
       '<input type="hidden" id="' + id + '" value="' + esc(v || '') + '"><button type="button" class="datebtn deptbtn' + (v ? '' : ' empty') + '" id="' + id + '_b" data-dept="' + id + '" aria-haspopup="dialog" aria-labelledby="' + id + '_l ' + id + '_b">' + face(v) + '</button></div>';
   }
   function put(id, v) {
@@ -834,9 +1104,9 @@ var Depts = (function () {
   function find(q) {
     var ws = String(q).split(/\s+/).map(key).filter(String), out = [];
     L.forEach(function (x, i) {
-      var n = key(x[0]), a = key(x[2]), c = key(x[1]), worst = 0;
+      var n = key(x[0]), a = key(x[2]), c = key(x[1]), worst = -1;
       ws.forEach(function (w) {
-        var r = n.indexOf(w) === 0 ? 0 : n.indexOf(w) > 0 ? 1 : a.indexOf(w) >= 0 ? 1 : c.indexOf(w) >= 0 ? 2 : 9;
+        var r = n === w || key(short(x[0], x[1])) === w || (x[2] && x[2].split('、').some(function (v) { return key(v) === w; })) ? -1 : n.indexOf(w) === 0 ? 0 : n.indexOf(w) > 0 ? 1 : a.indexOf(w) >= 0 ? 1 : c.indexOf(w) >= 0 ? 2 : 9;
         if (r === 9 && w.length > 1) { var p = -1; if (w.split('').every(function (ch) { p = n.indexOf(ch, p + 1); return p >= 0; })) r = 3; }
         worst = Math.max(worst, r);
       });
@@ -844,20 +1114,27 @@ var Depts = (function () {
     });
     return out.sort(function (p, q) { return p.r - q.r || p.i - q.i; }).map(function (o) { return o.x; });
   }
+  // 搜尋的字是併入的組名：回傳那個組的名稱（簡稱不算）
+  function inside(x, q) {
+    var w = key(q); if (!w || !x[2] || key(x[0]).indexOf(w) >= 0) return '';
+    var L = x[2].split('、').filter(function (v) { return key(v).indexOf(w) >= 0 && (v.indexOf(x[0]) === 0 || (/組$/.test(v) && !/組$/.test(x[0]))); }).map(function (v) { return v.indexOf(x[0]) === 0 ? v.slice(x[0].length) : v; }).filter(function (v) { return key(v).indexOf(w) >= 0; });
+    return L.filter(function (v) { return key(v) === w; })[0] || L[0] || '';
+  }
+  function hl(t, q) { var i = t.toLowerCase().indexOf(String(q).trim().toLowerCase()), n = String(q).trim().length; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + n)) + '</mark>' + esc(t.slice(i + n)); }
   function pick(cur) {
     var done, open = {}, typed = cur && !known(cur) ? cur : '';
     L.forEach(function (x) { if (x[0] === cur) open[x[1]] = true; });
-    var p = dialog('選擇申請單位', '<label class="sr" for="dpq">搜尋單位</label><input class="dp-s" id="dpq" type="search" autocomplete="off" placeholder="搜尋，例如：英文、企管、課務"><div class="dp-l" id="dpl"></div>' +
+    var p = dialog('選擇申請單位', '<label class="sr" for="dpq">搜尋單位</label><input class="dp-s" id="dpq" type="search" autocomplete="off" placeholder="例如：英文、企管"><div class="dp-l" id="dpl"></div>' +
       '<div class="dp-o"><button type="button" class="link" id="dpo">找不到？其他（自行輸入）</button><div class="row hide"><label class="sr" for="dpt">自行輸入單位</label><input class="dp-s" id="dpt" maxlength="40" autocomplete="off" placeholder="輸入單位全名" value="' + esc(typed) + '"><button type="button" class="btn dark" id="dpu">使用</button></div></div>',
       [{ label: '取消', value: null }]);
     var m = document.querySelectorAll('.modal'); m = m[m.length - 1];
     var q = $('#dpq', m), box = $('#dpl', m), t = $('#dpt', m);
     function close(v) { done = v; $('.acts .btn', m).click(); }
     // lv：清單裡的層級（l1＝底下沒有其他單位的一級單位；in＝展開後的單位）；搜尋結果不給，旁邊寫上層單位
-    function row(x, lv) { return '<button type="button" class="u' + (lv ? ' ' + lv : '') + (x[0] === cur ? ' on' : '') + '" data-u="' + esc(x[0]) + '" title="' + esc(x[0]) + '"><span>' + esc(short(x[0], x[1])) + '</span>' + (lv ? (lv === 'in' && x[0] === x[1] ? '<small>本單位</small>' : '') : x[0] === x[1] ? '' : '<small>' + esc(x[1]) + '</small>') + '</button>'; }
+    function row(x, lv, s) { var g = s ? inside(x, s) : ''; return '<button type="button" class="u' + (lv ? ' ' + lv : '') + (x[0] === cur ? ' on' : '') + '" data-u="' + esc(x[0]) + '" title="' + esc(x[0]) + '"><span>' + esc(short(x[0], x[1])) + '</span>' + (lv ? (lv === 'in' && x[0] === x[1] ? '<small>本單位</small>' : '') : g ? '<small>包含 ' + hl(g, s) + '</small>' : x[0] === x[1] ? '' : '<small>' + esc(x[1]) + '</small>') + '</button>'; }
     function draw() {
       var s = q.value.trim(), h = '';
-      if (s) { h = find(s).map(function (x) { return row(x); }).join('') || '<p class="muted" style="padding:16px 12px;margin:0;font-size:14px">清單裡沒有「' + esc(s) + '」。可以換個關鍵字，或按下方「自行輸入」。</p>'; }
+      if (s) { h = find(s).map(function (x) { return row(x, '', s); }).join('') || '<p class="muted" style="padding:16px 12px;margin:0;font-size:14px">清單裡沒有「' + esc(s) + '」。可以換個關鍵字，或按下方「自行輸入」。</p>'; }
       else {
         var cats = []; L.forEach(function (x) { if (cats.indexOf(x[1]) < 0) cats.push(x[1]); });
         h = cats.map(function (c) {
@@ -888,7 +1165,7 @@ var Depts = (function () {
     draw();
     var on = $('.u.on', box); if (on) box.scrollTop = on.offsetTop - box.offsetTop - 60;
     if (typed || !L.length) other();
-    else if (window.matchMedia && matchMedia('(pointer:coarse)').matches) q.blur();   // 手機先看清單，不急著跳出鍵盤
+    else if (window.matchMedia && matchMedia('(pointer:coarse)').matches) { var bx = $('.box', m); bx.tabIndex = -1; bx.style.outline = '0'; bx.focus({ preventScroll: true }); }   // 手機先看清單，不急著跳出鍵盤
     return p.then(function () { return done == null ? null : done; });
   }
   document.addEventListener('click', function (e) {
@@ -969,44 +1246,57 @@ var Photos = {
 /* ========== 申請單（與紙本完全相同的版面） ========== */
 var PrintForm = {
   // d: {applyDate, term:{year,sem}, name, dept, phone, place, start, end, items:[{n,q,note}], set}
+  // 申請單上可以改的文字：[代號, 說明, 預設文字]；多行的用換行
+  L: [['申請人資訊', [['apply', '申請日期', '申請日期：'], ['sec1', '區塊標題', '申請人資訊'], ['name', '申請人', '申請人 User Name：'], ['dept', '申請單位', '申請單位 Department：'], ['tel', '聯絡電話', '聯絡電話 Tel：'], ['place', '使用地點', '使用地點 Classroom：'], ['start', '借用日期', '預計借用日期 Date：'], ['end', '歸還日期', '預計歸還日期 Due：']]],
+    ['借用器材', [['sec2', '區塊標題', '借用器材資訊'], ['item', '器材名稱', '器材名稱／型號'], ['qty', '數量', '數量'], ['memo', '備註', '備註 / 其他配件']]],
+    ['簽章', [['sign', '簽章欄', '教師簽名或單位簽章\nTeacher’s Signature/\nDept. stamp：'], ['ext', '分機', '分機：'], ['dep', '抵押證件（清空就不印）', '是否抵押證件：□是　□否'], ['lend', '借出簽章', '借出同仁簽章']]],
+    ['歸還', [['sec3', '區塊標題', '器材歸還確認'], ['back', '歸還日期', '歸還日期：'], ['idback', '證件歸還（清空就不印）', '證件歸還：□是　□否'], ['cond', '器材狀況', '器材狀況：'], ['condopt', '狀況選項', '□ 正常　□ 異常 (請註明情況：)'], ['ret', '歸還人簽名', '歸還人簽名：'], ['rettel', '歸還人電話', '歸還人聯絡電話：\n(若非申請人請留電話)'], ['recv', '收件簽章', '收件同仁簽章']]]],
+  // 要動筆的格子，預設由誰填：a 申請人、s 中心。AUTO＝系統帶入資料的格子
+  W: { sign: 'a', ext: 'a', dep: 's', lend: 's', back: 's', idback: 's', cond: 's', ret: 'a', rettel: 'a', recv: 's' },
+  AUTO: ['apply', 'name', 'dept', 'tel', 'place', 'start', 'end', 'item', 'qty', 'memo'],
+  LATER: ['back', 'idback', 'cond', 'ret', 'rettel', 'recv'],
   pages: function (d) {
-    var s = d.set || {};
+    var s = d.set || {}, F = formOf(s), T = {};
+    var Z = function (k) { return ' data-z="' + k + '"'; }, WH = function (k) { return ' data-w="' + k + '" data-who="' + ((F.who || {})[k] || PrintForm.W[k]) + '"' + (PrintForm.LATER.indexOf(k) >= 0 ? ' data-later' : ''); };
+    var SP = function (k) { return T[k] ? '<span' + Z(k) + WH(k) + '>' + T[k] + '</span>' : ''; };
+    PrintForm.L.forEach(function (g) { g[1].forEach(function (x) { var v = (F.labels || {})[x[0]]; T[x[0]] = esc(v == null || (v === '' && !/清空/.test(x[1])) ? x[2] : v).replace(/\n/g, '<br>'); }); });
+    var sg = T.sign.split('<br>');
     var COLS = '<colgroup><col style="width:161px"><col style="width:136px"><col style="width:42px"><col style="width:124px"><col style="width:162px"></colgroup>';
     var a = d.applyDate || '';
     var ay = a ? Number(a.slice(0, 4)) - 1911 : '', am = a ? Number(a.slice(5, 7)) : '', ad = a ? Number(a.slice(8, 10)) : '';
     var t = d.term || {};
-    var head = '<div style="text-align:right;font-size:12px">本表更新日期：' + esc(s['申請單更新日期'] || '') + '</div>' +
-      '<div style="text-align:center;font-size:21px;font-weight:700;line-height:1.45;margin-top:8px">' + esc(s['中心名稱'] || '數位學習中心') + '<br>特殊器材借用申請單</div>' +
+    var head = '<div style="text-align:right;font-size:12px"><span' + Z('date') + '>本表更新日期：' + esc(F.date) + '</span></div>' +
+      '<div style="text-align:center;font-size:21px;font-weight:700;line-height:1.45;margin-top:8px"><span' + Z('org') + '>' + esc(F.org || s['中心名稱'] || '數位學習中心') + '</span><br><span' + Z('title') + '>' + esc(F.title) + '</span></div>' +
       '<div style="text-align:center;font-size:15px;font-weight:700;margin:10px 0 12px"><u style="padding:0 8px">' + esc(t.year || '　　') + '</u>學年度<u style="padding:0 8px">' + esc(t.sem || '　') + '</u>學期</div>';
     function tb(rows) { return '<table class="f">' + COLS + rows + '</table>'; }
     function tr(h, cells) { return '<tr style="height:' + h + 'px">' + cells + '</tr>'; }
     var groups = [];
     groups.push(tb(
-      tr(40, '<td>申請日期：</td><td colspan="4">　' + ay + '　年　' + am + '　月　' + ad + '　日</td>') +
-      tr(40, '<td colspan="5" class="c b">申請人資訊</td>') +
-      tr(40, '<td>申請人 User Name：</td><td>' + esc(d.name) + '</td><td colspan="2">申請單位 Department：</td><td>' + esc(d.dept) + '</td>') +
-      tr(40, '<td>聯絡電話 Tel：</td><td>' + esc(d.phone) + '</td><td colspan="2">使用地點 Classroom：</td><td>' + esc(d.place) + '</td>') +
-      tr(40, '<td>預計借用日期 Date：</td><td>' + roc(d.start) + '</td><td colspan="2">預計歸還日期 Due：</td><td>' + roc(d.end) + '</td>')));
+      tr(40, '<td' + Z('apply') + '>' + T.apply + '</td><td colspan="4">　' + ay + '　年　' + am + '　月　' + ad + '　日</td>') +
+      tr(40, '<td colspan="5" class="c b"' + Z('sec1') + '>' + T.sec1 + '</td>') +
+      tr(40, '<td' + Z('name') + '>' + T.name + '</td><td>' + esc(d.name) + '</td><td colspan="2"' + Z('dept') + '>' + T.dept + '</td><td>' + esc(d.dept) + '</td>') +
+      tr(40, '<td' + Z('tel') + '>' + T.tel + '</td><td>' + esc(d.phone) + '</td><td colspan="2"' + Z('place') + '>' + T.place + '</td><td>' + esc(d.place) + '</td>') +
+      tr(40, '<td' + Z('start') + '>' + T.start + '</td><td>' + roc(d.start) + '</td><td colspan="2"' + Z('end') + '>' + T.end + '</td><td>' + roc(d.end) + '</td>')));
     var items = (d.items || []).slice();
-    while (items.length < 5) items.push(null);
+    while (items.length < (Number(F.rows) || 5)) items.push(null);
     function itemRow(x) { return tr(39, '<td colspan="2">' + (x ? esc(x.n) : '') + '</td><td class="c">' + (x ? esc(x.q) : '') + '</td><td colspan="2">' + (x ? esc(x.note || '') : '') + '</td>'); }
     groups.push(tb(
-      tr(22, '<td colspan="5" class="g c b">借用器材資訊</td>') +
-      tr(38, '<td colspan="2" class="b">器材名稱／型號</td><td class="c b">數量</td><td colspan="2" class="b">備註 / 其他配件</td>') +
+      tr(22, '<td colspan="5" class="g c b"' + Z('sec2') + '>' + T.sec2 + '</td>') +
+      tr(38, '<td colspan="2" class="b"' + Z('item') + '>' + T.item + '</td><td class="c b"' + Z('qty') + '>' + T.qty + '</td><td colspan="2" class="b"' + Z('memo') + '>' + T.memo + '</td>') +
       itemRow(items[0])));
     for (var i = 1; i < items.length; i++) groups.push(tb(itemRow(items[i])));
     groups.push(tb(
-      tr(39, '<td rowspan="2" style="line-height:1.35"><b>教師簽名或單位簽章</b><br>Teacher’s Signature/<br>Dept. stamp：</td><td colspan="3" rowspan="2" style="vertical-align:bottom;line-height:1"><div style="text-align:center;margin-bottom:28px">分機：' + esc(d.ext || '') + '</div><div style="margin-bottom:4px">是否抵押證件：□是　□否</div></td><td class="g c b">借出同仁簽章</td>') +
-      tr(104, '<td></td>')));
+      tr(39, '<td rowspan="2" style="line-height:1.35"' + Z('sign') + '><b>' + sg[0] + '</b>' + sg.slice(1).map(function (x) { return '<br>' + x; }).join('') + '</td><td colspan="3" rowspan="2" style="vertical-align:bottom;line-height:1"' + WH('sign') + '><div style="text-align:center;margin-bottom:28px">' + SP('ext') + esc(d.ext || '') + '</div><div style="margin-bottom:4px">' + SP('dep') + '</div></td><td class="g c b"' + Z('lend') + '>' + T.lend + '</td>') +
+      tr(104, '<td' + WH('lend') + '></td>')));
     groups.push(tb(
-      tr(22, '<td colspan="5" class="g c b">器材歸還確認</td>') +
-      tr(44, '<td class="b">歸還日期：</td><td colspan="4">　　年　　月　　日　　　　　　證件歸還：□是　□否</td>')));
-    groups.push(tb(tr(44, '<td class="b">器材狀況：</td><td colspan="4">　□ 正常　□ 異常 (請註明情況：)</td>')));
+      tr(22, '<td colspan="5" class="g c b"' + Z('sec3') + '>' + T.sec3 + '</td>') +
+      tr(44, '<td class="b"' + Z('back') + '>' + T.back + '</td><td colspan="4"' + WH('back') + '>　　年　　月　　日　　　　　　' + SP('idback') + '</td>')));
+    groups.push(tb(tr(44, '<td class="b"' + Z('cond') + '>' + T.cond + '</td><td colspan="4"' + WH('cond') + '>　<span' + Z('condopt') + '>' + T.condopt + '</span></td>')));
     groups.push(tb(
-      tr(44, '<td class="b">歸還人簽名：</td><td colspan="3"></td><td class="g c b">收件同仁簽章</td>') +
-      tr(61, '<td class="b" style="line-height:1.4">歸還人聯絡電話：<br>(若非申請人請留電話)</td><td colspan="3"></td><td></td>')));
-    var notes = [s['注意事項1'], s['注意事項2'], s['注意事項3']].filter(Boolean);
-    groups.push('<div style="font-size:12px;line-height:1.6;margin:12px 0 0 10px"><b>注意事項</b>' + notes.map(function (n, k) {
+      tr(44, '<td class="b"' + Z('ret') + '>' + T.ret + '</td><td colspan="3"' + WH('ret') + '></td><td class="g c b"' + Z('recv') + '>' + T.recv + '</td>') +
+      tr(61, '<td class="b" style="line-height:1.4"' + Z('rettel') + '>' + T.rettel + '</td><td colspan="3"' + WH('rettel') + '></td><td' + WH('recv') + '></td>')));
+    var notes = F.notes;
+    if (notes.length) groups.push('<div style="font-size:12px;line-height:1.6;margin:12px 0 0 10px"' + Z('notes') + '><b>注意事項</b>' + notes.map(function (n, k) {
       return '<div style="display:flex;gap:16px"><b>' + (k + 1) + '.</b><span>' + esc(n) + '</span></div>'; }).join('') + '</div>');
     return { head: head, groups: groups };
   },
@@ -1055,8 +1345,163 @@ var PrintForm = {
   }
 };
 
+// 注意事項的英文：中文一字不差才會顯示，避免中文改了、英文還是舊的。改中文時，這裡要一起改
+var NOTE_EN = {
+  '器材僅限教師與系所借用，如需由學生代為借出、使用，請教師與系所同意後簽章，並監督學生使用。': 'Equipment may be borrowed only by faculty members and university departments. If a student will pick up or use it for you, the form must be signed or stamped by the faculty member and department, who must supervise its use.',
+  '借用人應妥善保管借用之器材，若有損壞或遺失，需負賠償責任。': 'Borrowers must take good care of the equipment and are liable for any damage or loss.',
+  '請於預計歸還日期前歸還器材，若需延期，請提前告知承辦人。': 'Please return the equipment by the expected return date. If you need more time, tell the staff in advance.',
+  '請於送出預約後24小時內，將完成簽章之「紙本申請單」遞至外教中心，若逾期未遞出申請單，則系統將自行取消設備預約，敬請重新預約並遞出紙本申請單。': 'Within 24 hours of submitting, bring the signed or stamped paper form to the Center. Otherwise the reservation will be cancelled automatically, and you will need to apply again.'
+};
+var LONG_DAYS = 14;   // 借用超過幾天，提醒先和中心確認（只提醒，不擋）
 /* ========== 選器材、借用清單、填寫（申請頁與代填共用） ========== */
 // opt: {root, staff, cartKey, onSubmit(form)->Promise<{id,applyDate,term}>, submitLabel, banner, onBack, after(result, form) }
+/* ========== 初次使用導覽（只有申請頁）：一步一步標出要按的地方，可以跳過，之後從「借用說明」再打開 ========== */
+var Tour = {
+  on: null, tried: '', k: 'tourSeen',
+  seen: function (v) { try { if (v) localStorage.setItem(Tour.k, '1'); return localStorage.getItem(Tour.k) === '1'; } catch (e) { return false; } },
+  steps: function (a) {
+    var vis = function (L) { return L.filter(function (x) { return x && x.getClientRects().length; }); }, app = document.getElementById('app'), small = window.innerWidth <= 760;
+    return [
+      { v: 'list', t: '先選借用日期', d: '選好借用和歸還日期，每項器材就會顯示那段期間還能借幾台。現在可以直接點選，也可以晚點再選。', ok: '.datebtn',
+        el: function () { return vis($$('.finder .datebtn', app)).map(function (x) { return x.parentNode; }); }, done: function () { var s = a.state(); return s.start && s.end ? s.start + s.end : ''; } },
+      { v: 'list', t: '把器材加入借用清單', d: '按「＋」就會加入，加入後可以調整台數；還沒選日期的話，會先請你選日期。想先看介紹，平常點照片或名稱就會打開。', ok: '[data-add],[data-sub]', add: true,
+        el: function () { var c = $$('.nc', app).filter(function (x) { return $('[data-add]', x); })[0]; return c ? vis(small ? [$('.ds', c), $('.tt', c), $('.qt', c), $('.act', c)] : [c]) : []; } },
+      { v: 'list', t: '選好後打開借用清單', d: '加入的器材都在這裡，數字是目前的台數。按這裡就可以檢查清單、填寫申請資料。', ok: '.cartlink', next: true,
+        el: function () { return vis([$('.cartlink', app)]); } },
+      { v: 'cart', t: '填寫申請資料', d: '填申請人、申請單位、聯絡電話、使用地點和借還日期。漏填的地方，送出時會標出來提醒你。',
+        el: function () { var g = $('.formbox .grid2', app); return g ? vis(small ? [g.children[0], g.children[1]] : [g]) : []; } },
+      { v: 'cart', t: '送出後列印申請單', d: '送出後會產生申請單。請列印出來，經教師簽名或單位簽章，在送出後 ' + a.hours() + ' 小時內（週末與中心休息日不算）交到中心，逾期會自動取消。',
+        el: function () { return vis([$('#submit', app)]); } },
+      { v: 'list', t: '之後想再看一次', d: vis([$('[data-menu="guide"]', app)]).length ? '借用須知和這份使用導覽放在「借用說明」裡；要重印申請單，按旁邊的「重印申請單」。' : '借用須知、重印申請單和這份使用導覽，都放在右上角的選單裡。',
+        el: function () { return vis([$('[data-menu="guide"]', app)]).concat(vis([$('[data-menu="all"]', app)])).slice(0, 1); } }
+    ];
+  },
+  // 第一次打開才自動出現；有公告時等公告關掉。已經在選器材的人不打斷
+  auto: function (a) {
+    Tour.k = a.key || 'tourSeen';
+    if (Tour.tried === Tour.k) return; Tour.tried = Tour.k;
+    if (Tour.seen()) return;
+    var t0 = Date.now(), wait = function () {
+      if ($('.modal')) return setTimeout(wait, 300);
+      if (Tour.on || !a.ready() || document.body.classList.contains('pform') || window.scrollY > 200) return;
+      if (!(a.steps ? a.steps() : Tour.steps(a))[0].el().length && Date.now() - t0 < 20000) return setTimeout(wait, 300);   // 資料還在載入
+      Tour.start(a);
+    };
+    setTimeout(wait, 700);
+  },
+  start: function (a) {
+    if (Tour.on) return;
+    var nav0 = a.nav(), y0 = window.scrollY; if (a.begin) a.begin();
+    Tour.k = a.key || 'tourSeen';
+    var o = document.createElement('div'); o.id = 'tour';
+    o.innerHTML = '<i class="tb"></i><i class="tb"></i><i class="tb"></i><i class="tb"></i><i class="tk"></i><div class="th"></div>' +
+      '<div class="tc" role="dialog" aria-label="使用導覽" tabindex="-1"><div class="tp"><span></span><i><b></b></i><em hidden>示範資料</em></div><div aria-live="polite"><h3></h3><p></p></div><div class="ta"><button type="button" class="btn tskip">跳過</button><button type="button" class="btn tprev">上一步</button><button type="button" class="btn pri tnext">下一步</button></div></div>';
+    document.body.appendChild(o);
+    var T = Tour.on = { a: a, o: o, i: -1, L: a.steps ? a.steps() : Tour.steps(a), nav: nav0, y: y0, back: document.activeElement, card: $('.tc', o) };
+    $('.tskip', o).onclick = function () { Tour.end(); };
+    $('.tprev', o).onclick = function () { Tour.to(T.i - 1, -1); };
+    $('.tnext', o).onclick = function () { Tour.to(T.i + 1, 1); };
+    ['wheel', 'touchmove'].forEach(function (k) { o.addEventListener(k, function (e) { if (!T.card.contains(e.target)) e.preventDefault(); }, { passive: false }); });
+    document.addEventListener('click', Tour.click, true); document.addEventListener('keydown', Tour.key, true);
+    Tour.to(0, 1); Tour.loop();
+  },
+  to: function (i, dir) {
+    var T = Tour.on; if (!T) return;
+    if (i >= T.L.length) return Tour.end();
+    if (i < 0) return;
+    var a0 = T.a;
+    var s = T.L[i]; clearTimeout(T.t); clearTimeout(T.w);
+    if (T.a.state().view !== s.v) T.a.show({ v: s.v });
+    if (!s.el().length) {
+      if (a0.slow) {   // 後台換頁要等資料回來，最多等 10 秒
+        T.hold = T.hold || Date.now(); T.o.classList.add('hold');
+        if (Date.now() - T.hold < 10000) { T.w = setTimeout(function () { if (Tour.on === T) Tour.to(i, dir); }, 100); return; }
+        T.hold = 0;
+      }
+      return dir < 0 && i === 0 ? null : Tour.to(i + dir, dir);   // 畫面上沒有這個東西（例如器材都借完了）就跳過這一步
+    }
+    T.hold = 0; T.o.classList.remove('hold');
+    T.i = i; T.gone = 0; T.d0 = s.done ? s.done() : ''; T.was = false;
+    var o = T.o, n = T.L.length, last = i === n - 1;
+    $('.tp span', o).textContent = (a0.name || '使用導覽') + '　' + (i + 1) + ' / ' + n; $('.tp em', o).hidden = !s.sim; $('.tp b', o).style.width = (i + 1) / n * 100 + '%';
+    $('h3', o).textContent = s.t; $('p', o).textContent = s.d;
+    $('.tskip', o).style.visibility = last ? 'hidden' : ''; $('.tprev', o).style.display = i ? '' : 'none'; $('.tnext', o).textContent = last ? (a0.last || '開始選器材') : '下一步';
+    o.classList.toggle('lock', !s.ok);
+    Tour.aim(s);
+    o.classList.add('mv'); clearTimeout(T.m); T.m = setTimeout(function () { o.classList.remove('mv'); }, 340);
+    T.key = ''; Tour.place(); $('.tnext', o).focus({ preventScroll: true });
+  },
+  // 把要說明的地方捲到看得見、又不會被說明卡蓋住的位置
+  aim: function (s) {
+    var T = Tour.on, r = Tour.rect(s), h = $('.nxhd') || $('.mbar'), top = h ? h.offsetHeight + 24 : 24, H = window.innerHeight, ch = T.card.offsetHeight;
+    T.fix = !!s.el()[0].closest('.nxhd,.mbar,.side,#sbar');
+    if (T.fix) window.scrollTo(0, 0);
+    else window.scrollBy(0, r.y - Math.max(top, Math.min((H - r.h) / 2, H - r.h - ch - 40)));
+    r = Tour.rect(s); T.dy = Math.round(r.y + window.scrollY) + ',' + Math.round(r.h);
+  },
+  rect: function (s) {
+    var L = s.el(); if (!L.length) return null;
+    var a = 1e6, b = 1e6, c = -1e6, d = -1e6;
+    L.forEach(function (x) { var r = x.getBoundingClientRect(); a = Math.min(a, r.left); b = Math.min(b, r.top); c = Math.max(c, r.right); d = Math.max(d, r.bottom); });
+    return { x: a, y: b, w: c - a, h: d - b };
+  },
+  // 標示框每一格畫面都重新對準，捲動或畫面更新時不會跑掉
+  loop: function () {
+    var T = Tour.on; if (!T) return;
+    var s = T.L[T.i], m = !!$('.modal');
+    T.o.style.visibility = m ? 'hidden' : '';
+    if (T.hold) { if (T.key !== 'hold') { T.key = 'hold'; $('.th', T.o).style.cssText = 'left:50%;top:-60px;width:0;height:0'; $('.tb', T.o).style.cssText = 'left:0;top:0;width:100%;height:100%'; } }
+    else if (m) T.was = true;
+    else {
+      if (T.was) { T.was = false; $('.tnext', T.o).focus({ preventScroll: true }); if (s.done && s.done() && s.done() !== T.d0) { Tour.to(T.i + 1, 1); requestAnimationFrame(Tour.loop); return; } }
+      if (T.a.state().view !== s.v || !Tour.place()) { T.gone = T.gone || Date.now(); if (Date.now() - T.gone > 800) return Tour.end(true); } else { T.gone = 0; var q = !T.fix && !s.ok && Tour.rect(s); if (q && Math.round(q.y + window.scrollY) + ',' + Math.round(q.h) !== T.dy) Tour.aim(s); }   // 資料晚一點才載入、把畫面往下推時，重新對準
+    }
+    requestAnimationFrame(Tour.loop);
+  },
+  place: function () {
+    var T = Tour.on, r = Tour.rect(T.L[T.i]); if (!r) return false;
+    var W = document.documentElement.clientWidth, H = window.innerHeight, p = 8, c = T.card, cw = c.offsetWidth, ch = c.offsetHeight, k = [r.x, r.y, r.w, r.h, W, H, ch].map(Math.round).join();
+    if (k === T.key) return true; T.key = k;
+    var x = Math.max(4, r.x - p), y = Math.max(4, r.y - p), x2 = Math.min(W - 4, r.x + r.w + p), y2 = Math.min(H - 4, r.y + r.h + p), set = function (e, a, b, w, h) { e.style.left = a + 'px'; e.style.top = b + 'px'; e.style.width = Math.max(0, w) + 'px'; e.style.height = Math.max(0, h) + 'px'; }, B = $$('.tb', T.o);
+    set($('.th', T.o), x, y, x2 - x, y2 - y); set($('.tk', T.o), x, y, x2 - x, y2 - y);
+    set(B[0], 0, 0, W, y); set(B[1], 0, y2, W, H - y2); set(B[2], 0, y, x, y2 - y); set(B[3], x2, y, W - x2, y2 - y);
+    if (!T.L[T.i].ok && y2 + 14 + ch > H - 8 && x2 + 14 + cw > W - 8 && x - 14 - cw < 8 && y - 14 - ch < 8 && H - ch - 26 - y > 60) { y2 = H - ch - 26; set($('.th', T.o), x, y, x2 - x, y2 - y); set($('.tk', T.o), x, y, x2 - x, y2 - y); set(B[1], 0, y2, W, H - y2); set(B[2], 0, y, x, y2 - y); set(B[3], x2, y, W - x2, y2 - y); }   // 螢幕很小：只框住上半部，不讓說明卡蓋到
+    var g = 14, mx = function (v) { return Math.max(12, Math.min(W - cw - 12, v)); }, my = function (v) { return Math.max(12, Math.min(H - ch - 12, v)); }, L, t;
+    if (y2 + g + ch <= H - 8) { t = y2 + g; L = mx(x); }
+    else if (x2 + g + cw <= W - 8) { L = x2 + g; t = my(y); }
+    else if (x - g - cw >= 8) { L = x - g - cw; t = my(y); }
+    else if (y - g - ch >= 8) { t = my(y - g - ch); L = mx(x); }
+    else { t = H - ch - 12; L = mx(x); }
+    c.style.left = Math.round(L) + 'px'; c.style.top = Math.round(t) + 'px';
+    return true;
+  },
+  // 標示框裡只有這一步要按的東西能按
+  click: function (e) {
+    var T = Tour.on; if (!T || $('.modal') || T.card.contains(e.target)) return;
+    var s = T.L[T.i], b = e.target.closest ? e.target.closest('button,a,[data-open]') : null, hit = s.ok && b && b.matches(s.ok);
+    if (hit && !s.next) { if (s.add && b.dataset.add) { clearTimeout(T.t); var n0 = T.a.state().count, go = function () { if (Tour.on !== T || T.L[T.i] !== s) return; if ($('.modal') || !(T.a.state().count > n0)) { T.t = setTimeout(go, 300); return; } Tour.to(T.i + 1, 1); }; T.t = setTimeout(go, 1100); } return; }
+    e.preventDefault(); e.stopPropagation();
+    if (hit) Tour.to(T.i + 1, 1);
+  },
+  key: function (e) {
+    var T = Tour.on; if (!T || $('.modal')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return Tour.end(); }
+    if (e.key !== 'Tab') return;
+    var L = $$('button', T.card).filter(function (x) { return x.getClientRects().length && x.style.visibility !== 'hidden'; }), i = L.indexOf(document.activeElement);
+    e.preventDefault(); L[(i + (e.shiftKey ? -1 : 1) + L.length) % L.length].focus({ preventScroll: true });
+  },
+  // quiet：使用者自己離開了那個畫面，不要再把他拉回去
+  end: function (quiet) {
+    var T = Tour.on; if (!T) return;
+    Tour.on = null; clearTimeout(T.t); clearTimeout(T.m); clearTimeout(T.w); Tour.seen(true);
+    document.removeEventListener('click', Tour.click, true); document.removeEventListener('keydown', Tour.key, true); T.o.remove();
+    if (T.a.finish) return T.a.finish(quiet, T);
+    if (quiet) return;
+    if (T.a.state().view !== T.nav.v) T.a.show(T.nav);
+    window.scrollTo(0, T.y);
+    if (T.back && T.back !== document.body && T.back.isConnected && T.back.getClientRects().length) T.back.focus({ preventScroll: true });
+  }
+};
 function Shop(opt) {
   var S = { view: 'list', cat: '全部', q: '', start: '', end: '', avail: null, cat0: null, cart: [], form: {}, detail: null };
   var root = document.createElement('div');
@@ -1079,43 +1524,56 @@ function Shop(opt) {
   function cartCount() { return S.cart.reduce(function (a, x) { return a + x.q; }, 0); }
   function closedNote(d) { var c = C.closed.filter(function (x) { return (x.dates || []).indexOf(d) >= 0; })[0]; return c ? (c.note || '中心休息') : ''; }
 
+  function askDate(c, q) {
+    rangePick({ title: '先選借用期間', lead: '選好日期，就會把「' + item(c).name + '」加入借用清單。', start: S.start, end: S.end, focus: S.start ? 'end' : 'start', today: C.today, max: addDays(C.today, 365), blocked: blocked, long: LONG_DAYS }).then(function (r) {
+      if (!r || r === 'clear') return;
+      S.start = r.start; S.end = r.end; S.form.start = S.start; S.form.end = S.end; save(); S.avail = null; redraw();
+      Snack.show('正在確認這段期間的台數…', { icon: 'wait', sticky: true });
+      var end = function (m) {
+        if (m) S.avail = m;
+        if (m && !avail(c)) { redraw(); return Snack.show(item(c).name + ' 在 ' + fmtMD(S.start) + '－' + fmtMD(S.end) + ' 已借完，沒有加入清單。', { icon: 'bad', action: { label: '看哪天可借', fn: function () { Snack.hide(); freeDates(c); } } }); }
+        add(c, q);
+      };
+      api('pubAvail', S.start, S.end).then(end, function () { end(null); });
+    });
+  }
   function add(c, q) {
+    if (!opt.staff && !(S.start && S.end)) return askDate(c, q);
     var x = inCart(c), L = lim(c), want = (x ? x.q : 0) + (q || 1);
     if (L < 1) { toast(item(c).name + ' 目前沒有可以借的台數。', true); return; }
     if (x && x.q >= L) { toast(item(c).name + ' 最多只能借 ' + L + ' 台，清單裡已經有 ' + x.q + ' 台。', true); return; }
     if (x) x.q = Math.min(L, want); else S.cart.push({ c: c, q: Math.min(L, want) });
-    save(); updCount(); if (S.view !== 'cart') redraw();
-    toast(want > L ? item(c).name + ' 最多只能借 ' + L + ' 台，已加入 ' + L + ' 台。' : '已加入借用清單：' + item(c).name, want > L);
+    save(); if (S.view !== 'cart') redraw(); else updCount();
+    if (want > L) toast(item(c).name + ' 最多只能借 ' + L + ' 台，已加入 ' + L + ' 台。', true);
+    else Snack.show('已加入借用清單：' + item(c).name, { icon: 'ok', timeout: 2200 });
   }
 
   function loadAvail() {
-    if (!S.start || !S.end || S.end < S.start) { S.avail = null; draw(); return; }
+    if (!S.start || !S.end || S.end < S.start) { S.avail = null; redraw(); return; }
     var key = S.start + S.end;
-    (opt.avail ? opt.avail(S.start, S.end) : api('pubAvail', S.start, S.end)).then(function (m) { if (key === S.start + S.end) { S.avail = m; draw(); } }).catch(function () {});
+    (opt.avail ? opt.avail(S.start, S.end) : api('pubAvail', S.start, S.end)).then(function (m) { if (key === S.start + S.end) { S.avail = m; if (S.view === 'cart' && $('#f_name', root)) readForm(); redraw(); } }).catch(function () {});
   }
 
   // ---- 新版頁首、選單、頁尾（只用在申請頁；後台代填維持原樣）----
   var DOWN = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>', NX = !opt.staff;
   function catItems(c) { return C.items.filter(function (x) { return x.cat === c; }); }
   function guideLinks() {
-    return [['data-act="rules"', '借用須知']].concat(C.rule ? [['data-go="rule"', '辦法章程']] : [], (C.tips || []).length ? [['data-go="tips"', '器材教學']] : []);
+    return [['data-act="rules"', '借用須知'], ['data-act="tour"', '使用導覽']].concat(C.rule ? [['data-go="rule"', '辦法章程']] : [], (C.tips || []).length ? [['data-go="tips"', '器材教學']] : []);
   }
   function li(a, t) { return '<li><button ' + a + '>' + esc(t) + '</button></li>'; }
-  function contact() { var s = C.set; return [s['服務時間'] ? '服務時間 ' + s['服務時間'] : '', s['分機'] ? '分機 ' + s['分機'] : '', s['辦公室位置'] || ''].filter(Boolean).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); }
+  function contact() { return footInfo(C.set, footCfg(LOOK.foot)); }
   function menuHtml(k) {
-    var small = window.innerWidth <= 900, cs = C.cats.filter(function (c) { return catItems(c).length; });
-    var items = '<div class="search">' + ICON.search + '<label for="mq" class="sr">搜尋器材</label><input id="mq" type="search" placeholder="搜尋器材，例如：麥克風、腳架" autocomplete="off"></div>' +
-      '<div class="mcols" style="--n:' + cs.length + '">' + cs.map(function (c) {
-        var L = catItems(c), ul = '<ul>' + (small ? li('data-cat="' + esc(c) + '"', '看全部' + c) : '') + L.map(function (x) { return li('data-open="' + esc(x.code) + '"', x.name); }).join('') + '</ul>';
-        return '<div class="mcol">' + (small ? '<details><summary>' + esc(c) + '</summary>' + ul + '</details>' : '<h3><button data-cat="' + esc(c) + '">' + esc(c) + '<small>' + L.length + '</small></button></h3>' + ul) + '</div>'; }).join('') + '</div>';
-    var news = (C.news || []).slice(0, 4), g = [['借用規定', guideLinks().filter(function (x) { return x[1] !== '器材教學'; })], ['我的申請', [['data-go="cart"', '借用清單'], ['data-act="reprint"', '重印申請單']]], ['使用幫助', guideLinks().filter(function (x) { return x[1] === '器材教學'; })]];
+    var cs = C.cats.filter(function (c) { return catItems(c).length; });
+    var items = '<div class="mcats">' + [['全部', '全部器材', C.items.length]].concat(cs.map(function (c) { return [c, c, catItems(c).length]; })).map(function (x) {
+      return '<button data-cat="' + esc(x[0]) + '"' + (S.view === 'list' && S.cat === x[0] ? ' aria-current="true"' : '') + '><b>' + esc(x[1]) + '</b><small>' + x[2] + ' 項</small></button>'; }).join('') + '</div>';
+    var news = (C.news || []).slice(0, 4), g = [['借用規定', guideLinks().filter(function (x) { return !/教學|導覽/.test(x[1]); })], ['使用幫助', guideLinks().filter(function (x) { return /教學|導覽/.test(x[1]); })]];
     var cols = 0, guide = g.map(function (x) {
         var ai = x[0] === '使用幫助' && aiUrl() ? '<li><a href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">問 AI 怎麼選器材 ↗</a></li>' : '', l = x[1].map(function (y) { return li(y[0], y[1]); }).join('') + ai;
         if (l) cols++; return l ? '<div class="mcol"><h3>' + x[0] + '</h3><ul>' + l + '</ul></div>' : ''; }).join('') +
       (news.length ? '<div class="mcol"><h3>公告</h3><ul>' + news.map(function (x) { return li('data-news="' + esc(x.id) + '"', x.title); }).join('') + '</ul></div>' : '') +
       (contact() ? '<div class="mcol"><h3>中心資訊</h3>' + contact() + '</div>' : '');
     guide = '<div class="mcols" style="--n:' + (cols + (news.length ? 1 : 0) + (contact() ? 1 : 0)) + '">' + guide + '</div>';
-    return k === 'all' ? items + '<div style="height:18px"></div>' + guide + '<div style="padding-top:16px">' + themeBtn() + '</div>' : k === 'items' ? items : guide;
+    return k === 'all' ? items + (opt.reprint ? '<div class="mrp"><button class="pill ln" data-act="reprint">重印申請單</button></div>' : '') + '<div style="height:18px"></div>' + guide + '<div class="mth"><span>畫面明暗</span>' + themeBtn('row') + '</div>' : k === 'items' ? items : guide;
   }
   var Menu = { k: '', at: 0,
     open: function (k, focus) {
@@ -1126,15 +1584,68 @@ function Shop(opt) {
       var d = document.createElement('div'); d.className = 'nxdim'; d.onclick = Menu.close; root.appendChild(d);
       $$('[data-menu]', h).forEach(function (b) { b.setAttribute('aria-expanded', String(b.dataset.menu === k)); });
       m.addEventListener('mouseenter', function () { clearTimeout(Menu.t); }); m.addEventListener('mouseleave', Menu.leave);
-      var q = $('#mq', m); if (q) { q.addEventListener('input', function (e) { e.stopPropagation(); Menu.find(q.value); }); q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { S.q = q.value; S.cat = '全部'; go('list'); } }); if (focus) q.focus(); }
+      var q = focus && $('.mcats button', m); if (q) q.focus();
     },
     close: function () { clearTimeout(Menu.t); if (!Menu.k) return; Menu.k = ''; var m = $('#mega', root), d = $('.nxdim', root), h = $('.nxhd', root); if (m) m.remove(); if (d) d.remove(); if (h) { h.classList.remove('open'); $$('[data-menu]', h).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); } },
-    leave: function () { clearTimeout(Menu.t); Menu.t = setTimeout(function () { var a = document.activeElement; if (!(a && a.id === 'mq' && a.value)) Menu.close(); }, 260); },
-    find: function (v) {
-      v = v.trim().toLowerCase();
-      $$('#mega .mcol', root).forEach(function (c) { var n = 0; $$('[data-open]', c).forEach(function (b) { var it = item(b.dataset.open), hit = !v || (it.name + it.code + it.tag + it.cat).toLowerCase().indexOf(v) >= 0; b.parentNode.classList.toggle('hide', !hit); if (hit) n++; }); if ($('[data-open]', c)) { c.classList.toggle('hide', !n); var dt = $('details', c); if (dt) dt.open = !!v; } });
+    leave: function () { clearTimeout(Menu.t); Menu.t = setTimeout(function () { Menu.close(); }, 260); }
+  };
+  // 頁首的放大鏡：在原位置往左展開輸入，下方直接列出符合的器材；按 Enter 才換到清單
+  var HS = { on: false, q: '', w: 356,
+    open: function () {
+      Menu.close();
+      var cap = $('.nxhd .cap.r', root), br = $('.nxhd .brand', root); if (!cap) return;
+      HS.w = Math.max(150, Math.min(356, Math.round(cap.getBoundingClientRect().left - (br ? br.getBoundingClientRect().right : 0) - 12)));
+      HS.on = true; HS.q = S.view === 'list' ? S.q : '';
+      HS.paint(); var q = $('#hq', root); if (q) { q.focus({ preventScroll: true }); q.select(); }
+    },
+    close: function (back) { if (!HS.on) return; clearTimeout(HS.t); HS.on = false; HS.paint(); if (back) { var b = $('.nxhd .sbtn', root); if (b) b.focus({ preventScroll: true }); } },
+    // 只換這一小塊，不重畫整頁（填到一半的申請表不受影響）
+    paint: function () { var b = $('.hsw', root); if (b) b.outerHTML = HS.html(); HS.fit(); },
+    html: function () {
+      return '<div class="hsw">' + (HS.on ? '<div class="hsf" style="width:' + (HS.w + 44) + 'px"><label for="hq" class="sr">搜尋器材</label><input id="hq" type="search" autocomplete="off" enterkeyhint="search" placeholder="麥克風、腳架…" value="' + esc(HS.q) + '"></div>' : '') +
+        '<button type="button" class="ib sbtn" data-act="msearch" aria-expanded="' + HS.on + '" aria-label="搜尋器材" title="搜尋器材">' + ICON.search + '</button>' + (HS.on ? '<div class="hsp" id="hsp">' + HS.list() + '</div>' : '') + '</div>';
+    },
+    list: function () {
+      var q = HS.q.trim(); if (!q) return '';
+      var f = Find.run(C.items, q.toLowerCase()), L = f.list, top = L.slice(0, 5); Photos.load(top.map(function (x) { return x.code; }));
+      if (!L.length) return '<p class="hsn" role="status">找不到「' + esc(q) + '」，換個說法試試。</p>' + (aiUrl() ? '<a class="hsm" href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">問 AI 怎麼選器材 ↗</a>' : '');
+      return (f.near ? '<p class="hsn">用途相關的器材</p>' : '') + top.map(function (it) {
+        var a = avail(it.code);
+        return '<button type="button" class="hsr" data-open="' + esc(it.code) + '"><span class="photo">' + Photos.html(it.code, '') + '</span><span class="hst"><b>' + esc(it.name) + '</b><small>' + esc(it.cat) + '</small></span><small class="hsa">' + (!it.total ? '暫停借用' : S.avail ? (a ? '可借 ' + a + ' 台' : '已借完') : '共 ' + it.total + ' 台') + '</small></button>';
+      }).join('') + '<button type="button" class="hsm" data-act="hsall">看全部 ' + L.length + ' 項</button>';
+    },
+    draw: function () { var p = $('#hsp', root); if (p) p.innerHTML = HS.list(); },
+    // 展開時會蓋到的選單按鈕先收起來，避免只露出半顆
+    fit: function () {
+      var cap = $('.nxhd .cap.r', root), hd = $('.nxhd', root); if (!cap || !hd) return;
+      var left = $('.hsw', cap).getBoundingClientRect().right - 44 - HS.w - 24;
+      $$('.cap:not(.r) .pill', hd).forEach(function (b) { b.classList.toggle('cov', HS.on && b.getBoundingClientRect().right > left); });
+      cap.classList.toggle('hsx', HS.on); cap.style.setProperty('--hw', HS.w + 'px');
+    },
+    all: function () {
+      var q = HS.q.trim(); if (!q) return HS.close(true);
+      if (S.view === 'cart') readForm();
+      HS.on = false; S.q = q; S.cat = '全部'; S.back = false; if (S.view === 'list') S.keepScroll = true; go('list');
+      var q0 = $('#q', root); if (q0) q0.value = q;
+      var h = $('.lh', root), t = $('.lh h1', root), hd = $('.nxhd', root); if (!h) return;
+      t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+      window.scrollBy({ top: h.getBoundingClientRect().top - hd.getBoundingClientRect().height - 20, behavior: calm() ? 'auto' : 'smooth' });
     }
   };
+  if (NX) {
+    document.addEventListener('mousedown', function (e) { if (HS.on && !e.target.closest('.hsw')) setTimeout(function () { HS.close(); }, 0); });
+    root.addEventListener('focusout', function (e) { if (HS.on && e.relatedTarget && e.target.closest('.hsw') && !e.relatedTarget.closest('.hsw')) setTimeout(function () { HS.close(); }, 0); });
+    root.addEventListener('keydown', function (e) {
+      if (!HS.on || e.isComposing || !e.target.closest('.hsw')) return;
+      if (e.key === 'Escape') { e.preventDefault(); HS.close(true); }
+      else if (e.key === 'Enter' && e.target.id === 'hq') { e.preventDefault(); HS.all(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var L = [$('#hq', root)].concat($$('#hsp button,#hsp a', root)), i = L.indexOf(document.activeElement), n = L[i + (e.key === 'ArrowDown' ? 1 : -1)];
+        if (i >= 0) { e.preventDefault(); if (n) n.focus(); }
+      }
+    });
+    window.addEventListener('resize', function () { if (HS.on) HS.fit(); });
+  }
   // 卡片照片：滑鼠移上去後，一張一張向左滑出；移開就滑回封面
   var Slide = { p: null, t: 0,
     start: function (p) {
@@ -1166,32 +1677,26 @@ function Shop(opt) {
     }
   };
   if (NX) {
-    root.addEventListener('mouseover', function (e) { if (!window.matchMedia || !matchMedia('(hover:hover) and (min-width:901px)').matches) return; var b = e.target.closest('.pill[data-menu]'); if (b) { clearTimeout(Menu.t); Menu.t = setTimeout(function () { Menu.open(b.dataset.menu); }, Menu.k ? 60 : 140); } else if (Menu.k && e.target.closest('.cap')) clearTimeout(Menu.t); });
+    root.addEventListener('mouseover', function (e) { if (HS.on || !window.matchMedia || !matchMedia('(hover:hover) and (min-width:901px)').matches) return; var b = e.target.closest('.pill[data-menu]'); if (b) { clearTimeout(Menu.t); Menu.t = setTimeout(function () { Menu.open(b.dataset.menu); }, Menu.k ? 60 : 140); } else if (Menu.k && e.target.closest('.cap')) clearTimeout(Menu.t); });
     root.addEventListener('mouseout', function (e) { var b = e.target.closest('.pill[data-menu]'); if (b && !b.contains(e.relatedTarget)) { if (Menu.k) Menu.leave(); else clearTimeout(Menu.t); } });
     root.addEventListener('mouseover', function (e) { var p = e.target.closest('.nc .photo[data-more]'); if (p && p !== Slide.p && window.matchMedia && matchMedia('(hover:hover)').matches) Slide.start(p); });
     root.addEventListener('mouseout', function (e) { if (Slide.p && Slide.p.contains(e.target) && !Slide.p.contains(e.relatedTarget)) Slide.stop(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && Menu.k) { var k = Menu.k; Menu.close(); var b = $('.pill[data-menu="' + k + '"]', root); if (b) b.focus(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && Menu.k) { var k = Menu.k; Menu.close(); var b = $('header [data-menu="' + k + '"]', root); if (b) b.focus(); } });
   }
   function headerNx() {
-    var pin = (C.news || []).filter(function (x) { return x.pin; })[0]; return (pin ? '<button class="strip" data-news="' + esc(pin.id) + '"><b>公告</b><span>' + esc(pin.title) + '</span></button>' : '') +
+    var pin = (C.news || []).filter(function (x) { return x.pin; })[0]; return (S.view === 'list' ? '<button type="button" class="skipb" data-act="skip">跳到器材清單</button>' : '') + (pin ? '<button class="strip" data-news="' + esc(pin.id) + '"><b>公告</b><span>' + esc(pin.title) + '</span></button>' : '') +
       '<header class="nxhd"><div class="wrap in"><div class="cap"><a class="brand" data-go="list">' + logoHtml('數位學習中心') + '<span class="sep"></span><b>' + esc(SYS_NAME) + '</b></a>' +
       '<button class="pill" data-menu="items" aria-expanded="false">找器材' + DOWN + '</button><button class="pill" data-menu="guide" aria-expanded="false">借用說明' + DOWN + '</button>' +
       (opt.reprint ? '<button class="pill ln" data-act="reprint">重印申請單</button>' : '') + '</div>' +
-      '<div class="cap r"><button class="ib sbtn" data-act="msearch" aria-label="搜尋器材" title="搜尋器材">' + ICON.search + '</button>' +
-      ((LOOK.mode || '自動') === '自動' ? '<button class="ib thmi" data-act="dark" aria-label="切換深色模式" title="切換深色模式">' +
-        '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>' : '') +
+      '<div class="cap r">' + HS.html() +
+      themeBtn('hd') +
       '<button class="cartlink" data-go="cart" aria-label="借用清單，目前 ' + cartCount() + ' 件"><span class="ic">' + ICON.cart + '</span><span class="tx">借用清單</span><span class="ct' + (cartCount() ? '' : ' zero') + '" id="ct">' + cartCount() + '</span></button>' +
       '<button class="ib mb" data-menu="all" aria-expanded="false" aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>';
   }
   function footerNx() {
-    var s = C.set, col = function (t, h) { return '<div class="fcol"><h2>' + t + '</h2><ul>' + h + '</ul></div>'; };
-    return '<footer class="fmap"><nav class="wrap cols" aria-label="網站地圖">' +
-      col('器材分類', li('data-cat="全部"', '全部器材') + C.cats.filter(function (c) { return catItems(c).length; }).map(function (c) { return li('data-cat="' + esc(c) + '"', c); }).join('')) +
-      col('借用說明', guideLinks().map(function (x) { return li(x[0], x[1]); }).join('') + (aiUrl() ? '<li><a href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">問 AI 怎麼選器材 ↗</a></li>' : '')) +
-      col('我的申請', li('data-go="cart"', '借用清單') + (opt.reprint ? li('data-act="reprint"', '重印申請單') : '')) +
-      col('相關網站', '<li><a href="https://example.com/" target="_blank" rel="noopener noreferrer">單位網站 ↗</a></li><li><a href="https://example.com/" target="_blank" rel="noopener noreferrer">學校首頁 ↗</a></li>') +
-      '<div class="fcol me"><span class="lgc"><img src="' + esc(LOGO) + '" alt=""></span>' + contact() + '</div></nav>' +
-      '<div class="wrap end"><span>' + esc(s['中心名稱']) + '</span>' + themeBtn() + '</div></footer>';
+    return footHtml({ s: C.set, foot: LOOK.foot, look: LOOK, logo: logoHtml(''),
+      cat: li('data-cat="全部"', '全部器材') + C.cats.filter(function (c) { return catItems(c).length; }).map(function (c) { return li('data-cat="' + esc(c) + '"', c); }).join(''),
+      help: guideLinks().map(function (x) { return li(x[0], x[1]); }).join('') + (aiUrl() ? '<li><a href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">問 AI 怎麼選器材 ↗</a></li>' : '') });
   }
   function tiles() {
     var cs = C.cats.filter(function (c) { return catItems(c).length; });
@@ -1203,12 +1708,12 @@ function Shop(opt) {
       '<div><small>搜尋</small><div class="search">' + ICON.search + '<label for="q" class="sr">搜尋器材</label><input id="q" type="search" placeholder="麥克風、腳架…" value="' + esc(S.q) + '"></div></div></div>';
   }
   function cardNx(it) {
-    var a = avail(it.code), n = (inCart(it.code) || {}).q || 0, out = (S.avail && a === 0) || !it.total, left = Math.max(0, a - n), rel = (it.rel || []).map(item).filter(Boolean)[0];
-    return '<article class="nc card' + (out ? ' out' : '') + '"><div class="photo" data-open="' + esc(it.code) + '"' + (it.pn ? ' data-more' : '') + '>' + Photos.html(it.code, it.name) +
+    var a = avail(it.code), n = (inCart(it.code) || {}).q || 0, out = (S.avail && a === 0) || !it.total, left = Math.max(0, a - n);
+    return '<article data-k="' + esc(it.code) + '" class="nc card' + (out ? ' out' : '') + '"><div class="photo" data-open="' + esc(it.code) + '"' + (it.pn ? ' data-more' : '') + '>' + Photos.html(it.code, it.name) +
       (it.pn ? '<span class="pcount" aria-label="共 ' + (it.pn + 1) + ' 張照片">' + (it.pn + 1) + ' 張</span>' : '') + (out ? '<span class="flag off">' + (it.total ? '這段期間已借完' : '暫停借用') + '</span>' : S.avail && a === 1 && it.total > 1 ? '<span class="flag">剩 1 台</span>' : '') + '</div>' +
-      '<div class="b"><div class="tt"><button class="nm" data-open="' + esc(it.code) + '">' + esc(it.name) + '</button><p class="ds">' + esc([it.cat].concat(tagList(it.tag)).join('・')) + '</p></div>' +
+      '<div class="b"><p class="ds" title="' + esc([it.cat].concat(tagList(it.tag)).join('・')) + '">' + esc([it.cat].concat(tagList(it.tag)).join('・')) + '</p><div class="tt"><button class="nm" data-open="' + esc(it.code) + '">' + esc(it.name) + '</button></div>' +
       '<div class="act">' + (out ? '' : n ? '<span class="cnt"><button data-sub="' + esc(it.code) + '" aria-label="減少 ' + esc(it.name) + '">−</button><b aria-label="清單已加 ' + n + ' 台">' + n + '</b><button data-add="' + esc(it.code) + '" aria-label="增加 ' + esc(it.name) + '">＋</button></span>' : '<button class="add" data-add="' + esc(it.code) + '" aria-label="加入借用清單：' + esc(it.name) + '" title="加入借用清單">' + ICON.plus + '</button>') + '</div>' +
-      (out ? '' : '<div class="qt"><b>' + left + '</b>/ ' + it.total + ' 台可借</div>') + (rel ? '<div class="w">常一起借：<button data-open="' + esc(rel.code) + '">' + esc(rel.name) + '</button></div>' : '') + '</div></article>';
+      '<div class="qt"><b>' + (out ? 0 : left) + '</b>/ ' + it.total + ' 台可借</div>' + '</div></article>';
   }
   function header() {
     if (NX) return headerNx();
@@ -1232,7 +1737,7 @@ function Shop(opt) {
     var s = C.set;
     return opt.staff ? '' : '<footer class="foot"><div class="wrap"><div><b style="font-size:16px">' + esc(s['中心名稱']) + '</b><div>' +
       esc([s['辦公室位置'], s['分機'] ? '分機 ' + s['分機'] : ''].filter(Boolean).join('　')) + '</div><div>' + (s['服務時間'] ? '服務時間 ' + esc(s['服務時間']) : '') + '</div></div>' +
-      '<div><b>借用須知</b>' + [s['注意事項2'], s['注意事項3']].filter(Boolean).map(function (n) { return '<div>' + esc(n) + '</div>'; }).join('') + '</div></div></footer>';
+      '<div><b>借用須知</b>' + formOf(s).notes.slice(1, 3).map(function (n) { return '<div>' + esc(n) + '</div>'; }).join('') + '</div></div></footer>';
   }
 
   // 不能借還的原因：已經過去、週末、不開放借用日
@@ -1249,7 +1754,7 @@ function Shop(opt) {
   }
   function pickDate(which) {
     if (S.view === 'cart') readForm();
-    rangePick({ start: S.start, end: S.end, focus: which, today: C.today, blocked: blocked }).then(function (r) {
+    rangePick({ start: S.start, end: S.end, focus: which, today: C.today, max: opt.staff ? '' : addDays(C.today, 365), blocked: blocked, long: opt.staff ? 0 : LONG_DAYS }).then(function (r) {
       if (!r) return;
       if (r === 'clear') { S.start = S.end = ''; } else { S.start = r.start; S.end = r.end; }
       S.form.start = S.start; S.form.end = S.end; save();
@@ -1270,26 +1775,25 @@ function Shop(opt) {
     if (S.avail && a === 0) return '<span class="none">這段期間已借完</span>';
     if (!it.total) return '<span class="none">暫停借用</span>';
     var left = Math.max(0, a - inq);
-    return '<span class="avail"><b' + (big ? ' style="font-size:24px"' : '') + (left ? '' : ' class="zero"') + '>' + left + '</b> / ' + it.total + (S.avail ? ' 可借' : ' 台') +
+    return '<span class="avail"><b' + (big ? ' style="font-size:24px"' : '') + (left ? '' : ' class="zero"') + '>' + left + '</b> / ' + it.total + ' 台可借' +
       (inq ? '<small class="incart">清單已加 ' + inq + '</small>' : '') + '</span>';
   }
 
   function listView() {
-    var q = S.q.trim().toLowerCase();
-    var list = C.items.filter(function (x) {
-      return (S.cat === '全部' || x.cat === S.cat) && (!q || (x.name + x.code + x.tag + x.cat).toLowerCase().indexOf(q) >= 0);
-    });
+    var q = S.q.trim().toLowerCase(), fd = Find.run(C.items, q);
+    var list = fd.list.filter(function (x) { return S.cat === '全部' || x.cat === S.cat; });
     Photos.load(list.map(function (x) { return x.code; }));
-    if (NX) return '<main class="wrap">' + newsBar() + finder() + tiles() + '<div class="lh"><h1 class="title">' + esc(q ? '搜尋「' + S.q + '」' : S.cat === '全部' ? '全部器材' : S.cat) + ' <small>' + list.length + ' 項</small></h1><span>' + (S.avail ? fmtMD(S.start) + '－' + fmtMD(S.end) + ' 的可借數量，實際以借出時為準' : '選好日期，會顯示那段期間還能借幾台') + '</span></div>' +
-      (list.length ? '<div class="cards">' + list.map(cardNx).join('') + '</div>' : '<p class="muted" style="padding:40px 0">找不到符合的器材，換個關鍵字試試。</p>') +
-      (aiUrl() ? '<div class="askai" style="margin:48px 0 0"><div><b>不確定該借哪一種？</b><small>說說你想做什麼，AI 會依現有器材推薦</small></div><a class="btn askbtn" href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">' + ICON.ask + '問 AI 怎麼選器材</a><small class="asknote">另開新頁，需登入 Google 帳號</small></div>' : '') + '</main>';
+    if (NX) return '<main class="wrap">' + newsBar() + finder() + tiles() + (aiUrl() && !q ? '<p class="aiq">不確定該借哪一種？<a href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">問 AI 怎麼選器材 ↗</a></p>' : '') + '<div class="lh"><h1 class="title">' + esc(q ? '搜尋「' + S.q + '」' : S.cat === '全部' ? '全部器材' : S.cat) + ' <small>' + list.length + ' 項</small></h1><span>' + (S.avail ? fmtMD(S.start) + '－' + fmtMD(S.end) + ' 的可借數量，實際以借出時為準' : '選好日期，會顯示那段期間還能借幾台') + '</span></div>' +
+      (fd.near && list.length ? '<p class="near">器材名稱裡沒有「' + esc(S.q.trim()) + '」，以下是用途相關的器材。</p>' : '') +
+      (list.length ? '<div class="cards">' + list.map(cardNx).join('') + '</div>' : q ? '<div class="nil"><p>找不到「' + esc(S.q.trim()) + '」。換個說法試試，或從上面的分類找' + (aiUrl() ? '；也可以問 AI，說說你想做什麼，它會依現有器材推薦' : '') + '。</p><div class="nb">' + (aiUrl() ? '<a class="btn askbtn" href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">' + ICON.ask + '問 AI 怎麼選器材</a>' : '') + '<button type="button" class="btn" data-act="clearq">清除搜尋</button></div>' + (aiUrl() ? '<small class="muted">問 AI 會另開新頁，需登入 Google 帳號</small>' : '') + '</div>' : '<div class="nil"><p class="muted">這一類目前沒有可借的器材。</p></div>') +
+      (aiUrl() && (list.length || !q) ? '<div class="askai" style="margin:48px 0 0"><div><b>不確定該借哪一種？</b><small>說說你想做什麼，AI 會依現有器材推薦</small></div><a class="btn askbtn" href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">' + ICON.ask + '問 AI 怎麼選器材</a><small class="asknote">另開新頁，需登入 Google 帳號</small></div>' : '') + '</main>';
     return '<main class="wrap"><div class="crumb">首頁 › ' + esc(S.cat) + '</div>' +
       newsBar() + '<h1 class="title">' + esc(q ? '搜尋「' + S.q + '」' : S.cat === '全部' ? '全部器材' : S.cat) + ' <small>' + list.length + ' 項</small></h1>' +
       dateBar() + (aiUrl() ? '<div class="askai"><div><b>不確定該借哪一種？</b><small>說說你想做什麼，AI 會依現有器材推薦</small></div><a class="btn askbtn" href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">' + ICON.ask + '問 AI 怎麼選器材</a><small class="asknote">另開新頁，需登入 Google 帳號</small></div>' : '') +
       (list.length ? '<div class="cards">' + list.map(function (it) {
         var a = avail(it.code), out = (S.avail && a === 0) || !it.total;
-        return '<div class="card"><div class="photo' + (out ? ' dim' : '') + '" data-open="' + esc(it.code) + '">' + Photos.html(it.code, it.name) + (it.pn ? '<span class="pcount" aria-label="共 ' + (it.pn + 1) + ' 張照片">' + (it.pn + 1) + ' 張</span>' : '') + '</div>' +
-          '<div class="meta"><div style="display:flex;gap:6px;flex-wrap:wrap;min-height:22px;align-items:center"><span class="muted" style="font-size:12px">' + esc(it.code) + '</span>' +
+        return '<div class="card" data-k="' + esc(it.code) + '"><div class="photo' + (out ? ' dim' : '') + '" data-open="' + esc(it.code) + '">' + Photos.html(it.code, it.name) + (it.pn ? '<span class="pcount" aria-label="共 ' + (it.pn + 1) + ' 張照片">' + (it.pn + 1) + ' 張</span>' : '') + '</div>' +
+          '<div class="meta"><div style="display:flex;gap:6px;flex-wrap:wrap;min-height:22px;align-items:center"><span class="muted" style="font-size:14px">' + esc(it.code) + '</span>' +
           tagsHtml(it.tag) + '</div>' +
           '<button class="nm" data-open="' + esc(it.code) + '">' + esc(it.name) + '</button>' +
           '<div class="row">' + availHtml(it) + (out ? '' : '<button class="plus" data-add="' + esc(it.code) + '" aria-label="加入借用清單：' + esc(it.name) + '">' + ICON.plus + '</button>') + '</div></div></div>';
@@ -1305,7 +1809,7 @@ function Shop(opt) {
     Photos.load(codes);
     return '<div class="rel"><h3>' + title + '</h3>' + codes.map(function (c) {
       var it = item(c), a = avail(c);
-      return '<div class="relrow"><div class="photo">' + Photos.html(c, it.name) + '</div><div class="t"><span class="muted" style="font-size:12px">' + esc(c) + '</span><br><b>' + esc(it.name) + '</b><br>' + availHtml(it) + '</div>' +
+      return '<div class="relrow"><div class="photo">' + Photos.html(c, it.name) + '</div><div class="t"><span class="muted" style="font-size:14px">' + esc(c) + '</span><br><b>' + esc(it.name) + '</b><br>' + availHtml(it) + '</div>' +
         ((S.avail && a === 0) || !it.total ? '' : '<button class="btn sm" data-add="' + esc(c) + '">＋ 加入</button>') + '</div>';
     }).join('') + '</div>';
   }
@@ -1313,16 +1817,17 @@ function Shop(opt) {
   // 器材頁照片輪播：左右箭頭、下方縮圖、手機可以左右滑；每 5 秒自動換下一張（滑鼠移上去或動手操作後就停）
   function galN(it) { return 1 + (it.pn || 0); }
   function galSrc(code, i) { return i === 0 ? Photos.map[code] : (Photos.more[code] || [])[i - 1]; }
+  function tint(src) { var m = /^data:image\/svg/.test(src || '') && /%3Crect[^>]*?fill%3D%22%23([0-9a-f]{6})/i.exec(src); return m ? ' style="background:#' + m[1] + '"' : ''; }
   function galHtml(it) {
     var n = galN(it);
-    if (n < 2) return '<div class="photo">' + Photos.html(it.code, it.name) + '</div>';
+    if (n < 2) return '<div class="photo"' + tint(Photos.map[it.code]) + '>' + Photos.html(it.code, it.name) + '</div>';
     var i = Math.min(S.gi || 0, n - 1), src = galSrc(it.code, i), th = '';
     for (var k = 0; k < n; k++) {
       var ts = galSrc(it.code, k);
       th += '<button type="button" class="gth' + (k === i ? ' on' : '') + '" data-gi="' + k + '" aria-label="第 ' + (k + 1) + ' 張照片"' + (k === i ? ' aria-current="true"' : '') + '>' + (ts ? '<img src="' + esc(ts) + '" alt="">' : '<span class="sk" style="width:100%;height:100%;margin:0"></span>') + '</button>';
     }
     return '<div class="gal" tabindex="0" role="group" aria-roledescription="輪播" aria-label="' + esc(it.name) + ' 照片，第 ' + (i + 1) + ' 張，共 ' + n + ' 張">' +
-      '<div class="photo gmain">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(it.name) + ' 第 ' + (i + 1) + ' 張">' : '<span class="sk" style="width:100%;height:100%;margin:0"></span>') + '</div>' +
+      '<div class="photo gmain"' + tint(src) + '>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(it.name) + ' 第 ' + (i + 1) + ' 張">' : '<span class="sk" style="width:100%;height:100%;margin:0"></span>') + '</div>' +
       '<button type="button" class="gnav prev" data-gnav="-1" aria-label="上一張">‹</button><button type="button" class="gnav next" data-gnav="1" aria-label="下一張">›</button>' +
       '<span class="gcount">' + (i + 1) + ' / ' + n + '</span></div><div class="gthumbs">' + th + '</div>';
   }
@@ -1340,13 +1845,15 @@ function Shop(opt) {
     var it = item(S.detail), w = $('.galwrap', root);
     if (!it || !w || galN(it) < 2) return;
     Photos.loadMore(it.code, function () { if (S.view === 'detail' && S.detail === it.code) galGo(S.gi || 0); });
-    var x0 = null, hover = false;
+    var x0 = null, bound = w._b; w._b = true;
+    if (!bound) {
     w.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     w.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) galGo((S.gi || 0) + (dx < 0 ? 1 : -1), true); });
     w.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') galGo((S.gi || 0) + 1, true); if (e.key === 'ArrowLeft') galGo((S.gi || 0) - 1, true); });
-    w.addEventListener('mouseenter', function () { hover = true; }); w.addEventListener('mouseleave', function () { hover = false; });
+    w.addEventListener('mouseenter', function () { w._h = true; }); w.addEventListener('mouseleave', function () { w._h = false; });
+    }
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) S.gtimer = setInterval(function () { if (S.view !== 'detail' || S.gstop || hover || document.hidden) return; if (galSrc(it.code, ((S.gi || 0) + 1) % galN(it))) galGo((S.gi || 0) + 1); }, 5000);
+    if (!reduce) S.gtimer = setInterval(function () { if (S.view !== 'detail' || S.gstop || w._h || document.hidden) return; if (galSrc(it.code, ((S.gi || 0) + 1) % galN(it))) galGo((S.gi || 0) + 1); }, 5000);
   }
   function detailView() {
     var it = item(S.detail);
@@ -1354,17 +1861,17 @@ function Shop(opt) {
     Photos.load([it.code]);
     var a = avail(it.code), out = (S.avail && a === 0) || !it.total;
     return '<main class="wrap"><div class="crumb"><a data-go="list">首頁</a> › <a data-cat="' + esc(it.cat) + '">' + esc(it.cat) + '</a> › ' + esc(it.name) + '</div>' +
-      '<div class="detail"><div class="galwrap">' + galHtml(it) + '</div><div>' +
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:13px">' + esc(it.code) + '</span><span class="tag">' + esc(it.cat) + '</span>' + tagsHtml(it.tag) + '</div>' +
-      '<h1>' + esc(it.name) + '</h1><div style="margin-bottom:16px">' + availHtml(it, true) +
-      (S.avail ? ' <span class="muted" style="font-size:13px">' + fmtMD(S.start) + '–' + fmtMD(S.end) + '，僅供參考</span>' : '') + '</div>' +
-      (it.acc.length ? '<div style="border-top:1px solid var(--line2);padding-top:14px;margin-bottom:16px"><b style="font-size:15px">附帶配件</b><ul class="acc">' + it.acc.map(function (x) { return '<li>' + esc(accTxt(x)) + '</li>'; }).join('') + '</ul></div>' : '') +
-      (it.limit ? '<p style="font-size:14px;margin:0 0 12px"><b>每張單限借 ' + it.limit + ' 台</b></p>' : '') +
-      (it.desc ? '<p style="font-size:14px;white-space:pre-line;color:var(--ink2)">' + esc(it.desc) + '</p>' : '') +
-      (out ? '<p class="none">這段期間已借完，可以換個日期看看。</p>' :
-        '<div style="display:flex;gap:10px;flex-wrap:wrap"><div class="stepper"><button data-step="-1" aria-label="減少">−</button><label class="sr" for="dq">數量</label><input id="dq" type="number" min="1" max="' + lim(it.code) + '" value="1"><button data-step="1" aria-label="增加">＋</button></div>' +
-        '<button class="btn pri" style="flex:1 1 180px" data-adddetail="' + esc(it.code) + '">加入借用清單</button></div>') +
-      '<p class="muted" style="font-size:13px;margin-top:12px">加入清單不會保留器材。填完申請單後請列印，經教師簽名或單位簽章，再帶到中心辦理借用。</p>' +
+      '<div class="detail"><div class="galwrap">' + galHtml(it) + '</div><div class="dinfo">' +
+      '<div class="dmeta"><span>' + esc(it.cat) + '・' + esc(it.code) + '</span>' + tagsHtml(it.tag) + '</div>' +
+      '<h1>' + esc(it.name) + '</h1><div class="dqty">' + availHtml(it, true) +
+      (S.avail ? ' <span class="muted" style="font-size:14px">' + fmtMD(S.start) + '–' + fmtMD(S.end) + '，僅供參考</span>' : '') + '</div>' +
+      (it.desc ? '<p class="ddesc">' + esc(it.desc) + '</p>' : '') +
+      (it.limit ? '<p class="dlim">每張單限借 ' + it.limit + ' 台</p>' : '') +
+      (out ? '<p class="none dbuy">這段期間已借完，可以換個日期看看。' + (NX && it.total && S.start && S.end ? freeBtn(it.code) : '') + '</p>' :
+        '<div class="dbuy"><div class="stepper"><button data-step="-1" aria-label="減少">−</button><label class="sr" for="dq">數量</label><input id="dq" type="number" min="1" max="' + lim(it.code) + '" value="1"><button data-step="1" aria-label="增加">＋</button></div>' +
+        '<button class="btn pri" data-adddetail="' + esc(it.code) + '">加入借用清單</button></div>') +
+      '<p class="muted dnote">加入清單不會保留器材。填完申請單後請列印，經教師簽名或單位簽章，再帶到中心辦理借用。</p>' +
+      (it.acc.length ? '<div class="dacc"><b>附帶配件</b><ul class="acc">' + it.acc.map(function (x) { return '<li>' + esc(accTxt(x)) + '</li>'; }).join('') + '</ul></div>' : '') +
       relBox(it.rel, '常一起借') + '</div></div>' + tipsOf(it.code) + '</main>';
   }
 
@@ -1375,9 +1882,9 @@ function Shop(opt) {
     }
     if (t.type === '網站') {
       var host = String(t.url).replace(/^https?:\/\//i, '').split(/[\/?#]/)[0];
-      return '<a class="tip doc" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer"><span class="td" aria-hidden="true">🔗</span><span class="tt"><b>' + esc(t.title) + '</b><span class="muted">網站・' + esc(host) + ' ↗</span></span></a>';
+      return '<a class="tip doc" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer"><span class="td" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.300 6.400-3.900 9c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></svg></span><span class="tt"><b>' + esc(t.title) + '</b><span class="muted">網站・' + esc(host) + ' ↗</span></span></a>';
     }
-    return '<a class="tip doc" href="' + esc(t.url) + '" target="_blank" rel="noopener"><span class="td" aria-hidden="true">📄</span><span class="tt"><b>' + esc(t.title) + '</b><span class="muted">文件・Google 雲端硬碟 ↗</span></span></a>';
+    return '<a class="tip doc" href="' + esc(t.url) + '" target="_blank" rel="noopener"><span class="td" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span><span class="tt"><b>' + esc(t.title) + '</b><span class="muted">文件・Google 雲端硬碟 ↗</span></span></a>';
   }
   function tipsOf(code) {
     var list = (C.tips || []).filter(function (t) { return t.c === code; });
@@ -1411,7 +1918,7 @@ function Shop(opt) {
   function cartBar() {
     var n = S.cart.filter(function (x) { return S.csel[x.c]; }).length, all = n === S.cart.length;
     return '<div class="cbar2"><label class="cck"><input type="checkbox" data-cact="all"' + (all ? ' checked' : '') + ' aria-label="全選">全選</label>' +
-      (n ? '<span class="muted">已選 ' + n + ' 項</span><button class="link" data-cact="none">清除選擇</button><span style="flex:1"></span><button class="btn sm" data-cact="del" style="color:var(--brand-t);border-color:var(--brand)">刪除所選（' + n + '）</button>' : '<span class="muted" style="font-size:13px">勾選後可以一次刪除</span>') + '</div>';
+      (n ? '<span class="muted">已選 ' + n + ' 項</span><button class="link" data-cact="none">清除選擇</button><span style="flex:1"></span><button class="btn sm" data-cact="del" style="color:var(--danger-t);border-color:var(--danger)">刪除所選（' + n + '）</button>' : '<span class="muted" style="font-size:14px">勾選後可以一次刪除</span>') + '</div>';
   }
   function cartView() {
     var f = S.form, s = C.set;
@@ -1425,39 +1932,41 @@ function Shop(opt) {
       (S.cart.length ? S.cart.map(function (x, i) {
         var it = item(x.c); if (!it) return '';
         var a = avail(x.c), warn = S.avail && x.q > a, on = !!S.csel[x.c];
-        return '<div class="citem' + (on ? ' sel' : '') + '"><label class="cck"><input type="checkbox" data-csel="' + esc(x.c) + '"' + (on ? ' checked' : '') + ' aria-label="選取 ' + esc(it.name) + '"></label><div class="photo">' + Photos.html(x.c, it.name) + '</div><div class="t"><span class="muted" style="font-size:12px">' + esc(x.c) + '</span><br><b>' + esc(it.name) + '</b><br>' +
+        return '<div data-k="' + esc(x.c) + '" class="citem' + (on ? ' sel' : '') + '"><label class="cck"><input type="checkbox" data-csel="' + esc(x.c) + '"' + (on ? ' checked' : '') + ' aria-label="選取 ' + esc(it.name) + '"></label><div class="photo">' + Photos.html(x.c, it.name) + '</div><div class="t"><span class="muted" style="font-size:14px">' + esc(x.c) + '</span><br><b>' + esc(it.name) + '</b><br>' +
           // 申請頁不顯示中心總台數（避免誤會）；只有台數不夠時提醒。代填照實際顯示
-          (opt.staff ? '<span style="font-size:13px" class="' + (warn ? '' : 'avail') + '">' + (S.avail ? (warn ? '<span style="color:var(--brand-t)">這段期間只剩 ' + a + ' 台可借</span>' : '這段期間 ' + a + ' 台可借') : '共 ' + it.total + ' 台') + '</span>'
-            : (warn ? '<span style="font-size:13px;color:var(--brand-t)">這段期間台數不足，請減少數量或換日期</span>' : '')) +
-          (it.limit ? (overLimit(x) ? '<br><span style="color:var(--brand-t);font-size:12px">超過每單限借 ' + it.limit + ' 台（代填可以超過）</span>' : '<span class="muted" style="font-size:12px">　每單限借 ' + it.limit + ' 台</span>') : '') + '</div>' +
+          (opt.staff ? '<span style="font-size:14px" class="' + (warn ? '' : 'avail') + '">' + (S.avail ? (warn ? '<span style="color:var(--danger-t)">這段期間只剩 ' + a + ' 台可借</span>' : '這段期間 ' + a + ' 台可借') : '共 ' + it.total + ' 台') + '</span>'
+            : (warn ? '<span style="font-size:14px;color:var(--danger-t)">這段期間台數不足，請減少數量或換日期</span>' : '')) +
+          (it.limit ? (overLimit(x) ? '<br><span style="color:var(--danger-t);font-size:14px">超過每單限借 ' + it.limit + ' 台（代填可以超過）</span>' : '<span class="muted" style="font-size:14px">' + (opt.staff || warn ? '　' : '') + '每單限借 ' + it.limit + ' 台</span>') : '') + '</div>' +
           '<div class="stepper"><button data-cq="' + i + '" data-d="-1" aria-label="減少">−</button><label class="sr" for="cq' + i + '">' + esc(it.name) + ' 數量</label><input id="cq' + i + '" data-cqi="' + i + '" type="number" min="1" max="' + lim(x.c) + '" value="' + x.q + '"><button data-cq="' + i + '" data-d="1" aria-label="增加">＋</button></div>' +
           '<button class="x" data-rm="' + i + '" aria-label="移除 ' + esc(it.name) + '">×</button></div>';
-      }).join('') : '<p class="muted" style="padding:24px 0">清單還是空的，先去選器材吧。</p>') +
+      }).join('') : '<div class="nil"><p class="muted">清單還是空的，先去選器材吧。</p><button type="button" class="btn pri goback" data-go="list">去選器材</button></div>') +
+      (!opt.staff && S.avail && S.cart.some(function (x) { return x.q > avail(x.c); }) ? '<div class="freew"><span>有器材在這段期間台數不足。</span>' + freeBtn('cart') + '</div>' : '') +
       relBox(rel, '別忘了這些常一起借的器材') + '</section>' +
-      '<section class="formbox"><h2>填寫申請資料</h2><p class="muted" style="font-size:13.5px;margin:0">' +
+      '<section class="formbox"><h2>填寫申請資料' + en('Application form') + '</h2><p class="muted" style="font-size:14px;margin:0">' +
       (opt.staff ? '代填的資料會存進系統，成為一筆預訂。借用日期是今天的，存好後可以直接取件借出。' :
         '送出後會產生申請單讓你列印，請經教師簽名或單位簽章，在送出後 <b>' + esc(s['紙本單繳交期限'] || 24) + ' 小時內</b>（週末與中心休息日不算）交到中心；這段時間會先幫你保留器材，逾期沒交會自動取消。送出的資料只用來辦理借用。') + '</p>' +
-      (opt.reprint ? '<p style="font-size:13.5px;margin:6px 0 0">已經送出過？<button type="button" class="link" data-act="reprint" style="font-size:13.5px;min-height:0">重新列印申請單</button></p>' : '') +
+      (opt.staff ? '' : '<p class="en enp" lang="en">After submitting, print the form, have it signed or stamped, and bring it to the Center within ' + esc(s['紙本單繳交期限'] || 24) + ' hours (weekends and closed days not counted).</p>') +
+      (opt.reprint ? '<p style="font-size:14px;margin:6px 0 0">已經送出過？<button type="button" class="link" data-act="reprint" style="font-size:14px;min-height:0">重新列印申請單</button></p>' : '') +
       '<div class="fields"><div class="grid2">' +
-      fld('name', '申請人', f.name, 'text', 'autocomplete="name" maxlength="30" data-nodigit') + Depts.field('f_dept', f.dept) +
-      phoneFld(f) + fld('place', '使用地點', f.place, 'text', '') +
-      '<div class="field"><span style="display:block;font-size:14px;font-weight:500;margin-bottom:5px">預計借用日期 <span class="req" aria-hidden="true">*</span></span>' + dateBtn('f_start', 'start', '借用日期').replace('class="datebtn', 'style="width:100%;height:44px" class="datebtn') + '</div>' +
-      '<div class="field"><span style="display:block;font-size:14px;font-weight:500;margin-bottom:5px">預計歸還日期 <span class="req" aria-hidden="true">*</span></span>' + dateBtn('f_end', 'end', '歸還日期').replace('class="datebtn', 'style="width:100%;height:44px" class="datebtn') + '</div></div>' +
-      (C.set['週末不開放借還'] !== '否' || (C.closed || []).length ? '<p class="muted" style="font-size:13px;margin:-4px 0 0">' + (C.set['週末不開放借還'] !== '否' ? '週末和' : '') + '中心公告的休息日不開放借還，月曆上會用斜線標示。</p>' : '') +
-      '<div class="field"><label for="f_note">備註 <small class="muted" style="font-weight:400">可留空，例如用途、需要的時段或特殊需求</small></label><textarea id="f_note" maxlength="300" rows="3" placeholder="有其他要告訴中心的事可以寫在這裡">' + esc(f.note || '') + '</textarea></div>' +
+      fld('name', '申請人' + en('Name'), f.name, 'text', 'autocomplete="name" maxlength="30" data-nodigit') + Depts.field('f_dept', f.dept, en('Department')) +
+      phoneFld(f) + fld('place', '使用地點' + en('Place of use'), f.place, 'text', '') +
+      '<div class="field"><span style="display:block;font-size:14px;font-weight:500;margin-bottom:5px">預計借用日期' + en('Borrow') + ' <span class="req" aria-hidden="true">*</span></span>' + dateBtn('f_start', 'start', '借用日期').replace('class="datebtn', 'style="width:100%;height:44px" class="datebtn') + '</div>' +
+      '<div class="field"><span style="display:block;font-size:14px;font-weight:500;margin-bottom:5px">預計歸還日期' + en('Return') + ' <span class="req" aria-hidden="true">*</span></span>' + dateBtn('f_end', 'end', '歸還日期').replace('class="datebtn', 'style="width:100%;height:44px" class="datebtn') + '</div></div>' +
+      (C.set['週末不開放借還'] !== '否' || (C.closed || []).length ? '<p class="muted" style="font-size:14px;margin:-4px 0 0">' + (C.set['週末不開放借還'] !== '否' ? '週末和' : '') + '中心公告的休息日不開放借還，月曆上會劃掉。</p>' : '') +
+      '<div class="field"><label for="f_note">備註' + en('Notes (optional)') + ' <small class="muted" style="font-weight:400">可留空，例如用途、需要的時段或特殊需求</small></label><textarea id="f_note" maxlength="300" rows="3" placeholder="有其他要告訴中心的事可以寫在這裡">' + esc(f.note || '') + '</textarea></div>' +
       '<div class="sr" aria-hidden="true"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
-      (opt.staff ? '' : '<div class="rules"><b>注意事項</b><ol>' + allNotes(s).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ol>' + (C.rule ? '<button type="button" class="link" data-act="rulepop">看「' + esc(C.rule.title) + '」全文</button>' : '') + '</div>' +
-        '<label class="check"><input type="checkbox" id="agree"' + (f.agree ? ' checked' : '') + '>我已閱讀並同意注意事項</label>') +
-      '<div id="ferr" role="alert" style="color:var(--brand-t);font-size:14px"></div>' +
-      '<button class="btn pri" id="submit" style="min-height:52px;font-size:17px">' + ICON.print + esc(opt.submitLabel || '送出並列印申請單') + '</button>' +
+      (opt.staff ? '' : '<div class="rules"><b>注意事項' + en('Terms') + '</b><ol>' + allNotes(s).map(noteLi).join('') + '</ol>' + (C.rule ? '<button type="button" class="link" data-act="rulepop">看「' + esc(C.rule.title) + '」全文</button>' : '') + '</div>' +
+        '<label class="check"><input type="checkbox" id="agree"' + (f.agree ? ' checked' : '') + '><span>我已閱讀並同意注意事項' + en('I have read and agree to the terms.') + '</span></label>') +
+      '<div id="ferr" role="alert" style="color:var(--danger-t);font-size:14px"></div>' +
+      '<button class="btn pri" id="submit" style="min-height:52px;font-size:17px">' + ICON.print + esc(opt.submitLabel || '送出並列印申請單') + en('Submit & print') + '</button>' +
       (opt.extraButtons || '') + '</div></section></div></main>';
   }
   // 聯絡電話：勾「校內分機」→ 自動帶入學校總機前段，只要填 4 位數；不勾 → 填手機或市話
   function phoneFld(f) {
     var isExt = f.isExt != null ? !!f.isExt : EXT_RE.test(f.phone || '');
     var v = isExt ? String(f.phone || '').replace(/\D/g, '').slice(-4) : (f.phone || '');
-    return '<div class="field"><div class="lblrow"><label for="f_phone">聯絡電話 <span class="req" aria-hidden="true">*</span></label>' +
-      '<label class="extck"><input type="checkbox" id="f_isext"' + (isExt ? ' checked' : '') + '>校內分機</label></div>' +
+    return '<div class="field"><div class="lblrow"><label for="f_phone">聯絡電話' + en('Phone') + ' <span class="req" aria-hidden="true">*</span></label>' +
+      '<label class="extck"><input type="checkbox" id="f_isext"' + (isExt ? ' checked' : '') + '>校內分機' + en('Ext.') + '</label></div>' +
       '<div class="telbox' + (isExt ? ' ext' : '') + '"><span class="pre" aria-hidden="true">' + EXT_PRE + '</span>' +
       '<input id="f_phone" name="phone" type="tel" value="' + esc(v) + '" required aria-describedby="f_phint" ' + phoneAttr(isExt) + '></div>' +
       '<div class="telhint" id="f_phint">' + phoneHint(isExt) + '</div></div>';
@@ -1469,39 +1978,66 @@ function Shop(opt) {
     ck.onchange = function () {
       var on = ck.checked, box = inp.parentNode;
       box.classList.toggle('ext', on);
-      inp.value = '';
+      // 兩種寫法各自記住：先填 4 位數再勾選會留著；勾錯再取消，也會回到原本填的號碼
+      var was = inp.value, V = inp._v = inp._v || {}, d4 = Find.n(was).replace(/\D/g, '');
+      if (on) { V.tel = was; V.ext = d4.length === 4 ? d4 : EXT_RE.test(Find.n(was).replace(/[()]/g, '')) ? d4.slice(-4) : V.ext || ''; inp.value = V.ext; }
+      else { V.ext = was; inp.value = V.tel || ''; }
       ['inputmode', 'maxlength', 'autocomplete', 'placeholder'].forEach(function (a) { inp.removeAttribute(a); });
       phoneAttr(on).replace(/(\w+)="([^"]*)"/g, function (m, a, b) { inp.setAttribute(a, b); });
       $('#f_phint', root).textContent = phoneHint(on);
       inp.focus(); readForm();
     };
-    inp.addEventListener('input', function () { if (ck.checked) { var d = inp.value.replace(/\D/g, '').slice(0, 4); if (d !== inp.value) inp.value = d; } });
+    if (!inp._b) { inp._b = 1; ['input', 'compositionend'].forEach(function (ev) { inp.addEventListener(ev, function (e) { if (ck.checked && !(ev === 'input' && e.isComposing)) { var d = inp.value.replace(/\D/g, '').slice(0, 4); if (d !== inp.value) inp.value = d; } }); }); }
   }
 
+  function en(t) { return opt.staff ? '' : '<span class="en" lang="en">' + esc(t) + '</span>'; }
+  function noteLi(n) { var t = opt.staff ? '' : NOTE_EN[String(n).replace(/\s/g, '')]; return '<li>' + esc(n) + (t ? '<span class="en" lang="en">' + esc(t) + '</span>' : '') + '</li>'; }
   function fld(k, label, v, type, attr) {
     return '<div class="field"><label for="f_' + k + '">' + label + ' <span class="req" aria-hidden="true">*</span></label><input id="f_' + k + '" name="' + k + '" type="' + type + '" value="' + esc(v || '') + '" required ' + (attr || '') + '></div>';
   }
 
-  function updCount() { var c = $('#ct', root), n = cartCount(); if (c) { c.textContent = n; c.classList.toggle('zero', !n); c.parentNode.setAttribute('aria-label', '借用清單，目前 ' + n + ' 件'); } }
+  function updCount() { var c = $('#ct', root), n = cartCount(), was = S.ctn; S.ctn = n; if (c && was != null && n > was && c.animate && !calm()) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); if (c) { c.textContent = n; c.classList.toggle('zero', !n); c.parentNode.setAttribute('aria-label', '借用清單，目前 ' + n + ' 件'); } }
 
   if (!window.__topScroll) { window.__topScroll = true; window.addEventListener('scroll', function () { var t = document.querySelector('.top'); if (t) t.classList.toggle('scrolled', window.scrollY > 4); }, { passive: true }); }
+  function calm() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  // 目前鍵盤停在哪個元素（重畫後找回來用）
+  function focusSel() {
+    var a = document.activeElement; if (!a || a === document.body || !root.contains(a)) return '';
+    if (a.id) return '#' + a.id;
+    var s = Object.keys(a.dataset).map(function (k) { return '[data-' + k.replace(/[A-Z]/g, function (c) { return '-' + c.toLowerCase(); }) + '="' + String(a.dataset[k]).replace(/["\\]/g, '\\$&') + '"]'; }).join('');
+    return s ? a.nodeName.toLowerCase() + s : '';
+  }
   function draw() {
-    if (NX) { Menu.close(); clearTimeout(Menu.t); }
-    var tl = $('.ctiles', root), tx = tl ? tl.scrollLeft : 0, y = window.scrollY, fade = !S.keepScroll;
-    root.innerHTML = header() + (S.view === 'detail' ? detailView() : S.view === 'cart' ? cartView() : S.view === 'tips' ? tipsView() : S.view === 'rule' && C.rule ? ruleView() : listView()) + footer();
-    if (fade) { var m = root.querySelector('main') || root.children[1]; if (m) m.classList.add('fade-in'); }
-    if (tx && (tl = $('.ctiles', root))) tl.scrollLeft = tx;
-    if (S.view === 'cart') bindPhone();
+    if (NX) { Menu.close(); clearTimeout(Menu.t); Slide.stop(); }
+    var y = window.scrollY, foc = focusSel(), vk = S.view + (S.view === 'detail' ? S.detail : ''), stay = S.vk === vk;
+    S.vk = vk; if (!stay) HS.on = false;
+    if (!stay) { var om = $('main', root); if (om) om.remove(); }   // 換到別的畫面才整塊換掉
+    patchKids(root, tpl(header() + (S.view === 'detail' ? detailView() : S.view === 'cart' ? cartView() : S.view === 'tips' ? tipsView() : S.view === 'rule' && C.rule ? ruleView() : listView()) + footer()));
+    var mn = $('main', root); if (!stay && !S.keepScroll && mn) mn.classList.add('fade-in');
+    if (S.view === 'cart') { bindPhone(); if (S.tried) showErrs(check(S.form)); }
+    updCount(); if (NX) HS.fit();
+    var tp = $('.top', root); if (tp) tp.classList.toggle('scrolled', window.scrollY > 4);
+    // 剛才按的按鈕不見了：移到替代的按鈕；換畫面時移到標題
+    if (foc && !root.contains(document.activeElement) && !$('.modal')) {
+      var nf = $(foc, root) || (/^button\[data-(sub|add)="/.test(foc) && $(foc.replace(/data-(sub|add)/, foc.indexOf('data-sub') > 0 ? 'data-add' : 'data-sub'), root));
+      if (!nf && mn && (nf = $('h1,h2', mn))) nf.setAttribute('tabindex', '-1');
+      if (nf) nf.focus({ preventScroll: true });
+    }
     if (S.view === 'detail') galBind(); else clearInterval(S.gtimer);
-    if (S.keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
-    S.keepScroll = false;
+    var L = S.ly, bk = S.back && S.view === 'list' && L && L.cat === S.cat && L.q === S.q;
+    if (S.keepScroll) window.scrollTo(0, y); else window.scrollTo(0, bk ? L.y : 0);
+    if (bk && L.c) { var lb = $('button.nm[data-open="' + String(L.c).replace(/["\\]/g, '\\$&') + '"]', root); if (lb) lb.focus({ preventScroll: true }); }
+    S.keepScroll = S.back = false;
   }
   function navState() { return { v: S.view, c: S.view === 'detail' ? S.detail : '', cat: S.cat }; }
-  function go(v) { S.view = v; draw(); if (opt.nav) opt.nav(navState()); }
+  // 離開器材清單前記住捲到哪裡、點了哪一項，回來時停在原位
+  function leave(v, code) { if (S.view === 'list' && v !== 'list') S.ly = { y: window.scrollY, cat: S.cat, q: S.q, c: v === 'detail' ? code : '' }; }
+  function go(v) { leave(v, S.detail); if (S.view !== v && Snack.plain) Snack.hide(); S.view = v; draw(); if (opt.nav) opt.nav(navState()); }
   // 按返回鍵回到之前的畫面（不再記一次）
   function show(st) {
     st = st || {};
     if (S.view === 'cart') readForm();
+    leave(st.v || 'list', st.c); S.back = true;
     S.view = st.v === 'detail' && st.c && item(st.c) ? 'detail' : ['cart', 'tips', 'rule', 'list'].indexOf(st.v) >= 0 ? st.v : 'list';
     if (S.view === 'detail') S.detail = st.c;
     if (st.cat) S.cat = st.cat;
@@ -1520,26 +2056,59 @@ function Shop(opt) {
     return f;
   }
 
+  // 送出前檢查：回傳 [欄位, 欄位名稱, 要補什麼]
+  var FLD = { name: '#f_name', dept: '#f_dept_b', phone: '#f_phone', place: '#f_place', start: '#f_start', end: '#f_end', agree: '#agree' };
+  function check(f) {
+    var L = [], put = function (k, label, msg) { if (msg) L.push([k, label, msg]); };
+    put('cart', '借用清單', S.cart.length ? '' : '借用清單是空的，請先選器材。');
+    put('name', '申請人', f.name ? nameErr(f.name) : '請填寫申請人姓名。');
+    put('dept', '申請單位', f.dept ? '' : '請選擇申請單位。');
+    put('phone', '聯絡電話', f.phone ? phoneErr(f.phone, !!f.isExt) : f.isExt ? '請填寫 4 位數分機。' : '請填寫聯絡電話。');
+    put('place', '使用地點', f.place ? '' : '請填寫使用地點。');
+    put('start', '借用日期', !f.start ? '請選擇借用日期。' : blocked(f.start) ? fmtD(f.start) + blocked(f.start) + '，請換一天。' : '');
+    put('end', '歸還日期', !f.end ? '請選擇歸還日期。' : f.start && f.end < f.start ? '歸還日期不能早於借用日期。' : blocked(f.end) ? fmtD(f.end) + blocked(f.end) + '，請換一天。' : '');
+    if (!opt.staff) put('agree', '同意注意事項', f.agree ? '' : '請勾選同意注意事項。');
+    return L;
+  }
+  // 每個欄位下面寫出要補什麼；jump：捲到第一個並把游標放進去
+  function showErrs(L, jump) {
+    $$('.fmsg', root).forEach(function (x) { x.remove(); });
+    Object.keys(FLD).forEach(function (k) {
+      var el = $(FLD[k], root); if (!el) return;
+      el.classList.remove('err'); el.removeAttribute('aria-invalid');
+      if (k === 'phone') el.setAttribute('aria-describedby', 'f_phint'); else el.removeAttribute('aria-describedby');
+      if (k === 'dept' && $('#f_dept', root)) $('#f_dept', root).classList.remove('err');
+    });
+    L.forEach(function (x) {
+      var el = $(x[0] === 'cart' ? '.cartlist h2' : FLD[x[0]], root); if (!el) return;
+      var p = document.createElement('p'), host = x[0] === 'cart' ? el : el.closest('.field') || el.closest('label');
+      p.className = 'fmsg'; p.id = 'e_' + x[0]; p.textContent = x[2];
+      if (host.classList.contains('field')) host.appendChild(p); else host.insertAdjacentElement('afterend', p);
+      if (x[0] === 'cart') return;
+      el.classList.add('err'); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', (x[0] === 'phone' ? 'f_phint ' : '') + p.id);
+      if (x[0] === 'dept' && $('#f_dept', root)) $('#f_dept', root).classList.add('err');
+    });
+    var box = $('#ferr', root), msg = L.length ? '還有 ' + L.length + ' 個地方要補：' + L.map(function (x) { return x[1]; }).join('、') : '';
+    if (box && box.textContent !== msg) { box.classList.remove('neterr'); box.textContent = msg; }
+    if (!jump || !L.length) return;
+    var first = $(L[0][0] === 'cart' ? '.cartlist h2' : FLD[L[0][0]], root); if (!first) return;
+    first.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
+    if (L[0][0] !== 'cart') first.focus({ preventScroll: true });
+  }
+  function recheck(e) { if (S.tried && S.view === 'cart' && e.target.closest('.formbox')) showErrs(check(readForm())); }
+
   function submit(btn) {
-    var f = readForm(), err = [];
-    $$('.field input', root).forEach(function (el) { el.classList.toggle('err', !el.value.trim()); });
-    if (!S.cart.length) err.push('借用清單是空的。');
-    if (!f.name || !f.dept || !f.phone || !f.place || !f.start || !f.end) err.push('請填寫所有標示 * 的欄位。');
-    var ne = f.name ? nameErr(f.name) : '';
-    if (ne) { err.push(ne); var ni = $('#f_name', root); if (ni) ni.classList.add('err'); }
-    var pe = f.phone ? phoneErr(f.phone, !!f.isExt) : '';
-    if (pe) { err.push(pe); var pi = $('#f_phone', root); if (pi) pi.classList.add('err'); }
-    if (f.start && f.end && f.end < f.start) err.push('歸還日期不能早於借用日期。');
-    if (f.start && blocked(f.start)) err.push('借用日 ' + f.start + ' ' + blocked(f.start) + '，請換一天。');
-    if (f.end && blocked(f.end)) err.push('歸還日 ' + f.end + ' ' + blocked(f.end) + '，請換一天。');
-    if (!opt.staff && !f.agree) err.push('請勾選同意注意事項。');
-    var box = $('#ferr', root);
-    if (err.length) { box.textContent = err.join(' '); return; }
-    box.textContent = '';
+    var f = readForm(), err = check(f), box = $('#ferr', root);
+    S.tried = true; showErrs(err, true);
+    if (err.length) return;
+    var nd = Math.round((dObj(f.end) - dObj(f.start)) / 864e5) + 1;
+    if (!opt.staff && nd > Math.max(LONG_DAYS, S.longOk || 0)) {
+      return confirmBox('要借 ' + nd + ' 天，已經和中心確認過了嗎？', '借用期間超過 ' + LONG_DAYS + ' 天，這段時間其他人借不到這些器材。\n還沒確認的話，請先聯絡中心' + (C.set['分機'] ? '（分機 ' + String(C.set['分機']).replace(/^\s*分機\s*/, '') + '）' : '') + '；已經確認過就可以送出。', '已確認，送出').then(function (ok) { if (ok) { S.longOk = nd; submit(btn); } });
+    }
     var hp = $('[name=website]', root);
     var data = { name: f.name, dept: f.dept, phone: f.phone, place: f.place, start: f.start, end: f.end, note: f.note || '', website: hp ? hp.value : '',
       items: S.cart.map(function (x) { return { c: x.c, q: x.q }; }) };
-    busy(btn, true, '送出中…');
+    busy(btn, true, '送出中…'); box.classList.remove('neterr');
     opt.onSubmit(data).then(function (r) {
       busy(btn, false);
       if (!r) return;
@@ -1548,7 +2117,30 @@ function Shop(opt) {
       var back = { cart: JSON.parse(JSON.stringify(S.cart)), form: JSON.parse(JSON.stringify(S.form)) };   // 抽單時用來還原
       S.cart = []; S.form = {}; save();
       opt.after(r, form, back);
-    }).catch(function (e) { busy(btn, false); box.textContent = errMsg(e); });
+    }).catch(function (e) { busy(btn, false); var few = !opt.staff && /在這段期間(只剩|已經沒有)/.test(errMsg(e)); box.classList.toggle('neterr', netErr(e) || few); box.textContent = netErr(e) && !opt.staff ? '網路連線中斷，申請可能已經送出。請確認網路後，內容先不要修改，再按一次「送出並列印申請單」；系統會先檢查，如果已經送出，會讓你直接列印，不會重複送出。' : errMsg(e);
+      if (few) box.insertAdjacentHTML('beforeend', '<br>' + freeBtn('cart')); });
+  }
+  function freeBtn(k) { return '<button type="button" class="btn sm freeb" data-free="' + esc(k) + '">' + ICON.cal + '看哪天可借</button>'; }
+  // 列出借得到的日期，選一個就換過去；其他填好的資料不變
+  function freeDates(k) {
+    var one = k !== 'cart' && item(k), its = one ? [{ c: k, q: 1 }] : S.cart.map(function (x) { return { c: x.c, q: x.q }; }), n = Math.round((dObj(S.end) - dObj(S.start)) / 864e5) + 1;
+    if (S.view === 'cart') readForm();
+    dialog('哪天可以借', '<div class="freel"><p class="muted">正在找可以借的日期…</p></div>', [{ label: '關閉', value: null }]);
+    var m = $$('.modal').pop(), box = $('.freel', m);
+    api('pubFree', its, S.start, S.end).then(function (L) {
+      if (!m.isConnected) return;
+      if (!opt.staff) L = L.filter(function (x) { return x.end <= addDays(C.today, 365); });
+      box.innerHTML = L.length ? '<p>' + (one ? '「' + esc(one.name) + '」' : '清單裡的器材') + '在這些日期都借得到（你原本要借 ' + n + ' 天）。選一個就會換日期' + (one ? '。' : '，其他資料不變。') + '</p><div class="frees">' + L.map(function (x, i) {
+          var d = Math.round((dObj(x.end) - dObj(x.start)) / 864e5) + 1;
+          return '<button type="button" class="btn" data-fd="' + i + '"><b>' + fmtMD(x.start) + '（' + WK[dObj(x.start).getDay()] + '）－' + fmtMD(x.end) + '（' + WK[dObj(x.end).getDay()] + '）</b>' + (d !== n ? '<small>共 ' + d + ' 天，歸還日遇到不開放，往後延</small>' : '') + '</button>'; }).join('') + '</div><p class="muted fnote">實際以送出時的台數為準。</p>'
+        : '<p>往後 4 個月都沒有' + (one ? '「' + esc(one.name) + '」' : '清單裡的器材都') + '借得到的日期。可以減少數量、縮短天數，或直接聯絡中心。</p>';
+      $$('[data-fd]', box).forEach(function (b) { b.onclick = function () {
+        var x = L[Number(b.dataset.fd)]; m._back();
+        S.start = x.start; S.end = x.end; S.form.start = S.start; S.form.end = S.end; save(); S.avail = null; redraw(); loadAvail();
+        toast('日期已換成 ' + fmtMD(x.start) + '－' + fmtMD(x.end) + (S.view === 'cart' ? '，請再按一次送出' : ''));
+      }; });
+      var f = $('[data-fd]', box); if (f) f.focus();
+    }).catch(function (e) { if (m.isConnected) box.innerHTML = '<p>' + esc(errMsg(e)) + '</p>'; });
   }
 
   // 從清單移除一項（按 ×，或數量剩 1 時再按 −），可以復原
@@ -1561,12 +2153,14 @@ function Shop(opt) {
     var t = e.target.closest('button,a,[data-open]'); if (!t || !root.contains(t)) return;
     var d = t.dataset;
     if (d.menu) { if (Menu.k === d.menu) { if (Date.now() - Menu.at > 500) Menu.close(); } else Menu.open(d.menu, d.menu === 'items' && e.detail === 0); return; }
-    if (d.act === 'msearch') return Menu.open('items', true);
-    if (d.act === 'dark') { themeSet(document.documentElement.classList.contains('dark') ? '淺色' : '深色'); return; }
+    if (d.act === 'msearch') return HS.on ? HS.all() : HS.open();
+    if (d.act === 'hsall') return HS.all();
+    if (HS.on && t.closest('.hsp') && d.open) { if (S.view === 'cart') readForm(); HS.on = false; }
     if (d.sub) { var sx = S.cart.findIndex(function (x) { return x.c === d.sub; }); if (sx >= 0) { if (S.cart[sx].q > 1) S.cart[sx].q--; else S.cart.splice(sx, 1); save(); redraw(); } return; }
     if (NX && Menu.k) Menu.close();
+    S.back = !!t.closest('.crumb,.goback');
     if (d.go) { if (S.view === 'cart') readForm(); if (d.go === 'list' && opt.onHome && S.view === 'list') return opt.onHome(); go(d.go); }
-    else if (d.cat) { S.cat = d.cat; S.q = ''; go('list'); }
+    else if (d.cat) { S.cat = d.cat; S.q = ''; if (t.classList.contains('ctile')) S.keepScroll = true; go('list'); }
     else if (d.open) { S.detail = d.open; S.gi = 0; S.gstop = false; go('detail'); }
     else if (d.gnav) galGo((S.gi || 0) + Number(d.gnav), true);
     else if (d.gi != null) galGo(Number(d.gi), true);
@@ -1576,6 +2170,9 @@ function Shop(opt) {
     else if (d.cq != null) { readForm(); var x = S.cart[Number(d.cq)], L2 = lim(x.c); if (x.q === 1 && Number(d.d) < 0) return dropAt(Number(d.cq)); if (x.q + Number(d.d) > L2) toast(item(x.c).name + ' 最多只能借 ' + L2 + ' 台', true); x.q = Math.max(1, Math.min(L2, x.q + Number(d.d))); save(); redraw(); }
     else if (d.rm != null) dropAt(Number(d.rm));
     else if (d.news) { var nw = (C.news || []).filter(function (x) { return x.id === d.news; })[0]; if (nw) News.open(nw); }
+    else if (d.act === 'clearq') { S.q = ''; redraw(); var cq = $('#q', root); if (cq) { cq.value = ''; if (!(window.matchMedia && matchMedia('(pointer:coarse)').matches)) cq.focus({ preventScroll: true }); } }
+    else if (d.act === 'tour') Tour.start(api0);
+    else if (d.act === 'skip') { var sk = $('.nc .nm', root) || $('.lh h1', root); if (sk) { if (sk.nodeName === 'H1') sk.setAttribute('tabindex', '-1'); sk.closest('.nc,.lh').scrollIntoView({ block: 'center' }); sk.focus({ preventScroll: true }); } }
     else if (d.act === 'newsall') { S.newsAll = true; redraw(); }
     else if (d.act === 'rulepop') { dialog(C.rule.title, Rule.html(C.rule.text, C.rule.title), [{ label: '關閉', cls: 'dark', value: true }]); var ms = document.querySelectorAll('.modal .box'); ms[ms.length - 1].classList.add('wide'); }
     else if (d.cact === 'none') { S.csel = {}; redraw(); }
@@ -1590,25 +2187,30 @@ function Shop(opt) {
     else if (d.act === 'reprint') { if (S.view === 'cart') readForm(); opt.reprint(S.form || {}); }
     else if (d.act === 'rules') {
       var s = C.set;
-      dialog('借用須知', '<ol style="margin:0;padding-left:20px;line-height:1.8">' + allNotes(s).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
+      dialog('借用須知', '<ol style="margin:0;padding-left:20px;line-height:1.8" class="noteol">' + allNotes(s).map(noteLi).join('') +
         '</ol><p class="muted" style="font-size:14px">流程：選器材 → 填寫並列印申請單 → 教師簽名或單位簽章 → 帶到中心取件。</p>');
     }
     else if (d.dp) pickDate(d.dp);
+    else if (d.free) freeDates(d.free);
     else if (t.id === 'submit') submit(t);
   });
   root.addEventListener('input', function (e) {
-    if (e.target.id === 'f_dept') { readForm(); return; }
-    if (e.target.id === 'q') { S.q = e.target.value; clearTimeout(S._qt); S._qt = setTimeout(function () { S.view = 'list'; redraw(); var q = $('#q', root); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 250); }
+    if (e.target.id === 'f_dept') { readForm(); recheck(e); return; }
+    if (e.target.id === 'hq') { HS.q = e.target.value; clearTimeout(HS.t); HS.t = setTimeout(HS.draw, 120); return; }
+    if (e.target.id === 'q') { S.q = e.target.value; if (NX && S.q.trim()) S.cat = '全部'; clearTimeout(S._qt); S._qt = setTimeout(function () { S.view = 'list'; redraw(); var q = $('#q', root); if (q && document.activeElement !== q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); }
+    else if (S.tried && S.view === 'cart') recheck(e);
   });
   root.addEventListener('change', function (e) {
     var id = e.target.id;
+    if (id === 'agree' || id === 'f_isext') recheck(e);
     if (e.target.dataset.csel != null) { readForm(); if (e.target.checked) S.csel[e.target.dataset.csel] = true; else delete S.csel[e.target.dataset.csel]; redraw(); return; }
     if (e.target.dataset.cact === 'all') { readForm(); S.csel = {}; if (e.target.checked) S.cart.forEach(function (x) { S.csel[x.c] = true; }); redraw(); return; }
     if (e.target.dataset.cqi != null) { readForm(); var x = S.cart[Number(e.target.dataset.cqi)], L3 = lim(x.c), v = Number(e.target.value) || 1; if (v > L3) toast(item(x.c).name + ' 最多只能借 ' + L3 + ' 台', true); x.q = Math.max(1, Math.min(L3, v)); save(); redraw(); }
   });
 
   // 先用上次存下的器材資料立刻顯示，同時向伺服器拿最新的；有不同再更新畫面
-  var api0 = { reload: function () { S.avail = null; loadAvail(); }, go: go, show: show, set: function () { return C.set; }, news: function () { return C.news || []; }, today: function () { return C.today; } };
+  var api0 = { reload: function () { S.avail = null; loadAvail(); }, go: go, show: show, set: function () { return C.set; }, news: function () { return C.news || []; }, today: function () { return C.today; },
+    nav: navState, ready: function () { return S.view === 'list' && !S.cart.length && !$('#mega'); }, state: function () { return { view: S.view, start: S.start, end: S.end, count: S.cart.length }; }, hours: function () { return C.set['紙本單繳交期限'] || 24; } };
   // 後台代填用另一份（總數包含「不可借」的器材）
   var CK = opt.catalog ? 'catalogStaff' : 'catalog';
   var saved = null; try { saved = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
@@ -1620,6 +2222,7 @@ function Shop(opt) {
     draw();
     if (opt.nav) opt.nav(navState(), true);
     if (S.start && S.end) loadAvail();
+    if (NX) Tour.auto(api0);
   }
   var now = new Date(), today0 = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   // 器材清單已經跟著頁面一起來了：直接顯示，不用再向伺服器拿一次
@@ -1655,7 +2258,7 @@ function showPrint(form, opts) {
   document.body.classList.add('pform');
   pr.innerHTML = '<div class="printbar"><div class="wrap">' + (opts.back ? '<button class="link" id="pback" style="font-size:15px;min-height:44px">‹ ' + esc(opts.backLabel || '返回') + '</button>' : '') +
     '<div class="msg" role="status">' + (opts.msg || '') + '</div>' + (opts.extra || '') +
-    '<button class="btn pri" id="pgo">' + ICON.print + '列印／另存 PDF</button></div></div><div class="printarea" id="parea"></div>';
+    '<button class="btn pri" id="pgo">' + ICON.print + '列印／另存 PDF</button><div class="whk"><i class="a"></i>印出後請填寫<i class="l"></i>歸還器材時再填<span>顏色只是提示，不會印出來</span></div></div></div><div class="printarea whon" id="parea"></div>';
   PrintForm.render($('#parea', pr), form);
   window.scrollTo(0, 0);
   showPrint.wait = !!opts.guard;   // 還沒按列印：關閉或離開前先提醒
