@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>系統結構、詳細功能｜特殊器材借用系統</title>
+<meta name="description" content="特殊器材借用系統由哪些功能組成、資料存在哪裡、誰可以做什麼，以及每項功能怎麼用。"><meta name="theme-color" content="#04080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%2300517d'/%3E%3Cpath d='M19 17h26a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H36v5h6v5H22v-5h6v-5h-9a5 5 0 0 1-5-5V22a5 5 0 0 1 5-5z' fill='%23fff'/%3E%3Ccircle cx='52' cy='12' r='10' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+
+<style>
+:root{--ink:#0b1216;--mu:#5d6a72;--ln:#e3e7ea;--sf:#f2f4f5;--bl:#00517d;--sky:#0f86c9;--rd:#c8102e;--bg:#04080b;--ok:#0f7d64;--okt:#0a5f4c;--okb:#e2f3ef;--nob:#fbe8eb;--f:"Noto Sans TC","Source Han Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--e:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--f);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}li{list-style:none}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}:focus-visible{outline:3px solid #5cc2f3;outline-offset:3px}b{font-weight:700}
+p{text-wrap:pretty}h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.16;text-wrap:balance;font-feature-settings:"palt"}h2{font-size:clamp(34px,4.5vw,62px)}h3{font-size:clamp(24px,2.2vw,31px);line-height:1.3}
+.w{width:min(1280px,100% - 48px);margin-inline:auto}.pn{background:#fff;border-radius:48px;overflow:clip;position:relative}.mu{color:var(--mu)}
+.bt{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;font-weight:500;background:var(--ink);color:#fff;transition:transform .35s var(--e),background .2s,box-shadow .35s}.bt:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(4,20,32,.2);background:var(--bl)}.bt:active{transform:scale(.96);transition-duration:.08s}
+nav{position:fixed;z-index:20;top:16px;left:50%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:7px 7px 7px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 30px rgba(0,15,25,.16);white-space:nowrap}nav .lg{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:-.02em}nav .lg svg{width:30px;flex:none}nav .in{display:flex;font-size:16px;color:var(--mu);font-weight:500}nav .in a{padding:6px 14px;border-radius:99px;transition:.2s}nav .in a:hover{background:var(--sf);color:var(--ink)}nav .bt{min-height:44px;padding:0 22px;font-size:16px;background:var(--bl)}nav .bt:hover{background:var(--sky)}
+/* 結構圖 */
+.mp{width:min(1500px,100% - 48px);margin:92px auto 0;display:grid;grid-template-columns:372px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:16px;height:clamp(640px,100vh - 112px,900px)}
+.sd{border-radius:36px;padding:32px 28px 24px;display:flex;flex-direction:column}.sd h1{font-size:46px}.sd>p{color:var(--mu);margin-top:10px;line-height:1.6}
+.ix{margin-top:18px;display:grid;gap:2px;margin-inline:-10px}.ix button{display:flex;align-items:center;gap:12px;width:100%;padding:5px 12px;border-radius:14px;font-weight:500;font-size:18px;transition:background .2s}.ix i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;transition:transform .35s var(--e)}.ix .d i{border-radius:4px;background:var(--ink)}.ix em{margin-left:auto;font-style:normal;color:var(--mu);font-weight:500}.ix button:hover,.ix .on{background:var(--sf)}.ix button:hover i,.ix .on i{transform:scale(1.35)}
+.dt{margin-top:12px;border-top:1px solid var(--ln);padding-top:16px;flex:1;min-height:0;overflow:auto;scrollbar-width:thin}.dt img{width:100%;aspect-ratio:520/236;object-fit:cover;object-position:0 0;border-radius:16px;border:1px solid var(--ln);margin-bottom:14px}.dt h3{font-size:23px}.dt p{line-height:1.65;margin-top:6px;color:#3f4b53}.dt dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:14px;align-items:start}.dt dt{color:var(--mu);font-size:16px;line-height:30px;margin:0;border:0;padding:0;flex:none;overflow:visible}.dt dd{display:flex;flex-wrap:wrap;gap:5px}.tg{background:var(--sf);border-radius:9px;padding:0 10px;font-size:15.5px;line-height:30px;font-weight:500;white-space:nowrap}.tg.w1{background:var(--bl);color:#fff}button.tg:hover{background:#dfe6ea}.lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.lk a{font-weight:500;font-size:16px;border-radius:99px;padding:7px 18px;background:var(--sf);transition:.2s}.lk a:hover{background:var(--bl);color:#fff}.lk a.p{background:var(--ink);color:#fff}.lk a.p:hover{background:var(--bl)}
+.dk{background:#070d11;border-radius:36px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #1c282f;color:#fff;display:flex;flex-direction:column}
+.sg{position:relative;flex:1;overflow:hidden}.sg canvas{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;display:grid;grid-template:100%/100%;place-items:center;transition:opacity .45s;will-change:transform}.nd:focus-visible{z-index:9}
+.nd i{width:10px;height:10px;border-radius:50%;background:var(--c);transition:transform .35s var(--e);grid-area:1/1}.nd.s i{border-radius:2px;width:9px;height:9px}.nd img{grid-area:1/1;width:62px;height:40px;max-width:none;object-fit:cover;object-position:0 0;border-radius:7px;box-shadow:0 0 0 1.5px var(--c);opacity:0;transform:scale(.3);transition:transform .45s var(--e),opacity .3s,width .45s var(--e),height .45s var(--e)}
+.nd.th img{opacity:1;transform:none}.nd.th i{opacity:0}.nd span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:16px;font-weight:500;line-height:1.3;padding:3px 9px;border-radius:8px;background:rgba(7,13,17,.86);opacity:0;transition:opacity .2s;pointer-events:none}.nd.th span{top:calc(100% + 4px)}
+.nd.hi{z-index:6}.nd.hi span{opacity:1}.nd.hi i{transform:scale(1.7)}.nd.hi.th img{transform:scale(1.25)}.nd.hi.th span{top:calc(100% + 9px)}.nd.lo{opacity:.2}.nd.off{opacity:0;pointer-events:none}
+.nd.cd{width:112px;height:104px;margin:-46px 0 0 -56px}.nd.cd img{width:108px;height:70px;opacity:1;transform:none;border-radius:10px;align-self:start}.nd.cd i{opacity:0}.nd.cd span{opacity:1;top:76px;background:none;padding:0}.nd.cd.hi img,.nd.cd.sel img{transform:scale(1.1);box-shadow:0 0 0 3px var(--c)}.nd.cd.hi span,.nd.cd.sel span{top:82px}.nd.cd.lo{opacity:.35}
+.nd.cd.sm{width:94px;height:86px;margin:-40px 0 0 -47px}.nd.cd.sm img{width:84px;height:54px}.nd.cd.sm span{top:56px}.nd.cd.sm.hi span,.nd.cd.sm.sel span{top:61px}.nd.q1 span{top:50%;left:30px;transform:translateY(-50%)}.nd.q2 span{top:50%;left:auto;right:30px;transform:translateY(-50%)}.nd.q3 span{top:auto;bottom:100%}.nd.rw span{opacity:1;top:50%;left:32px;transform:translateY(-50%);background:none;font-size:17px;padding:3px 0}.nd.rg span{opacity:1;font-size:17px;background:none;top:26px}.nd.rg.hi span,.nd.rw.hi span{color:#fff}.nd.rg i,.nd.rw i{transform:scale(1.4)}
+.sg.qs .nd:not(.s) span{opacity:0}.hb{position:absolute;left:0;top:0;white-space:nowrap;border-radius:99px;background:var(--c);color:#081016;font-weight:700;font-size:18px;line-height:1;padding:12px 18px;transition:opacity .45s,box-shadow .3s;z-index:3}.hb em{font-style:normal;font-weight:500;opacity:.6;margin-left:8px}.hb.d{border-radius:12px}.hb:hover,.hb.hi{box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 28%,transparent)}.hb.lo{opacity:.3}.hb.off{opacity:0;pointer-events:none}
+.bk{position:absolute;left:22px;top:20px;z-index:8;background:#fff;color:var(--ink);border-radius:99px;padding:8px 20px 8px 16px;font-weight:500;font-size:16px;transition:opacity .25s,transform .25s}.bk[hidden]{display:block;opacity:0;pointer-events:none;transform:translateX(-8px)}.bk:hover{background:#dbeaf3}
+.fw .le{grid-column:3;display:flex;gap:18px;font-size:15px;color:#a9b8c1;white-space:nowrap;min-height:0;align-self:start;line-height:1.98}.le span:before{content:"";display:inline-block;width:26px;border-top:2.5px solid #dfe9ef;vertical-align:middle;margin-right:8px}.le span+span:before{border-top-style:dashed;border-color:#8fa2ad}
+.fw{border-top:1px solid #1c282f;padding:16px 24px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 22px;align-items:center}.fw div{grid-column:2/-1}.fw b{font-size:18px}.fw div{display:flex;gap:6px;flex-wrap:wrap}.fw button{padding:7px 16px;border-radius:99px;font-size:16px;font-weight:500;background:#17222a;color:#dbe5ea;transition:.2s;white-space:nowrap}.fw button:hover{background:#263640}.fw [aria-pressed=true]{background:#fff;color:var(--ink)}.fw p{grid-column:1/3;color:#b9c7cf;font-size:17px;min-height:1.75em}
+/* 段落 */
+.sec{margin-top:18px;padding:76px 64px 68px}.sec h2{font-size:clamp(30px,3.6vw,50px)}.sec h2+p{color:var(--mu);margin-top:14px;font-size:18px;max-width:40em}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:38px}.tb li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--ln);line-height:1.6}.tb b{font-size:18px}.tb small{display:block;font-size:16px;color:var(--mu)}
+.fl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px}.fl li{padding-right:26px;position:relative}.fl h3{display:inline-block;background:var(--bl);color:#fff;border-radius:99px;padding:9px 24px;font-size:22px;position:relative;z-index:1}.fl li:not(:last-child):before{content:"";position:absolute;left:0;right:0;top:23px;border-top:2.5px solid #c3d3dd}.fl li:not(:last-child):after{content:"";position:absolute;right:8px;top:18px;width:10px;height:10px;border:solid #8ba6b6;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}.fl p{margin-top:16px;line-height:1.65}.fl div{margin-top:18px;border-left:3px solid #e3a93a;padding:2px 0 2px 14px;line-height:1.6;font-size:16.5px;color:#3f4b53}.fl div b{display:block;color:var(--ink);font-size:18px}
+.pl{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--sf);border-radius:30px;padding:5px;margin-top:30px}.pl button{padding:8px 22px;border-radius:99px;font-weight:500;color:var(--mu);transition:.25s}.pl button:hover{color:var(--ink)}.pl [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(10,30,45,.12)}
+.rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:26px}.rl li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ln);font-weight:500;line-height:1.6;transition:color .3s;min-height:76px}.rl i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bl);display:grid;place-items:center;transition:.3s}.rl i:after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1.500px) rotate(-45deg)}.rl .no{color:#7a878f}.rl .no i{background:#e3e7ea}.rl .no i:after{width:10px;height:0;border-width:0 0 2.5px;border-color:#8b979e;transform:none}
+.nm{background:var(--bl);color:#fff}.nm ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px;margin-top:46px}.nm b{display:block;font-size:clamp(46px,5vw,72px);line-height:1;letter-spacing:-.04em}.nm b small{font-size:.36em;letter-spacing:0;margin-left:8px;font-weight:500}.nm h3{font-size:21px;margin-top:14px}.nm p{color:#d3e6f1;margin-top:4px;line-height:1.65}
+/* 詳細功能 */
+.ft{margin-top:120px;display:grid;grid-template-columns:196px minmax(0,1fr);gap:0 56px;position:relative}.ft>h2{grid-column:1/-1;color:#fff;margin-bottom:46px}.ft>h2 i{font-style:normal;display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#7fc4ea;margin-right:.32em;vertical-align:.1em}
+.sn{position:sticky;top:110px;align-self:start;color:#94a4ae;font-weight:500}.sn a{display:flex;justify-content:space-between;align-items:center;padding:7px 0;transition:color .2s;gap:10px}.sn a:after{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #5f707a;transition:.3s;flex:none}.sn a:hover,.sn .on{color:#fff}.sn .on{font-weight:700}.sn .on:after{background:#7fc4ea;box-shadow:0 0 0 5px rgba(127,196,234,.22)}
+.ln{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.ln path{fill:none;stroke:#7fc4ea;stroke-width:1.5;opacity:.75}
+.fc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.fc article{background:#fff;border-radius:36px;padding:34px 34px 0;grid-column:span 6;overflow:hidden;display:flex;flex-direction:column}.fc .h{grid-column:span 3}.fc .t{grid-column:span 2;padding:28px 26px 0}.fc article>p{margin-top:8px;max-width:40em;color:#3f4b53}.fc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin-top:16px;font-size:16.5px;line-height:1.65}.fc dt{font-weight:700;color:var(--bl);white-space:nowrap}.fc .t>a{margin-bottom:26px}.fc .t dl{grid-template-columns:minmax(0,1fr);gap:0}.fc .t dt:not(:first-child){margin-top:8px}.fc article>a{align-self:flex-start;margin-top:18px;font-weight:500;font-size:16px;background:var(--sf);border-radius:99px;padding:7px 18px;transition:.2s}.fc article>a:hover{background:var(--bl);color:#fff}.im{margin-top:26px;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 -2px 40px rgba(0,40,65,.1);flex:1;min-height:0}.im img{width:100%;height:auto}.big .im{max-height:470px}.h .im{max-height:300px}.t .im{height:190px;flex:none;margin-top:auto;translate:0 0}.t .im.top{margin-top:26px}
+.nx{color:#fff;padding:110px 0 30px;text-align:center}.nx div{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}.nx .bt{background:#fff;color:var(--ink)}.nx .bt:hover{background:#dbeaf3}.nx .bt.b{background:var(--bl);color:#fff}.nx .bt.b:hover{background:var(--sky)}footer{color:#8d9ca6;text-align:center;padding:30px 24px 60px;font-size:16px}
+.mn{display:grid;grid-template-columns:1.5fr 1fr;gap:0 56px;margin-top:52px;background:var(--sf);border-radius:30px;padding:34px 38px 38px}.mn h3{font-size:23px}.mn p{margin-top:8px;color:#3f4b53}.mn dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin-top:18px;line-height:1.65}.mn dt{font-weight:700;white-space:nowrap}.mn dd{color:#3f4b53}.mn ul{margin-top:12px;display:grid;gap:12px}.mn li{padding-left:18px;position:relative;line-height:1.65;color:#3f4b53}.mn li:before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--bl)}.fc .t dl{margin-bottom:26px}
+.ac{display:none}
+@media(max-width:1080px){.mn{grid-template-columns:minmax(0,1fr);gap:34px}}@media(max-width:860px){.mn{padding:26px 22px 28px;margin-top:34px;border-radius:24px}.mn dl{grid-template-columns:minmax(0,1fr);gap:0}.mn dd{margin-bottom:12px}}
+@media(max-width:1180px){.mp{grid-template-columns:320px minmax(0,1fr)}.sd{padding:26px 22px 20px}.rl{grid-template-columns:repeat(2,minmax(0,1fr))}.fl{grid-template-columns:1fr 1fr;gap:44px 0}.fl li:nth-child(2):before,.fl li:nth-child(2):after{display:none}.ft{grid-template-columns:170px minmax(0,1fr);gap:0 34px}}
+@media(max-width:1080px){.mp{display:block;height:auto}.dk{margin-top:10px}.sg{flex:none;height:min(62vw,520px)}.nd{pointer-events:none}.nd.th img{opacity:0}.nd.th i{opacity:1}.dt,.ix,.le,.bk{display:none!important}.ac{display:grid;gap:10px;width:min(1500px,100% - 48px);margin:10px auto 0}.ac>details{background:#fff;border-radius:28px;padding:0 22px}.ac summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px}.ac summary::-webkit-details-marker{display:none}.ac>details>summary{padding:18px 0;font-weight:700;font-size:21px}.ac summary>i{width:15px;height:15px;border-radius:50%;background:var(--c);flex:none}.ac summary:after{content:"";margin-left:auto;width:10px;height:10px;flex:none;border:solid #8b979e;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:.25s}.ac [open]>summary:after{transform:rotate(225deg) translate(-3px,-3px)}.ac summary em{font-style:normal;color:var(--mu);font-weight:500}.ac details details{border-top:1px solid var(--ln)}.ac details details summary{padding:13px 0;font-weight:500;font-size:18px}.ac .bd{padding-bottom:20px}.ac .bd img{border-radius:14px;border:1px solid var(--ln);width:min(100%,520px);aspect-ratio:520/338;object-fit:cover;object-position:0 0;margin-bottom:12px}.ac dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:12px}.ac dt{color:var(--mu);line-height:30px}.ac dd{display:flex;flex-wrap:wrap;gap:5px}}
+@media(max-width:860px){.w,.mp,.ac{width:calc(100% - 20px)}.pn{border-radius:34px}nav{left:10px;right:10px;transform:none;justify-content:space-between;top:10px}nav .in{display:none}.mp{margin-top:84px}.sd{border-radius:30px}.sd h1{font-size:40px}.dk{border-radius:30px}.sg{height:400px}.hb{font-size:16px;padding:10px 13px}.hb em{margin-left:5px}.fw{grid-template-columns:minmax(0,1fr);padding:16px 16px 18px;gap:10px}.fw div,.fw p{grid-column:1}.fw p{min-height:5.25em}.sec{padding:44px 20px 38px;margin-top:10px}.tb{grid-template-columns:minmax(0,1fr);margin-top:24px}.tb li{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}.fl li{padding:0}.fl li:before,.fl li:after{display:none}.rl{grid-template-columns:minmax(0,1fr)}.rl li{min-height:0}.nm ul{grid-template-columns:1fr 1fr;gap:34px 18px}.ft{margin-top:76px;grid-template-columns:minmax(0,1fr)}.ft>h2{margin-bottom:26px}.sn,.ln{display:none}.fc{gap:10px}.fc article,.fc .h,.fc .t{grid-column:span 6;border-radius:30px;padding:26px 20px 0}.nx{padding-top:80px}}
+@media(max-width:360px){nav{padding-left:12px;gap:8px}nav .lg{gap:8px}nav .bt{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ==== 結構圖那一整區 ==== */
+.hb b{font:inherit}
+
+body{--ff:var(--f);--fh:"Noto Serif TC","Source Han Serif TC",serif;font-family:var(--ff)}h1,h2,h3,.nm b{font-family:var(--fh);letter-spacing:0}h1,h2{font-weight:600}h3{font-weight:700}.nm b{font-weight:500;letter-spacing:-.02em}.nm b small{font-weight:500}
+nav .in a[aria-current]{background:var(--sf);color:var(--ink);font-weight:700}@view-transition{navigation:auto}nav{view-transition-name:nav}
+/* 詳細功能分四組 */#feat{--g-n:#7fc4ea;--g-a:#f2bf5b;--g-g:#a9d483;--g-s:#bcb6f5;grid-template-columns:206px minmax(0,1fr)}.gp h2{color:#fff}.gp h2 i{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--c);margin-right:.32em;vertical-align:.1em}.gp>p{color:#a9b8c1;font-size:18px;margin:12px 0 34px}.gp+.gp{margin-top:120px}.sn{max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:none;padding-right:8px}.sn a{padding:4px 0}.sn .gh{color:#fff;font-weight:700;font-size:18px;padding:9px 0;border-top:1px solid #22303a}.sn .gh:after{display:none}.sn .gh em{font-style:normal;font-weight:500;color:#94a4ae}.sn .gh:hover{color:var(--c)}.sn>div>div{display:none;padding-bottom:12px}.sn .op>div{display:block}.sn .op .gh{color:var(--c)}.sn .on:after{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 24%,transparent)}.ln path{stroke:var(--c)}.gj{display:none}@media(max-width:860px){#feat{grid-template-columns:minmax(0,1fr)}.gj{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}.gj a{color:#dbe5ea;background:#17222a;border-radius:99px;padding:7px 15px;font-weight:500;font-size:16px}.gp>p{margin-bottom:22px}.gp+.gp{margin-top:76px}}
+.jp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:34px 0 16px}.jp a{color:#dbe5ea;background:#17222a;border-radius:99px;padding:8px 20px;font-weight:500;font-size:16px;transition:.2s}.jp a:hover{background:#fff;color:var(--ink)}
+.n{background:var(--pg);color:var(--tx)}
+.m1{--pg:#00416a;--tx:#fff;--mut:#a9cbe0;--li:rgba(255,255,255,.26);--sd:#00416a;--sdt:#fff;--dg:#00131f;--dtx:#fff;--ac:#fff;--act:#00304e;--nm:#00131f;--nmt:#fff;--mt:#0b5a8c;--g-n:#74c7f5;--g-a:#ffc14a;--g-g:#a3dc84;--g-s:#c3b9ff;--g-d:#fff;--st:#2c5873;--mv:#fff}
+.n .pn{border-radius:0;background:none}.n .mp{width:100%;margin:0;gap:0;height:clamp(700px,100vh,1040px)}
+.n .sd{padding:100px 28px 22px;background:var(--sd);color:var(--sdt);border-right:1px solid var(--li)}.n .sd h1{font-size:54px;line-height:1.1}.n .sd>p,.n .dt p,.n .dt .mu,.n .dt dt{color:inherit}.n .sd>p{opacity:.8}
+.n .ix{margin:20px 0 0;gap:0}.n .ix button{border-radius:0;padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent);font-weight:500;gap:14px}.n .ix i{border-radius:0;width:11px;height:11px}.n .ix .d i{background:currentColor;border-radius:0}.n .ix em{color:inherit;font-feature-settings:"tnum"}.n .ix button:hover,.n .ix .on{background:none;font-weight:700}.n .ix button:hover i,.n .ix .on i{transform:none;box-shadow:0 0 0 3px var(--sd),0 0 0 4.5px currentColor}
+.n .dt{margin-top:0;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent);scrollbar-color:currentColor transparent}.n .dt img{border-radius:0;border:0}.n .dt h3{font-size:25px}
+.n .tg{border-radius:0;background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 45%,transparent)}.n .tg.w1{background:var(--sdt);color:var(--sd);box-shadow:none}.n button.tg:hover{background:var(--sdt);color:var(--sd)}
+.n .lk{gap:20px}.n .lk a,.n .lk a.p{border-radius:0;background:none;color:inherit;padding:0 0 2px;border-bottom:1.5px solid}.n .lk a:hover{border-bottom-width:3px;padding-bottom:.5px;background:none;color:inherit}
+.n .dk{border-radius:0;box-shadow:none;padding-top:80px;background:var(--dg);color:var(--dtx)}
+.n .hb,.n .hb.d{width:15px;height:15px;padding:0;border-radius:0;background:var(--c)}.n .hb b{position:absolute;left:23px;bottom:3px;white-space:nowrap;color:var(--dtx);font-size:20px;font-weight:500;line-height:1.2;text-shadow:0 0 5px var(--dg),0 0 5px var(--dg),0 0 3px var(--dg),0 0 3px var(--dg)}.n .hb em{font-size:14px;margin-left:5px;vertical-align:6px;opacity:.75;font-weight:500}.n .hb:hover,.n .hb.hi{box-shadow:0 0 0 4px var(--dg),0 0 0 5.5px var(--c)}
+.n .hb:before{content:"";position:absolute;inset:-14px -110px -14px -14px}
+.n .nd i{border-radius:0;width:6px;height:6px}.n .nd.s i{width:8px;height:8px;background:var(--dg);box-shadow:inset 0 0 0 1.5px var(--c)}.n .nd.s.hi i{background:var(--c)}.n .nd img{border-radius:0!important;box-shadow:0 0 0 1px var(--c)}.n .nd.cd.hi img,.n .nd.cd.sel img{transform:none;box-shadow:0 0 0 3px var(--c)}.n .nd.cd.hi span,.n .nd.cd.sel span{top:76px}.n .nd.cd.sm.hi span,.n .nd.cd.sm.sel span{top:58px}.n .nd span{color:var(--dtx);background:none;font-weight:500;text-shadow:0 0 5px var(--dg),0 0 5px var(--dg),0 0 3px var(--dg),0 0 3px var(--dg)}.n .nd.hi span{font-weight:700;color:var(--dtx)}
+.n .bk{border-radius:0;background:var(--dg);color:var(--dtx);box-shadow:inset 0 0 0 1px var(--dtx)}.n .bk:hover{background:var(--dtx);color:var(--dg)}
+.n .fw{border-top:1px solid color-mix(in srgb,var(--dtx) 24%,transparent);padding:0;grid-template-columns:minmax(0,1fr) auto;gap:0}.n .fw>b{display:none}.n .fw div{grid-column:1/-1;gap:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.n .fw button{border-radius:0;background:none;color:inherit;padding:13px 18px;border-right:1px solid color-mix(in srgb,var(--dtx) 24%,transparent);border-bottom:1px solid color-mix(in srgb,var(--dtx) 24%,transparent);font-weight:500;font-size:17px}.n .fw button:last-child{border-right:0}.n .fw button:hover{background:color-mix(in srgb,var(--dtx) 9%,transparent)}.n .fw [aria-pressed=true],.n .fw [aria-pressed=true]:hover{background:var(--dtx);color:var(--dg)}.n .fw p{grid-column:1;color:inherit;padding:11px 18px}.n .fw .le{grid-column:2;color:inherit;opacity:.8}.n .le span:before,.n .le span+span:before{border-color:currentColor;border-top-width:2px}
+@media(min-width:1081px){.n .mp{grid-template-columns:360px minmax(0,1fr)}}
+@media(max-width:1080px){.n .sd{border-right:0}.n .ac{width:100%;margin:0;gap:0}.n .ac>details{border-radius:0;background:none;border-bottom:1px solid var(--li);padding:0 28px}.n .ac summary>i{border-radius:0;width:12px;height:12px;background:var(--c)}.n .ac summary em,.n .ac dt{color:var(--mut)}.n .ac details details{border-color:var(--li)}.n .ac .bd img{border-radius:0;border:0}.n .tg.w1{background:var(--tx);color:var(--pg)}.n .fw .le{display:none}.n .fw p{grid-column:1/-1}.n .mp{height:auto}.n .dk{margin-top:0;padding-top:0}.n .nd.th i{opacity:1}}
+@media(max-width:860px){.n .sd{padding:92px 18px 28px}.n .ac>details{padding:0 18px}.n .fw div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.n .fw button{padding:11px 14px}.n .hb b{font-size:17px;left:19px}.n .hb{width:12px;height:12px}.n .hb em{font-size:13px}.jp{padding:22px 10px 12px}.jp a{padding:7px 15px}nav{gap:4px;padding-left:12px}nav .lg{font-size:0;gap:0}nav .in{display:flex;font-size:15.5px}nav .in a{padding:6px 9px}nav .in a:nth-child(4){display:none}nav .bt{padding:0 13px;font-size:15.5px}}
+@media(max-width:700px){nav .bt{display:none}nav{justify-content:flex-start}nav .in{flex:1;justify-content:space-evenly}}@media(max-width:350px){nav .in{font-size:14.5px}nav .in a{padding:6px 7px}}
+@media(max-width:860px){.n .hb b{left:50%;bottom:auto;top:15px;transform:translateX(-50%)}.n .hb:before{inset:-14px -40px -26px}}p,dd,.sh td,.c7 div{text-wrap:pretty}/* 黑體標題、宋體內文 */h1,h2,h3,.nm b,.nx b,.fs b,.big b{font-family:var(--f)!important;font-weight:700!important}h1,h2,h3{letter-spacing:0;font-feature-settings:normal}.nm b small{font-weight:500!important}p,dd,.fs em,.tb small,.fl div,.rl li{font-family:"Noto Serif TC","Source Han Serif TC","Songti TC",serif;font-weight:500}.fl div b,p b,dd b{font-weight:700}/* 手機也看得到三個頁面的切換 */
+@media(max-width:860px){nav{padding:6px;gap:0}nav .lg{font-size:0;gap:0;margin-left:8px}nav>.bt{display:none}nav .in{display:flex;flex:1;justify-content:space-around;font-size:16px}nav .in a{padding:8px 8px}nav .in [aria-current]{color:var(--ink);font-weight:700}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#00517d"/><path d="M19 17h26a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H36v5h6v5H22v-5h6v-5h-9a5 5 0 0 1-5-5V22a5 5 0 0 1 5-5z" fill="#fff"/><circle cx="52" cy="12" r="10" fill="#c8102e"/></symbol></svg>
+<nav><a class="lg" href="index.html" aria-label="特殊器材借用系統"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#lg"/></svg>特殊器材借用系統</a><div class="in"><a href="index.html">系統介紹</a><a href="structure.html" aria-current="page">結構與功能</a><a href="install.html">安裝教學</a></div><a class="bt" href="https://github.com/Lag-master/Equipment-Loan-System" target="_blank" rel="noopener">GitHub</a></nav>
+<main>
+<div class="n m1" id="zn"><section class="mp" id="map"><div class="pn sd"><h1>系統結構</h1><p>42 項功能分成 4 組，資料都存在同一份 Google 試算表。</p><div class="ix" id="ix"></div><div class="dt" id="dt" aria-live="polite"></div></div>
+<div class="dk"><div class="sg" id="sg"><canvas id="cv" aria-hidden="true"></canvas><button class="bk" id="bk" hidden>← 看全部</button></div><div class="fw"><b>一張借用單怎麼走</b><div id="fb"></div><p id="fp" aria-live="polite"></p><p class="le"><span>寫入資料</span><span>讀取資料</span></p></div></div></section>
+<div class="ac" id="ac"></div></div><div class="jp w"><a href="#data">資料存在哪裡</a><a href="#state">借用單的狀態</a><a href="#role">誰可以做什麼</a><a href="#auto">自動處理和安全</a><a href="#feat">詳細功能</a></div>
+<section class="pn w sec" id="data"><h2>資料存在哪裡</h2><p>安裝後，試算表裡會有 17 個工作表。平常都在後台改，不用打開試算表。</p><ul class="tb" id="tb"></ul><div class="mn"><div><h3>試算表上方的選單</h3><p>裝好後，試算表上方會多出「器材借用系統」選單，只有能編輯這份試算表的人看得到。</p><dl><dt>1. 初始化</dt><dd>安裝時按一次，建立工作表和第一個帳號。更新程式後也可以再按，會補上缺少的欄位。</dd><dt>2. 新增帳號</dt><dd>幫同仁建立後台帳號。只能從這裡新增，網頁上不能申請。</dd><dt>3. 修改帳號密碼</dt><dd>最高管理員自己忘記密碼時用。</dd><dt>4. 整理版面</dt><dd>欄寬或格式弄亂時，恢復整齊。</dd></dl></div><div><h3>打開試算表時要注意</h3><ul><li>工作表和標題列的名稱不要改，不然系統會找不到資料。</li><li>裡面有借用人的姓名和電話，不要設成公開，也不要共用給不相關的人。</li><li>想備份時，在 Google 試算表選「檔案」裡的「建立副本」。</li></ul></div></div></section>
+<section class="pn w sec" id="state"><h2>借用單的狀態</h2><p>承辦人在後台點交、點收，狀態就會跟著換。</p><ol class="fl"><li><h3>待處理</h3><p>借用人在線上送出，器材先保留。人已經在現場時，可以直接按「立即借出」。</p><div><b>逾期沒交紙本</b>自動取消，器材放回來給別人借。</div></li><li><h3>預訂</h3><p>收到簽章的紙本後按「通過預約」，等借用人來取件。</p><div><b>已取消</b>不借了就取消，之後還能「恢復預訂」。</div></li><li><h3>借出中</h3><p>勾選實際借出的編號和配件，確認紙本簽章後借出。</p><div><b>部分歸還</b>先還幾台也可以，剩下的留在同一張單。欠配件或證件還沒還，也會先記著。</div></li><li><h3>已歸還</h3><p>逐台點收，都沒問題就結案，紀錄留著。</p><div><b>歸還異常</b>寫下狀況，那一台改成「維修中」，處理完再結案。</div></li></ol></section>
+<section class="pn w sec" id="role"><h2>誰可以做什麼</h2><p>這是安裝後的預設值，最高管理員可以在「帳號與權限」逐項調整。</p><div class="pl" id="rp"></div><ul class="rl" id="rl"></ul></section>
+<section class="pn w sec nm" id="auto"><h2>自動處理和安全</h2><ul><li><b>24<small>小時</small></b><h3>紙本繳交期限</h3><p>送出後沒在期限內交紙本就自動取消。週末和不開放的日子不算，期限可以改。</p></li><li><b>15<small>分鐘</small></b><h3>按錯可以復原</h3><p>借出、取消、刪除這類動作，15 分鐘內能按「復原」。</p></li><li><b>5<small>次</small></b><h3>密碼輸錯就暫停</h3><p>連續輸錯 5 次，暫停登入 15 分鐘，次數和時間可以改。密碼只存加密後的亂碼。</p></li><li><b>60<small>分鐘</small></b><h3>閒置自動登出</h3><p>後台放著沒動就登出，時間可以改成 10 到 240 分鐘。</p></li><li><b>12<small>個月</small></b><h3>提醒清除舊電話</h3><p>結案太久、還留著電話的借用單會列出來，要不要清除由管理者決定。</p></li><li><b>3<small>點多</small></b><h3>每天凌晨整理一次</h3><p>清掉過期的申請和太舊的操作紀錄，不用自己動手。</p></li></ul></section>
+<section class="w ft" id="feat"><svg class="ln" id="ln" aria-hidden="true"><path/></svg><div class="sn" id="sn"></div><div><div class="gj" id="gj"></div><div id="gs"></div></div></section>
+<section class="nx w"><h2>想自己裝一套？</h2><div><a class="bt b" href="install.html">安裝教學</a><a class="bt" href="index.html">回系統介紹</a><a class="bt" href="https://github.com/Lag-master/Equipment-Loan-System" target="_blank" rel="noopener">GitHub</a></div></section>
+</main><footer>個人作品，頁面中的人名和資料皆為虛構。</footer><script>{
+const T=k=>`img/t-${k}.webp`,$=i=>document.getElementById(i),Q=(s,e=document)=>[...e.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 四組功能與試算表：代號、名稱、顏色、位置、說明
+const G=[['n','借用人','#7fc4ea',.215,.245,'借用人用手機或電腦打開申請頁就能用，不用登入。'],['a','每天處理','#f2bf5b',.785,.245,'承辦人和工讀生每天在後台做的事。'],['g','器材、盤點、統計','#a9d483',.785,.765,'管理有哪些器材、每一台的狀況、借用情形和 AI 選器材。'],['s','後台設定','#bcb6f5',.215,.765,'公告、申請單、辦法、帳號和外觀，換成自己單位的。'],['d','Google 試算表','#ffffff',.5,.505,'所有資料都在這 17 個工作表。點一個，看哪些功能會用到。']];
+// 工作表：代號、名稱、放什麼、在哪裡改
+const S=[["A","待處理申請","線上送出、還沒處理的申請。","後台「待處理申請」"],
+["L","借用單","每張借用單一列：誰借、借哪一台、什麼時候還。","點交、點收時自動寫入"],
+["I","器材","器材名稱、類別、說明和附帶配件。","後台「器材管理」"],
+["U","器材單位","每一台的編號、狀態和位置。","後台「器材管理」和「盤點」"],
+["P","器材照片","每項器材第 2 張以後的照片。","後台「器材管理」"],
+["T","教學","影片、文件和網站的教學連結。","後台「器材管理」"],
+["N","公告","公告內容，以及開始和結束日期。","後台「公告」"],
+["F","申請單版本","紙本申請單的文字，每次更換都留一版。","後台「紙本申請單」"],
+["R","辦法章程","借用辦法，每次更換都留一版。","後台「辦法章程」"],
+["D","申請單位","單位名稱、上層單位和別名。","後台「申請單位」"],
+["E","學期","每學期的開始和結束日期，統計會用到。","後台「學期設定」"],
+["C","不開放借用日","國定假日、休息日。","後台「學期設定」"],
+["X","帳號","後台帳號和角色，密碼只存亂碼。","新增帳號在試算表的選單"],
+["H","頭像","每個帳號選好的頭像。","後台「我的帳號」"],
+["M","權限","18 項功能，各角色能不能用。","後台「帳號與權限」"],
+["S","設定","外觀、中心資訊、期限和登入安全。","後台「外觀設定」和「安全與隱私」"],
+["G","操作紀錄","誰在什麼時候改了什麼。","自動寫入，預設留最近 1000 筆"]];
+// 功能：代號、組別、名稱、說明、寫入、讀取、平常就露出縮圖
+const F=[["n1","n","申請頁首頁","選好借用日期，每項器材就顯示還能借幾台，也看得到公告。","","IUPALNSC",1],
+["n2","n","器材介紹","照片、附帶配件、教學，還有常一起借的器材。","","IPTU",1],
+["n3","n","填寫借用申請","選好的器材一次填完資料送出，不用登入。","A","IUDCLS",1],
+["n4","n","列印申請單","送出後印出申請單，給老師或單位簽章。","","ASEF",0],
+["n5","n","找回、重印申請單","用姓名和電話找回還沒處理的申請，重新列印。","","AEF",0],
+["n6","n","使用教學","所有器材的教學影片和文件，借之前就能看。","","TI",0],
+["n7","n","手機版、深色模式","手機打開就能用，不用安裝。","","S",0],
+["x1","n","問 AI 怎麼選器材","說出想做什麼，AI 依現有器材和可借台數推薦。","","IUALS",1],
+["d0","a","登入後台","每個人用自己的帳號登入，看得到的功能不一樣。","XG","MS",0],
+["a0","a","今日總覽","今天有幾張要處理、幾張到期或逾期，一眼看完。","","AL",1],
+["h3","a","待處理申請","收到紙本後通過預約，或現場直接借出。","ALG","US",1],
+["h4","a","取件點交","勾選實際借出的編號和配件，留下時間和同仁。","LG","UIS",0],
+["h5","a","歸還點收","逐台、逐項配件點收，有異常就寫下來。","LUG","I",0],
+["h6","a","借用單內容","一張單的所有資料，可以重印、延期或取消預訂。","LG","UIF",0],
+["a1","a","借用總清單","所有借用單，可以依狀態、日期和單位找。","","L",1],
+["a2","a","代訂借用單","電話或現場預約，由同仁直接建立。","LG","IUDA",0],
+["a3","a","預訂行事曆","用月曆、週曆或甘特圖看哪幾天被借走。","","L",1],
+["a4","a","器材反查","給日期，反過來找那幾天還能借什麼。","","IUAL",0],
+["a5","a","逾期與部分歸還","先還幾台也可以，沒還的留在同一張單。","LUG","I",0],
+["a6","a","異常結案","修好或賠償完成後，再把借用單結案。","LG","",0],
+["a8","a","手機版後台","人不在位子上，也能用手機點交和點收。","","AL",0],
+["g1","g","器材管理","新增、修改器材，設定附帶配件和每單限借。","IG","UL",1],
+["g2","g","照片和教學","放多張照片，加上影片、文件的教學連結。","IPTG","",0],
+["g3","g","每一台的資料","編號、財產編號、位置和狀態，像試算表一樣改。","UG","I",0],
+["g4","g","批次上架、下架","一次處理多項器材。借過的不能刪，可以下架。","IG","UL",0],
+["g5","g","盤點","看每種狀態有幾台，現場直接改狀態。","UG","IL",1],
+["g8","g","加借配件","記憶卡、延長線這類小東西，取件時按一下就加入。","SG","L",0],
+["g6","g","統計報表","依學期或月份統計，和之前比較，可以列印。","","LIUED",1],
+["g7","g","使用率與報告摘要","哪些常被借、哪些很少用，還有寫好的摘要文字。","","LIUE",0],
+["s8","g","設定 AI 選器材","決定要不要上架，並準備一份器材現況給 AI 看。","SG","IUAL",0],
+["s1","s","公告","設定開始和結束日期，到期自動不顯示。","NG","",1],
+["s10","s","紙本申請單","改申請單上的文字，指定哪幾格由申請人填。","FSG","",1],
+["s2","s","辦法章程","上傳 Word 或直接改文字，舊版都留著。","RG","",0],
+["s4","s","學期與不開放日","學期日期、國定假日，以及週末能不能借還。","ECSG","",0],
+["s5","s","申請單位","分層管理，填上別名就搜尋得到。","DG","",0],
+["s6","s","外觀設定","換成自己單位的名稱、標誌、顏色和頁尾。","SG","",1],
+["s3","s","帳號與權限","停用帳號、重設密碼，決定每種角色能做什麼。","XMG","",1],
+["s11","s","測試帳號","用另一份模擬資料練習，不影響正式紀錄。","G","ISMTF",0],
+["s7","s","安全與隱私","登入保護、自動登出，和電話要留多久。","SG","",0],
+["a7","s","清除舊電話","結案很久的借用單，提醒清掉電話。","LG","S",0],
+["s9","s","我的帳號與頭像","選一個頭像，借還紀錄旁邊就認得出是誰。","H","X",0],
+["s12","s","使用導覽和按鈕說明","第一次用有人帶著看，忘了按鈕的用途也查得到。","","",0]];
+const W=[['送出申請',['n3'],[['n3','A']],'借用人送出後，資料寫進「待處理申請」，器材先幫他保留。'],['通過預約',['h3'],[['A','h3'],['h3','L']],'收到紙本後按「通過預約」，資料從「待處理申請」搬到「借用單」。'],['取件點交',['h4'],[['h4','L'],['h4','G']],'借出的編號、配件和同仁，寫進同一張借用單，也留一筆操作紀錄。'],['歸還點收',['h5'],[['h5','L'],['h5','U']],'歸還時間寫進借用單；有異常的那一台，在「器材單位」改成維修中。'],['統計',['g6'],[['L','g6']],'結案的借用單留著，統計報表直接從這裡算。']];
+const ft=k=>F.find(f=>f[0]===k),sh=k=>S.find(s=>s[0]===k),gp=k=>G.find(g=>g[0]===k),ed=s=>s[3].startsWith('後台')?`在${s[3]}改`:s[3];
+const use=f=>[...f[4]].map(k=>[k,1]).concat([...f[5]].map(k=>[k,0]));
+// 節點
+const sg=$('sg'),cv=$('cv'),cx=cv.getContext('2d'),nodes={},hubs={},rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};let w=0,h=0,mode='all',hov=null,sel=null,flow=-1,small=false,fi=0;
+const mk=(el,o)=>{sg.insertBefore(el,$('bk'));return Object.assign({el,x:0,y:0,tx:0,ty:0,a:0,ta:1,p:rnd(++fi)*6.28},o)};
+F.forEach(f=>{const e=document.createElement('button');e.className='nd';e.style.setProperty('--c',`var(--g-${f[1]})`);e.innerHTML=`<i></i><img src="${T(f[0])}" alt=""><span>${f[2]}</span>`;e.dataset.f=f[0];nodes[f[0]]=mk(e,{f,g:f[1],c:gp(f[1])[2]})});
+S.forEach(s=>{const e=document.createElement('button');e.className='nd s';e.style.setProperty('--c','var(--g-d)');e.innerHTML=`<i></i><span>${s[1]}</span>`;e.dataset.s=s[0];nodes[s[0]]=mk(e,{s,g:'d',c:'#ffffff'})});
+G.forEach(g=>{const e=document.createElement('button');e.className='hb'+(g[0]==='d'?' d':'');e.style.setProperty('--c',`var(--g-${g[0]})`);const n=g[0]==='d'?S.length:F.filter(f=>f[1]===g[0]).length;e.innerHTML=`<b>${g[1]}<em>${n}</em></b>`;e.dataset.g=g[0];g.n=n;hubs[g[0]]=mk(e,{g:g[0],c:g[2]})});
+const all=[...Object.values(nodes),...Object.values(hubs)];
+const place=()=>{const cd=!small&&mode!=='all'&&mode!=='d';
+ G.forEach(g=>{const o=hubs[g[0]],on=mode==='all'||mode===g[0];o.ta=on?1:0;o.el.classList.toggle('off',!on);o.tx=(mode==='all'?(small?[.24,.74,.68,.25,.5][G.indexOf(g)]:g[3]):cd?.335:.5)*w;o.ty=(mode==='all'?(small?[.17,.17,.86,.86,.51][G.indexOf(g)]:g[4]):.485)*h;
+  const L0=(g[0]==='d'?S:F.filter(f=>f[1]===g[0])).map(x=>nodes[x[0]]),n=L0.length;
+  L0.forEach((q,i)=>{const s=g[0]==='d',c=q.el.classList;
+   if(mode==='all'){const an=(i+.5)/n*6.283-.1,r=s?1:.72+.28*rnd(i*3+G.indexOf(g)*17),R=small?Math.min(w*.2,h*(w>600?.19:.135)):Math.min(w*.145,h*.215);q.tx=o.tx+Math.cos(an)*r*R*(s?1.02:1.18);q.ty=o.ty+Math.sin(an)*r*R*(s?.8:.95);q.ta=1;c.remove('cd','sm','rw','rg','off');c.toggle('th',!!(q.f&&q.f[6]));if(s){const k=Math.cos(an);c.toggle('q1',k>.22);c.toggle('q2',k<-.22);c.toggle('q3',Math.abs(k)<=.22&&Math.sin(an)<0)}}
+   else if(mode===g[0]){const an=i/n*6.283-1.571;q.ta=1;c.remove('off','th','rw','q1','q2','q3');if(s){q.tx=o.tx+Math.cos(an)*w*.35;q.ty=o.ty+Math.sin(an)*h*.37;c.add('rg')}else{q.tx=o.tx+Math.cos(an)*Math.min(w*(n>8?.272:.252),340);q.ty=o.ty+Math.sin(an)*h*(n>8?.4:.385);c.add('cd');c.toggle('sm',n>8)}}
+   else if(!s||!cd){q.ta=0;q.tx=o.tx;q.ty=o.ty;c.add('off');c.remove('cd','sm','rw','rg','q1','q2','q3')}})});
+ if(cd){const U=[...new Set(F.filter(f=>f[1]===mode).flatMap(f=>[...(f[4]+f[5])]))],V=S.filter(s=>U.includes(s[0]));S.forEach(s=>{const q=nodes[s[0]],i=V.indexOf(s),c=q.el.classList;c.remove('cd','rg','th','q1','q2','q3');if(i<0){q.ta=0;q.tx=w*.86;q.ty=h*.5;c.add('off');c.remove('rw')}else{q.ta=1;q.tx=w*.81;q.ty=h*(.5+(i-(V.length-1)/2)*Math.min(.082,.8/V.length));c.remove('off');c.add('rw')}})}
+ $('bk').hidden=mode==='all'};
+// 目前要亮的節點與連線
+const lit=()=>{if(flow>=0)return{n:new Set(W[flow][1].concat(W[flow][2].flat())),e:W[flow][2].map(([a,b])=>[a,b,1])};const k=hov||sel;if(!k)return null;
+ if(gp(k)&&!nodes[k]||k.startsWith('@')){const g=k.replace('@','');return{n:new Set((g==='d'?S:F.filter(f=>f[1]===g)).map(x=>x[0])),e:[],g}}
+ if(ft(k))return{n:new Set([k,...use(ft(k)).map(x=>x[0])]),e:use(ft(k)).map(([s,wr])=>wr?[k,s,1]:[s,k,0])};
+ const U=F.filter(f=>(f[4]+f[5]).includes(k)&&(mode==='all'||mode==='d'||f[1]===mode));return{n:new Set([k,...U.map(f=>f[0])]),e:U.map(f=>f[4].includes(k)?[f[0],k,1]:[k,f[0],0])}};
+let hl=null,pal={};const rp=()=>{const c=getComputedStyle($('zn'));['n','a','g','s','d'].forEach(k=>pal[k]=c.getPropertyValue('--g-'+k).trim());pal.st=c.getPropertyValue('--st').trim();pal.mv=c.getPropertyValue('--mv').trim()};rp();
+const paint=()=>{hl=lit();const k=hov||sel,focus=mode!=='all';sg.classList.toggle('qs',!focus&&flow<0&&!!k&&!!sh(k));Object.entries(nodes).forEach(([i,q])=>{const c=q.el.classList,on=hl&&hl.n.has(i);c.toggle('hi',!!on&&!(hl.g&&!focus));c.toggle('lo',!!hl&&!on);c.toggle('sel',sel===i)});Object.entries(hubs).forEach(([i,q])=>{q.el.classList.toggle('hi',!!hl&&hl.g===i);q.el.classList.toggle('lo',!!hl&&!!hl.g&&hl.g!==i)});
+ Q('#ix button').forEach(b=>b.classList.toggle('on',b.dataset.g===mode||(hl&&hl.g===b.dataset.g)||(k&&nodes[k]&&nodes[k].g===b.dataset.g)));info(k);if(RM)draw(0)};
+const tag=(k,wr)=>`<button class="tg ${wr?'w1':''}" data-go="${k}">${(sh(k)||[,(ft(k)||[])[2]])[1]}</button>`;
+const body=(k,link)=>{const f=ft(k);if(f)return`<img src="${T(k)}" alt="系統畫面：${f[2]}"><h3>${f[2]}</h3><p>${f[3]}</p><dl>${f[4]?`<dt>寫入</dt><dd>${[...f[4]].map(x=>tag(x,1)).join('')}</dd>`:''}${f[5]?`<dt>讀取</dt><dd>${[...f[5]].map(x=>tag(x,0)).join('')}</dd>`:''}</dl><div class="lk"><a class="p" href="#f-${k}">看說明</a></div>`;const s=sh(k),U=F.filter(f=>(f[4]+f[5]).includes(k));return`<h3>${s[1]}</h3><p>${s[2]}</p><p class="mu">${ed(s)}</p><dl><dt>寫入</dt><dd>${U.filter(f=>f[4].includes(k)).map(f=>tag(f[0],1)).join('')||'<span class="tg">自動或手動建立</span>'}</dd>${U.some(f=>f[5].includes(k))?`<dt>讀取</dt><dd>${U.filter(f=>f[5].includes(k)).map(f=>tag(f[0],0)).join('')}</dd>`:''}</dl>`};
+let last;const info=k=>{const g=k&&k.startsWith('@')?gp(k.slice(1)):!k&&mode!=='all'?gp(mode):null,id=g?'@'+g[0]:k||'';if(id===last)return;last=id;$('dt').innerHTML=g?`<h3>${g[1]}</h3><p>${g[5]}</p><dl style="grid-template-columns:1fr"><dd>${(g[0]==='d'?S:F.filter(f=>f[1]===g[0])).map(x=>tag(x[0],0)).join('')}</dd></dl>${g[0]==='d'?'':`<div class="lk"><a class="p" href="#g-${g[0]}">看這組的說明</a></div>`}`:k?body(k):'<p>滑過圖上的點，看它會用到哪些資料。</p><p>點一組，看裡面有哪些功能。</p><dl style="grid-template-columns:1fr"><dt>可以先看這幾個</dt><dd>'+['n3','h5','L'].map(k=>tag(k,0)).join('')+'</dd></dl>';$('dt').scrollTop=0};
+// 畫線
+const star=[...Array(70)].map((_,i)=>[rnd(i),rnd(i+90),rnd(i+200)]);
+const bez=(a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;return[mx-dy*.12,my+dx*.12]};
+const draw=t=>{const dpr=Math.min(devicePixelRatio||1,2);cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);cx.fillStyle=pal.st;star.forEach(s=>{cx.globalAlpha=.25+.45*s[2];cx.fillRect(s[0]*w,s[1]*h,1.6,1.6)});
+ const D=hubs.d;cx.lineCap='round';
+ if(D.a>.02&&mode==='all')G.slice(0,4).forEach(g=>{const o=hubs[g[0]];cx.globalAlpha=hl?.1:.34;cx.strokeStyle=pal[o.g];cx.lineWidth=1.4;cx.beginPath();cx.moveTo(D.x,D.y);cx.lineTo(o.x,o.y);cx.stroke()});
+ Object.entries(nodes).forEach(([i,q])=>{const o=hubs[q.g],a=Math.min(q.a,o.a);if(a<.02)return;const on=hl&&hl.n.has(i);cx.globalAlpha=a*(hl?(on?(hl.g?.95:.5):.09):.42);cx.strokeStyle=pal[q.g];cx.lineWidth=on&&hl.g?1.8:1.1;cx.beginPath();cx.moveTo(o.x,o.y);cx.lineTo(q.x,q.y);cx.stroke()});
+ const E=hl&&hl.e.length?hl.e:mode!=='all'&&mode!=='d'&&!small?F.filter(f=>f[1]===mode).flatMap(f=>use(f).map(([s,wr])=>wr?[f[0],s,1]:[s,f[0],0])):[],dim=!(hl&&hl.e.length);
+ E.forEach(([a,b,wr],i)=>{const A=nodes[a],B=nodes[b];if(!A||!B||Math.min(A.a,B.a)<.05)return;const c=pal[(A.f?A:B).g],m=bez(A,B);cx.globalAlpha=Math.min(A.a,B.a)*(dim?.14:wr?1:.62);cx.strokeStyle=c;cx.lineWidth=dim?1:wr?2.4:1.6;cx.setLineDash(wr?[]:[3,7]);cx.beginPath();cx.moveTo(A.x,A.y);cx.quadraticCurveTo(m[0],m[1],B.x,B.y);cx.stroke();cx.setLineDash([]);
+  if(!dim&&wr&&!RM){for(let j=0;j<2;j++){const u=(t/1700+j*.5+i*.13)%1,v=1-u,x=v*v*A.x+2*v*u*m[0]+u*u*B.x,y=v*v*A.y+2*v*u*m[1]+u*u*B.y;cx.globalAlpha=Math.sin(u*3.14);cx.fillStyle=pal.mv;cx.beginPath();cx.arc(x,y,3.6,0,6.3);cx.fill()}}});cx.globalAlpha=1};
+let vis=true,raf,pt=0;const step=t=>{const k=RM?1:1-Math.pow(.0025,Math.min(.05,(t-pt)/1000)*1.35);pt=t;all.forEach(q=>{const dr=RM||q.el.matches(':hover')?0:mode==='all'?4:1.5;q.bx=(q.bx??q.tx)+(q.tx-(q.bx??q.tx))*k;q.by=(q.by??q.ty)+(q.ty-(q.by??q.ty))*k;q.x=q.bx+Math.sin(t/2600+q.p)*dr;q.y=q.by+Math.cos(t/3100+q.p*1.7)*dr;q.a+=(q.ta-q.a)*k;q.el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`+(q.el.classList.contains('hb')?' translate(-50%,-50%)':'')});draw(t);if(vis&&!RM)raf=requestAnimationFrame(step)};
+const kick=()=>{if(RM){step(0);step(0)}};
+const size=()=>{const r=sg.getBoundingClientRect();w=r.width;h=r.height;small=innerWidth<=1080;const d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;if(small&&mode!=='all'){mode='all';sel=null}place();all.forEach(q=>{q.bx=q.tx;q.by=q.ty;q.a=q.ta});paint();kick()};
+const go=(m,k=null)=>{stopF();mode=m;sel=k;hov=null;place();paint();kick()};
+// 一張借用單怎麼走
+let ftm;const stopF=()=>{clearInterval(ftm);if(flow>=0){flow=-1;flowUI()}};const flowUI=()=>{Q('#fb button').forEach((b,i)=>b.setAttribute('aria-pressed',i===flow));$('fp').textContent=flow<0?'點一個步驟，看資料從哪裡寫到哪裡。':W[flow][3]};
+$('fb').innerHTML=W.map((x,i)=>`<button data-w="${i}">${i+1}　${x[0]}</button>`).join('');$('fb').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w;clearInterval(ftm);if(mode!=='all'){mode='all';place()}sel=hov=null;flow=flow===i?-1:i;flowUI();paint();kick()};flowUI();
+// 操作
+$('ix').innerHTML=G.map(g=>`<button data-g="${g[0]}" class="${g[0]}" style="--c:var(--g-${g[0]})"><i></i>${g[1]}<em>${g.n}</em></button>`).join('');
+const over=k=>{if(small||flow>=0||hov===k)return;hov=k;paint()};
+$('ix').onmouseover=e=>{const b=e.target.closest('[data-g]');if(b&&mode==='all')over('@'+b.dataset.g)};$('ix').onmouseleave=()=>over(null);$('ix').onclick=e=>{const b=e.target.closest('[data-g]');if(b)go(mode===b.dataset.g?'all':b.dataset.g)};
+const key=e=>{const b=e.target.closest('[data-f],[data-s],[data-g]');return b&&(b.dataset.f||b.dataset.s||'@'+b.dataset.g)};
+['mouseover','focusin'].forEach(v=>sg.addEventListener(v,e=>{const k=key(e);if(k&&(mode==='all'||!k.startsWith('@')))over(k)}));sg.addEventListener('mouseout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.nd,.hb'))over(null)});sg.addEventListener('focusout',()=>over(null));
+sg.onclick=e=>{const k=key(e);if(e.target.closest('#bk'))return go('all');if(!k){if(flow>=0){stopF();paint()}else if(sel){sel=null;paint()}return}if(k.startsWith('@')){const g=k.slice(1);if(small){const d=document.querySelector(`#ac [data-a="${g}"]`);d.open=true;d.scrollIntoView({behavior:RM?'auto':'smooth'});return}return go(mode===g?'all':g)}if(small)return;if(mode==='all')return go(nodes[k].g,k);sel=sel===k?null:k;paint()};
+$('dt').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const k=b.dataset.go;go(nodes[k].g,k)}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mode!=='all')go('all')});
+new ResizeObserver(size).observe(sg);new IntersectionObserver(x=>{const v=x[0].isIntersecting;if(v&&!vis){vis=true;pt=performance.now();raf=requestAnimationFrame(step)}else if(!v){vis=false;cancelAnimationFrame(raf)}}).observe(sg);size();if(!RM)raf=requestAnimationFrame(t=>{pt=t;step(t)});
+// 手機版清單
+$('ac').innerHTML=G.map(g=>`<details data-a="${g[0]}" style="--c:${g[0]==='d'?'currentColor':`var(--g-${g[0]})`}"><summary><i></i>${g[1]}<em>${g.n}</em></summary>${(g[0]==='d'?S:F.filter(f=>f[1]===g[0])).map(x=>`<details data-b="${x[0]}"><summary>${g[0]==='d'?x[1]:x[2]}</summary><div class="bd"></div></details>`).join('')}</details>`).join('');Q('#ac [data-b]').forEach(d=>d.ontoggle=()=>{const b=d.querySelector('.bd');if(d.open&&!b.innerHTML)b.innerHTML=body(d.dataset.b).replace(/<h3>.*?<\/h3>/,'').replace(/<(\/?)button/g,'<$1span')});
+// 資料表
+$('tb').innerHTML=S.map(s=>`<li><b>${s[1]}</b><p>${s[2]}<small>${ed(s)}</small></p></li>`).join('');
+// 權限
+const P=[["今日總覽、行事曆、器材反查",1,1],
+["借用總清單：查看",1,1],
+["借用總清單：看到借用人電話",1,0],
+["匯出借用紀錄（含個資）",1,0],
+["待處理申請：查看、轉成借出或預訂",1,1],
+["待處理申請：刪除",1,0],
+["代訂借用單（建立預訂）",1,1],
+["取消預訂、修改已建立的借用單",1,0],
+["取件借出、歸還點收",1,1],
+["標記器材異常",1,1],
+["異常結案",1,0],
+["器材管理",1,0],
+["器材教學",1,0],
+["盤點",1,1],
+["統計報表",1,0],
+["學期設定、不開放借用日",1,0],
+["公告、辦法章程、紙本申請單、申請單位、AI 選器材、安全與隱私",1,0],
+["外觀設定、中心資訊、頁尾",1,0]],R=['最高管理員','管理員','工讀生'];const rs=i=>{$('rp').innerHTML=R.map((r,k)=>`<button data-i="${k}" aria-pressed="${k===i}">${r}　${k?P.filter(p=>p[k]).length:18} 項</button>`).join('');$('rl').innerHTML=P.map(p=>{const y=!i||p[i];return`<li class="${y?'':'no'}"><i></i><span>${p[0]}${y?'':'<span class="mu" style="font-weight:400">（不能用）</span>'}</span></li>`}).join('')};rs(2);$('rp').onclick=e=>{const b=e.target.closest('[data-i]');if(b){rs(+b.dataset.i);$('rp').children[+b.dataset.i].focus({preventScroll:true})}};
+// 詳細功能：代號、版面、怎麼用、注意
+const X={n:[["n1","big","先選借用日期和歸還日期，每項器材就會顯示這段期間的可借台數。也可以點分類，或用名稱、用途搜尋。按器材上的「＋」就加入借用清單。","還沒選日期就按「＋」，會先請你選日期。顯示「已借完」的，換日期或改借別的。只能選一年內的日期。"],
+["n2","h","點器材圖片，看照片、附帶配件和使用教學，再按「加入借用清單」。","有些器材限制每張單最多借幾台，超過就不能再加。下方會列出常一起借的器材。"],
+["n3","h","打開借用清單，調整數量，填姓名、單位、電話和使用地點，勾選同意後送出。單位打簡稱也找得到。","用校內分機時，勾選「校內分機」就只要填 4 碼。同一支電話每小時最多送出 5 次，重複的申請會先提醒。"],
+["n4","big","送出後會直接出現申請單，畫面用黃色標出印出來要自己填的地方。印出來給老師或單位簽章，在期限內交到中心。","一頁可以列 5 項器材，超過會自動接到第 2 頁。預設 24 小時內要交，週末和不開放的日子不算。送出後 6 小時內可以把申請抽回來重填。"],
+["x1","big","在申請頁點「問 AI 怎麼選器材」，說出用途和日期。下圖是實際問答：大型擴音器那幾天借不到，AI 改推薦手提擴音器，並說明還有 2 台。","承辦人接上 AI 筆記本並上架後才會出現，借用人要登入 Google 才能用。AI 可能會說錯，能不能借以申請頁為準。"],
+["n5","t","點上方的「重印申請單」，填姓名和電話。有好幾張時，選其中一張。","要和申請時填的一樣，才找得到。"],
+["n6","t","在「借用說明」裡打開器材教學，依器材排好。","教學由承辦人在後台加入。"],
+["n7","t","用手機打開同一個網址就能申請。","頁首的按鈕可以換成淺色、跟著手機，或深色。"]],
+a:[["a0","big","登入後先看到這一頁。上方 5 個方塊是待處理申請、未提領、今天到期、已逾期和借出中的數量，點一下，下面的清單就只列出那一類。","待處理申請的方塊會直接帶到那一頁。結案很久、還留著電話的借用單，也會在這裡提醒。"],
+["h3","big","對照收到的紙本和畫面上的申請。還沒到借用日，按「通過預約」先建立預訂；人已經在現場，按「立即借出」直接打開取件畫面。","預設 24 小時內沒收到紙本會自動取消，這段期間器材先保留。按「立即借出」時台數不夠，系統會先提醒。"],
+["h4","h","系統會先勾好編號，要換一台就改勾別的。配件逐項核對，需要加借記憶卡、延長線，按一下就加入，再按「確認借出」。","要先勾選「已收到教師簽名或單位簽章的紙本」才能借出。按錯了，15 分鐘內可以復原。"],
+["h5","h","勾選這次還了哪幾台，核對配件，再按「完成點收」。有狀況就選「異常」，寫下說明。加借配件選「已歸還」「還沒還」或「遺失/損壞」。","標成異常的那一台會自動變成「維修中」，暫停借出。有收抵押證件的，記得還給對方。"],
+["a1","big","用上方的狀態按鈕分開看，也可以搜尋單號、姓名、單位或器材。點欄位標題可以排序，按「查看」打開那張單。勾選好幾張，就能一起匯出或取消預訂。","紅色是逾期沒還，黃色是借用日到了還沒取件。平常只列近 6 個月和還沒結案的，更早的按「載入更早的紀錄」。匯出的檔案有個人資料，請小心保管。"],
+["h6","h","打開任何一張單，都能看到借用人、日期、每一台和配件的狀態。上方可以「重印申請單」，或按「修改資料」改聯絡方式、延長歸還日期。","還沒取件的預訂可以改器材或取消，取消後也能「恢復預訂」。刪除只有最高管理員能用，15 分鐘內可以復原。"],
+["a2","h","填借用人和日期，勾選要借的編號，或直接輸入編號按 Enter 加入，再按「送出代訂」。清單太長時，勾選「只看能借的」。","一定要指定是哪一台，取件時就借這幾台。週末和休息日也能代訂。"],
+["a3","h","月曆看每天的借用；週曆看當天要取件、到期和逾期的單；甘特圖看每項器材哪幾天被借走。點色塊就打開那張單。","藍色是借出中，虛線框是預訂，紅色是逾期未還，灰色是已歸還。"],
+["a4","h","在「預訂行事曆」右邊選好日期，先看每一類還有幾項可借，再點進去看每項器材還剩幾台、被哪張單借走。","台數已經扣掉預訂，和還在紙本期限內的申請。確定要借，可以帶著這段日期直接代訂。"],
+["a5","h","取消勾選還沒還的那幾台，再按「完成點收」。剩下的留在同一張單，下次再點收。","器材都還了，但少了配件或證件還沒還，單子會先留著。之後補齊，再按「配件已補齊」結案。別人代還時，填歸還人的姓名和電話。"],
+["a6","h","器材修好或賠償完成後，打開那張「歸還異常」的借用單，按「異常結案」。","結案後，器材不會自動恢復借出，要到「器材管理」把狀態改回「可借」。"],
+["d0","h","輸入帳號和密碼登入。每種角色看到的選單不一樣。","連續輸錯 5 次會暫停 15 分鐘。忘記密碼，請最高管理員給一組臨時密碼。"],
+["a8","h","用手機打開後台網址登入，按左上角的選單切換功能，點交和點收都能做。","用完記得登出。閒置 60 分鐘也會自動登出。"]],
+g:[["g1","big","左邊選一項器材，右邊改名稱、類別、說明和附帶配件。有修改時，畫面下方會出現「儲存」。要加新的，按「新增器材」。","配件的名稱和數量要寫清楚，借出和歸還時會照著核對。代號建立後就不能改。借過的器材不能刪除，改用「下架」。"],
+["g2","h","按「新增照片」，一次可以選好幾張，第一張就是封面。再往下，在「教學」貼上影片、文件或網站的連結。","建議用邊長 900 像素以上的原圖。Google 雲端的文件，要設成「知道連結的任何人都能檢視」。"],
+["g3","h","廠牌、型號、財產編號、位置和狀態直接在表格裡改，再按「儲存」。多一台就按「新增一台」。","設成「內部用」的，申請頁看不到，只有代訂和取件時能用。有借用紀錄的不能刪除。"],
+["g5","h","在「器材管理」右上角切換到「盤點」。點上方的方塊，只看那種狀態的器材，也可以依類別、廠牌或位置找。","可以先按「匯出清單」，帶到現場核對。借出中的，要歸還後才能改狀態。"],
+["g8","h","在「器材管理」右上角切換到「加借配件」，加入常用的小東西，也能改名稱和順序。取件時就會出現對應的按鈕。","清單沒列到的，取件時也能自己輸入。改名或刪除，不會影響以前的借用單。"],
+["g4","h","按「批次選取」，勾選幾項器材，再一起「上架」「下架」或「刪除」。","下架後申請頁不再顯示，紀錄都留著，隨時可以重新上架。有借用紀錄的不能刪除。"],
+["s8","h","在「AI 選器材」按「建立並開始自動更新」，系統會另外建一份「器材現況」試算表。把它加進 AI 筆記本，再把筆記本的分享連結貼回來，選「上架」。","那份試算表只有器材說明，和未來 30 天每天可借幾台，沒有借用人資料。下架後，申請頁相關的地方都會隱藏。"],
+["g6","h","選學期、月份或自訂日期，會列出借用單、件次、平均天數和異常，並和上一期、去年同期比較。可以列印或下載。","用預計借用日計算，已取消的不算。學期的日期要先在「學期設定」填好。"],
+["g7","h","在「統計報表」往下捲。點欄位標題可以排序，看出哪些常借、哪些很少用。報告摘要按「複製文字」就能貼到報告裡。","不開放借用的日期不會算進使用率；設定週末不開放時，週末也不算。"]],
+s:[["s10","big","每一格都有編號，對應右邊的預覽。點編號就跳到那一格改文字，並選這一格由申請人還是中心填。也可以上傳改好的 Word，帶入名稱、日期和注意事項。","看過預覽，再按「更換成這一版」才會生效，舊版都留著可以換回來。紙本繳交期限和只在網頁顯示的注意事項，也在這一頁改。"],
+["s1","h","按「新增公告」，填標題、內容、開始和結束日期。可以選擇置頂，或在進入申請頁時跳出小視窗。","結束日期留空就會一直顯示。跳出的公告，借用人可以按「今天不再顯示」。"],
+["s2","h","上傳 Word 檔，或直接改條文。先看預覽，沒問題再按「更換成這一版」。","PDF 要先用 Word 開啟，另存成 .docx。舊版都會留著，可以改回來。"],
+["s3","big","上半部管帳號，可以改姓名和角色、停用，或按「重設密碼」給對方一組臨時密碼。下半部勾選管理員和工讀生各能做什麼。","只有最高管理員看得到這一頁。有人離職時，記得停用帳號。新增帳號要用試算表上方的選單。"],
+["s11","h","三種角色各可以建立一個測試帳號。用它從同一個入口登入，看到的是另一份模擬資料，可以放心練習或試改設定。","登入後，畫面外圍會有橘色框，提醒現在是測試。玩亂了，按「重設測試資料」就恢復。"],
+["s4","h","按「新增學期」填開始和結束日期。往下設定週末能不能借還，以及國定假日、寒暑假等不開放的日期。","每學年記得新增學期，統計報表會用到。不開放的日期，借用人選不到。"],
+["s5","h","按「新增單位」加入系所或處室，也可以改名和排序。填上簡稱當別名，搜尋時就找得到。","改名後，以前的借用單仍然算在同一個單位。"],
+["s6","h","換系統名稱、標誌、顏色、中心資訊和頁尾，右邊會先預覽，按「儲存」才會生效。","這裡只影響網頁，紙本申請單的文字在另一頁改。標誌建議用去背的 PNG。"],
+["s7","h","設定密碼可以輸錯幾次、閒置多久自動登出，以及操作紀錄保留幾筆。","改完按下方的「儲存」。改錯了，可以馬上復原。"],
+["a7","h","在「今日總覽」的提醒按「查看並決定」，勾選後清除。","只拿掉電話，借用內容都留著。預設每 12 個月提醒一次，15 分鐘內可以復原。"],
+["s9","h","點選單左下角自己的頭像，選一個現成的，或自己組合髮型和衣服。","姓名和角色由最高管理員修改。"],
+["s12","h","第一次登入會用模擬資料帶你走一遍，之後可以從選單左下角再看。","打開「按鈕說明」後，按任何按鈕只會顯示用途，不會執行。"]]},XA=Object.values(X).flat();
+const G4=G.slice(0,4),card=x=>`<article class="${x[1]}" id="f-${x[0]}"><h3>${ft(x[0])[2]}</h3><p>${ft(x[0])[3]}</p><dl><dt>怎麼用</dt><dd>${x[2]}</dd><dt>注意</dt><dd>${x[3]}</dd></dl><div class="im"><img src="img/f-${x[0]}.webp" alt="系統畫面：${ft(x[0])[2]}" loading="lazy" decoding="async" ${x[0]==='n7'?'width="700" height="1400"':'width="1400" height="910"'}></div></article>`;
+$('gs').innerHTML=G4.map(g=>`<section class="gp" id="g-${g[0]}" style="--c:var(--g-${g[0]})"><h2><i></i>${g[1]}</h2><p>${g[5]}</p><div class="fc">${X[g[0]].map(card).join('')}</div></section>`).join('');
+$('sn').innerHTML=G4.map(g=>`<div data-k="${g[0]}" style="--c:var(--g-${g[0]})"><a class="gh" href="#g-${g[0]}">${g[1]}<em>${g.n}</em></a><div>${X[g[0]].map(x=>`<a href="#f-${x[0]}">${ft(x[0])[2]}</a>`).join('')}</div></div>`).join('');
+$('gj').innerHTML=G4.map(g=>`<a href="#g-${g[0]}">${g[1]}</a>`).join('');const pa=$('ln').firstElementChild,ar=Q('#gs article'),sa=Q('#sn div>div>a');let cur=-1;const link=()=>{if(innerWidth<=860)return;const o=$('feat').getBoundingClientRect();if(o.bottom<0||o.top>innerHeight)return;let i=0;ar.forEach((a,k)=>{const r=a.getBoundingClientRect();if(r.top<innerHeight*.42&&(k===0||r.top>ar[i].getBoundingClientRect().top+4))i=k});const hk=ar.findIndex(a=>'#'+a.id===location.hash);if(hk>=0&&Math.abs(ar[hk].getBoundingClientRect().top-ar[i].getBoundingClientRect().top)<4)i=hk;if(i!==cur){cur=i;sa.forEach((a,k)=>a.classList.toggle('on',k===i));const gk=ar[i].closest('.gp').id.slice(2);Q('#sn [data-k]').forEach(d=>d.classList.toggle('op',d.dataset.k===gk));$('ln').style.setProperty('--c',`var(--g-${gk})`)}const s=sa[i].getBoundingClientRect(),a=ar[i].getBoundingClientRect(),x1=s.right+3-o.left,y1=s.top+s.height/2-o.top,x2=ar[0].getBoundingClientRect().left-o.left,y2=Math.min(Math.max(a.top+54,110),a.bottom-30)-o.top;pa.setAttribute('d',`M${x1} ${y1} L${x2} ${y2}`)};addEventListener('scroll',link,{passive:true});addEventListener('resize',link);addEventListener('hashchange',link);link();
+}</script></body></html>
