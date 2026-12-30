@@ -2459,7 +2459,7 @@ PAGES.me = function () {
 var PERMX = [['home', '每天要處理的數量、檔期和可借台數'], ['loans', '今日總覽下方的清單，可以搜尋和打開每一張單', 'home'], ['phone', '沒勾選時電話會遮住一部分；待處理申請和取件時一定看得到', 'loans'], ['export', '清單右上角的匯出，內容包含姓名和電話', 'loans'],
   ['pending', '收到紙本後，按「立即借出」或「通過預約」'], ['pending_del', '刪除重複或不要的申請', 'pending'], ['booking', '幫到櫃台或打電話來的人建立預訂'], ['edit', '改借用人資料、期間和器材，或取消預訂'], ['pickup', '勾選借出的編號、點收歸還的器材'], ['abnormal', '點收時可以選「異常」並寫說明', 'pickup'], ['resolve', '異常處理完後結案'],
   ['items', '器材資料、照片、上架和各台的狀態'], ['tips', '器材頁的影片、文件和網站連結', 'items'], ['inventory', '查每一台在哪裡，直接改位置和狀態'], ['stats', '各學期的統計，可以列印和匯出'],
-  ['settings', '還包含器材管理裡的「加借配件」'], ['terms', '學期起訖、週末和不能借還的日子'], ['look', '系統名稱、Logo、顏色和申請頁最下方的內容']];
+  ['settings', '還包含器材管理裡的「加借配件」'], ['terms', '學期起訖、週末和不能借還的日子'], ['look', '系統名稱、Logo、顏色、申請頁網址和最下方的內容']];
 function testPanel(T) {
   if (!T) return '';
   var any = T.list.some(function (x) { return x.acc; });
@@ -2964,8 +2964,7 @@ PAGES.settings = function () {
   call('admSettings').then(function (d) {
     app.innerHTML = frame('');
     var v = {}; d.list.forEach(function (x) { v[x.key] = x; });
-    var groups = [['登入安全', '後台登入的保護', ['錯誤上限', '鎖定分鐘', '閒置登出分鐘']], ['借用人電話', '避免舊電話留太久', ['電話清理提醒']], ['操作紀錄', '誰在什麼時候改了什麼', ['操作紀錄保留筆數']]]
-      .concat(ME.can.look ? [] : [['中心資訊', '顯示在申請頁頁尾', ['中心名稱', '分機', '辦公室位置', '服務時間']], ['申請頁網址', '側邊選單「開啟申請頁」的網址', ['網頁網址']]]);
+    var groups = [['登入安全', '後台登入的保護', ['錯誤上限', '鎖定分鐘', '閒置登出分鐘']], ['借用人電話', '避免舊電話留太久', ['電話清理提醒']], ['操作紀錄', '誰在什麼時候改了什麼', ['操作紀錄保留筆數']]];
     setMain(head('安全與隱私', '', '') + '<div class="setg">' + groups.map(function (g) {
       return '<section class="panel"><h2>' + g[0] + ' <small>' + g[1] + '</small></h2><div class="pad" style="display:grid;gap:14px">' + g[2].map(function (k) { return setField(k, v[k]); }).join('') +
         (g[0] === '借用人電話' && ME.can.phone ? '<div><button type="button" class="btn sm" id="pcnow">查看現在有哪些舊電話</button></div>' : '') + '</div></section>'; }).join('') + '</div>');

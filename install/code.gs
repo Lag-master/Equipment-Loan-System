@@ -49,11 +49,11 @@ const PERMS = [
   ['export', '匯出借用紀錄（含個資）', '是', '否'],
   ['items', '器材管理', '是', '否'],
   ['terms', '學期設定、不開放借用日', '是', '否'],
-  ['settings', '公告、辦法章程、紙本申請單、申請單位、AI 選器材、安全與隱私', '是', '否'],
+  ['settings', '公告、辦法章程、紙本申請單、申請單位、AI 選器材、安全與隱私', '否', '否'],
   ['stats', '統計報表', '是', '否'],
   ['tips', '器材教學', '是', '否'],
   ['inventory', '盤點', '是', '是'],
-  ['look', '外觀設定、中心資訊、頁尾', '是', '否']
+  ['look', '外觀設定、中心資訊、頁尾', '否', '否']
 ];
 const SET_DEFS = [
   ['網頁網址', '', '部署後，把網頁應用程式網址（/exec 結尾）貼在這裡'],
@@ -74,7 +74,7 @@ const SET_DEFS = [
   ['錯誤上限', '5', '3～20：密碼連續輸錯幾次就暫停登入'],
   ['鎖定分鐘', '15', '1～120：暫停登入幾分鐘'],
   ['閒置登出分鐘', '60', '10～240：後台閒置多久自動登出'],
-  ['電話清理提醒', '12', '0～60 個月：每隔這麼久在今日總覽提醒一次，列出結案超過這段時間、還留著電話的借用單，要不要清除由管理者決定；填 0 就不提醒'],
+  ['電話清理提醒', '12', '0～60 個月：每隔這麼久在今日總覽提醒一次，列出結案超過這段時間、還留著電話的借用單，要不要清除由最高管理員決定；填 0 就不提醒'],
   ['操作紀錄保留筆數', '1000', '200～10000：試算表「操作紀錄」分頁只保留最近幾筆，更早的每天凌晨自動刪除'],
   ['系統名稱', '特殊器材借用系統', '外觀設定：顯示在頁首、瀏覽器分頁和登入頁'],
   ['主題色', '#B71939', '外觀設定：主要按鈕、借用清單數字、目前所在的分類'],
@@ -1229,7 +1229,7 @@ function admLoans(token, range) {
   return maskPhones_({ loans: rows, older: all.length - list.length, since: cut, today: today_(), canExport: !!me.can.export }, me, ['loans']);
 }
 
-/* 舊借用單的電話：定期提醒，由管理者決定要不要清除（只清電話，其他內容和統計不受影響） */
+/* 舊借用單的電話：定期提醒，由最高管理員決定要不要清除（只清電話，其他內容和統計不受影響） */
 const PHONE_GONE = '已清除';
 function phoneAdmin_(me) { return !!(me.can.settings && me.can.phone); }
 function oldPhoneMonths_() { return num_(getSettings_()['電話清理提醒'], 12) || 12; }
@@ -1674,6 +1674,7 @@ function admSettingsSave(token, map, base) {
     SET_DEFS.forEach(function (def) {
       const k = def[0];
       if (!Object.prototype.hasOwnProperty.call(map, k) || /^外觀設定/.test(def[2])) return;
+      if (INFO_KEYS.indexOf(k) >= 0 && !me.can.look) return;   // 中心資訊和申請頁網址，跟外觀設定用同一項權限
       // 「更多注意事項」一行一條，要保留換行
       let val = k === '更多注意事項' ? String(map[k] == null ? '' : map[k]).split(/\r?\n/).map(function (x) { return clip_(x, 500); }).filter(String).join('\n').slice(0, 3000) : k === '常用加借配件' ? exClean_(map[k]).join('、') : clip_(map[k], 500);
       if (SET_RANGE[k]) {
