@@ -1073,8 +1073,12 @@ function admReturn(token, id, d) {
 
 // 收了抵押證件、還沒還給借用人
 function depOwe_(r) { return !!r['抵押證件'] && r['抵押證件'] !== '無' && r['證件歸還'] !== '是'; }
-// 東西都還完後的狀態：有異常就是「歸還異常」
-function endState_(rets, extras) { return rets.some(function (r) { return !r.ok; }) || extras.some(function (x) { return (x.back || []).some(function (b) { return !b.ok; }); }) ? '歸還異常' : '已歸還'; }
+// 這一台點收時少了隨附配件，還沒補齊也還沒結案
+function accOwe_(x) { return !x.set && String(x.note || '').indexOf(OWE) >= 0; }
+// 借用單的狀態。以前少配件的單會直接存成「已歸還」，這裡一樣當成「歸還異常」，試算表的紀錄不用改
+function loanSt_(r) { return r['狀態'] === '已歸還' && String(r['歸還明細'] || '').indexOf(OWE) >= 0 && parseJ_(r['歸還明細'], []).some(accOwe_) ? '歸還異常' : r['狀態']; }
+// 東西都還完後的狀態：有損壞、遺失，或少了配件，就是「歸還異常」
+function endState_(rets, extras) { return rets.some(function (r) { return !r.ok || accOwe_(r); }) || extras.some(function (x) { return (x.back || []).some(function (b) { return !b.ok; }); }) ? '歸還異常' : '已歸還'; }
 
 // 後來補還了。what：acc 少的配件；dep 抵押證件（器材都還了、只差證件的單，這時才結案）
 function admLoanSettle(token, id, what) {
@@ -1084,14 +1088,15 @@ function admLoanSettle(token, id, what) {
     if (!acc && !dep) throw new Error('這張單沒有還沒還的' + (what === 'dep' ? '證件' : what === 'acc' ? '配件' : '配件或證件') + '，可能已經有人處理了。');
     const owe = o.owe.filter(function (x) { return x === OWE_DEP ? dep : acc; }), rets = parseJ_(row['歸還明細'], []);
     if (acc) {
-      rets.forEach(function (x) { if (!x.set && String(x.note || '').indexOf(OWE) >= 0) x.set = today_() + ' ' + me.name; });
+      rets.forEach(function (x) { if (accOwe_(x)) x.set = today_() + ' ' + me.name; });
       row['歸還明細'] = JSON.stringify(rets);
+      if (row['狀態'] === '歸還異常') row['狀態'] = endState_(rets, parseJ_(row['加借配件'], []));   // 沒有其他異常就結案
     }
     if (dep) { row['證件歸還'] = '是'; if (o.only) row['狀態'] = endState_(rets, parseJ_(row['加借配件'], [])); }
     row['更新時間'] = now_();
     put_(l.t, row);
     log_(me.name, '配件或證件補齊', row['單號'], owe.join('；'));
-    return { ok: true, undo: undoSave_(me, 'pickup', { loans: [{ before: before, after: snap_(row) }] }) };
+    return { ok: true, status: loanSt_(row), undo: undoSave_(me, 'pickup', { loans: [{ before: before, after: snap_(row) }] }) };
   });
 }
 
@@ -1099,8 +1104,11 @@ function admResolve(token, id) {
   const me = auth_(token, 'resolve');
   return withLock_(function () {
     const l = findLoan_(id);
-    if (l.row['狀態'] !== '歸還異常') throw new Error('只有「歸還異常」的單可以結案。');
+    if (loanSt_(l.row) !== '歸還異常') throw new Error('只有「歸還異常」的單可以結案。');
     if (depOwe_(l.row)) throw new Error('抵押證件還沒還給借用人，先按「證件已歸還」再結案。');
+    // 少的配件不再追（例如已賠償）：記下誰在哪天結案
+    const rets = parseJ_(l.row['歸還明細'], []);
+    if (rets.some(accOwe_)) { rets.forEach(function (x) { if (accOwe_(x)) { x.set = today_() + ' ' + me.name; x.fin = 1; } }); l.row['歸還明細'] = JSON.stringify(rets); }
     l.row['狀態'] = '已歸還'; l.row['更新時間'] = now_();
     put_(l.t, l.row);
     log_(me.name, '異常結案', l.row['單號'], '');
@@ -1218,7 +1226,7 @@ function admLoanRestore(token, id, force) {
 }
 
 // 還沒結案：預訂、借出中、部分歸還、歸還異常
-function openLoan_(r) { return ACTIVE.indexOf(r['狀態']) >= 0 || r['狀態'] === '歸還異常'; }
+function openLoan_(r) { return ACTIVE.indexOf(r['狀態']) >= 0 || loanSt_(r) === '歸還異常'; }
 const RECENT_MONTHS = 6;
 // 平常只傳近 6 個月和還沒結案的，資料再多也不會變慢；range 給 'all' 才傳全部
 function admLoans(token, range) {
@@ -2779,15 +2787,15 @@ function loanOut_(r) {
   // 最後一次點收的時間（器材或加借配件）
   const lastRet = extras.reduce(function (a, x) { return a.concat(x.back); }, rets.slice()).sort(function (a, b) { return String(a.at || '') < String(b.at || '') ? -1 : 1; }).pop() || {};
   // 已經點收、但配件或證件還沒還的，列出來提醒；按「已補齊」後就不再顯示
-  const owe = rets.filter(function (x) { return !x.set && String(x.note || '').indexOf(OWE) >= 0; }).map(function (x) { return x.u + ' 的配件：' + String(x.note).split(OWE).pop(); });
-  const oweAcc = owe.length > 0, st = r['狀態'];
+  const owe = rets.filter(accOwe_).map(function (x) { return x.u + ' 的配件：' + String(x.note).split(OWE).pop(); });
+  const oweAcc = owe.length > 0, st = loanSt_(r);
   // only：器材和加借配件都還了，只差證件，所以還沒結案
   const only = st === '部分歸還' && depOwe_(r) && outs.every(function (x) { return ret[x.u]; }) && extras.every(function (x) { return !x.left; });
   const oweDep = only || (['已歸還', '歸還異常'].indexOf(st) >= 0 && depOwe_(r));
   if (oweDep) owe.push(OWE_DEP);
   return {
     extras: extras, owe: owe, oweAcc: oweAcc, oweDep: oweDep, only: only,
-    id: r['單號'], status: r['狀態'], how: r['建立方式'], name: r['申請人'], dept: r['單位'], phone: r['電話'], place: r['使用地點'],
+    id: r['單號'], status: st, how: r['建立方式'], name: r['申請人'], dept: r['單位'], phone: r['電話'], place: r['使用地點'],
     start: d_(r['借用日']), end: d_(r['歸還日']), applyDate: d_(r['申請日']), items: parseJ_(r['器材'], []), summary: r['器材摘要'],
     ext: r['分機'], deposit: r['抵押證件'], outs: outs, outAt: r['借出時間'], outBy: r['借出同仁'], rets: rets,
     outUnits: outs.filter(function (x) { return !ret[x.u]; }).map(function (x) { return x.u; }),
@@ -3173,7 +3181,7 @@ function testSim_(depts) {
     [2, 1, { st: '部分歸還', a: wd(-4), b: wd(1), made: wd(-6), out: wd(-4), ret: wd(-1), some: true }],
     [1, 1, { st: '部分歸還', a: wd(-5), b: wd(-2), made: wd(-7), out: wd(-5), ret: wd(-2), dep: '學生證', keep: true }],
     [1, 1, { st: '歸還異常', a: wd(-7), b: wd(-3), made: wd(-9), out: wd(-7), ret: wd(-3), bad: '螢幕左下角有刮傷，已請借用人說明' }],
-    [1, 1, { st: '已歸還', a: wd(-6), b: wd(-2), made: wd(-8), out: wd(-6), ret: wd(-2), owe: '充電器' }],
+    [1, 1, { st: '歸還異常', a: wd(-6), b: wd(-2), made: wd(-8), out: wd(-6), ret: wd(-2), owe: '充電器' }],
     [1, 1, { st: '已取消', a: wd(2), b: wd(4), made: wd(-3), note: '活動改期。' }]
   ].map(function (x) { return function () { add(take(x[0], x[1]), x[2]); }; });
   open.forEach(function (f) { f(); });

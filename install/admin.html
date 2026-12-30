@@ -97,7 +97,7 @@ body{background:var(--soft)}
 .offtag{display:inline-block;margin-left:6px;font-size:11px;padding:0 6px;background:var(--danger);color:var(--on-danger)}
 .shelf{font-size:13px;font-weight:700;padding:3px 10px;border:1px solid var(--danger);color:var(--danger-t)}
 .shelf.on{border-color:var(--good);color:var(--good)}
-.oweb{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}.oweb>div{flex:1;min-width:220px}.oweb li{margin:2px 0}.oweb ul{margin:4px 0 0;padding-left:20px}.owet{display:inline-block;margin-top:4px;color:var(--danger-t);font-size:14px;white-space:nowrap}
+.oweb{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}.oweb>div{flex:1;min-width:220px}.oweb li{margin:2px 0}.oweb ul{margin:4px 0 0;padding-left:20px}.owet{display:inline-block;margin-top:4px;color:var(--danger-t);font-size:14px;max-width:11em;line-height:1.4}
 .offnote{margin:0;padding:10px 18px;background:var(--bad-bg);color:var(--danger-t);font-size:14px}
 .tform{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
 @media(max-width:640px){.tform{grid-template-columns:1fr}}
@@ -855,8 +855,8 @@ var HELPS = [
   '#exall|把目前篩選出來的借用單下載成檔案，可以用 Excel 打開。', '#exsel|只下載勾選的借用單。', '.chips [data-st]|只看這個狀態的借用單。', '[data-sort]|依這一欄排序，再按一次會反過來。', '#lsr|回到預設順序：最新建立的在最上面。', '#lclr,#pclr,#iclr,#aclr|把所有篩選條件清空。', '#bcancel|一次取消勾選的預訂。已經借出的不受影響。', '#bdel,#ldel|刪除借用紀錄。只有最高管理員能用，15 分鐘內可以復原。', '#lold|載入 6 個月以前、已經結案的紀錄。', '#pprev,#pnext|換頁。',
   '#lck,#pck,[data-sel]|勾選後可以一次處理好幾筆。', '#lall,#pall|選取目前篩選出來的全部。', '#lnone,#pnone|取消所有勾選。', '#lq|用單號、姓名、單位或器材找借用單。', '#lfrom_b,#lto_b|只看這段期間的借用單。', '#lcat|只看借了這一類器材的單。', '#lhow~button|分開看線上申請和代訂的單。', '#ldept|只看這個單位的單。',
   '#pq|輸入紙本上的姓名或電話，找出那筆申請。', '#pfrom_b|只看這天以後要借的申請。', '[data-mode="loan"][data-conv]|對方現在就要拿走：建立借用單，並打開取件頁。', '[data-mode="book"][data-conv]|紙本沒問題、之後才來拿：建立預訂，器材會保留。', '[data-prt],#reprint|再印一次紙本申請單。', '[data-del1],#pdel|刪除重複或不要的申請，可以復原。', '[data-nav="form"]|到「紙本申請單」修改繳交期限。',
-  '#edit|修改預訂的日期、器材和申請人。', '#cancel|取消這筆預訂，器材會放出來讓別人借。', '#einfo|修改申請人資料、期間和備註，已借出的器材不變。', '#restore|把已取消的單改回預訂。', '#resolve|異常處理完（修好或賠償）後結案。', '[data-unit]|勾選實際交給對方的那一台。', '[data-acc],[data-racc]|核對配件有沒有齊。少了就取消勾選。', '[data-exq]|加入這項配件，再按一次數量加 1。', '#exn,#exc,#exb|清單沒有的配件，自己輸入名稱和數量再加入。', '[data-exd]|調整這項配件的數量。', '[data-exx]|從這張單移除這項配件。', '[data-exgo]|到「加借配件」分頁修改這排按鈕。', '#signed|確認紙本已簽章，才能借出。', '#pdep~button|記錄有沒有收抵押證件。', '#dopick|完成借出，狀態會變成「借出中」。按錯可以馬上復原。',
-  '#rall|一次勾選或取消全部器材。', '#accall|把所有配件都勾成已點收。', '[data-ret]|有還的勾選；取消勾選代表這次沒還。', '[data-st]~[data-sv="ok"]|這一台狀況正常。', '[data-st]~[data-sv="bad"]|有損壞或缺少：要寫說明，那一台會標成維修中。', '[data-note]|選「異常」時，在這裡寫情況。', '#rd_b,#rtm|實際歸還的日期和時間，預設是現在。', '#rp,#rt|不是本人來還時，記錄歸還人。', '#rdep~button|記錄證件有沒有還給對方。', '#doret|完成點收。器材和證件都還了，這張單就結案。', '[data-settle="acc"]|少的配件後來補齊了，按這裡記錄。', '[data-settle="dep"]|把抵押證件還給借用人後按這裡。器材都還了就會結案。', '[data-exr] input,[data-exr] button|填這次歸還的數量和狀況。',
+  '#edit|修改預訂的日期、器材和申請人。', '#cancel|取消這筆預訂，器材會放出來讓別人借。', '#einfo|修改申請人資料、期間和備註，已借出的器材不變。', '#restore|把已取消的單改回預訂。', '#resolve|異常處理完（修好或賠償）後結案。少的配件也不再提醒。', '[data-unit]|勾選實際交給對方的那一台。', '[data-acc],[data-racc]|核對配件有沒有齊。少了就取消勾選。', '[data-exq]|加入這項配件，再按一次數量加 1。', '#exn,#exc,#exb|清單沒有的配件，自己輸入名稱和數量再加入。', '[data-exd]|調整這項配件的數量。', '[data-exx]|從這張單移除這項配件。', '[data-exgo]|到「加借配件」分頁修改這排按鈕。', '#signed|確認紙本已簽章，才能借出。', '#pdep~button|記錄有沒有收抵押證件。', '#dopick|完成借出，狀態會變成「借出中」。按錯可以馬上復原。',
+  '#rall|一次勾選或取消全部器材。', '#accall|把所有配件都勾成已點收。', '[data-ret]|有還的勾選；取消勾選代表這次沒還。', '[data-st]~[data-sv="ok"]|這一台狀況正常。', '[data-st]~[data-sv="bad"]|有損壞或缺少：要寫說明，那一台會標成維修中。', '[data-note]|選「異常」時，在這裡寫情況。', '#rd_b,#rtm|實際歸還的日期和時間，預設是現在。', '#rp,#rt|不是本人來還時，記錄歸還人。', '#rdep~button|記錄證件有沒有還給對方。', '#doret|完成點收。器材和證件都還了，這張單就結案。', '[data-settle="acc"]|少的配件後來補齊了，按這裡記錄。沒有其他異常就會結案。', '[data-settle="dep"]|把抵押證件還給借用人後按這裡。器材都還了就會結案。', '[data-exr] input,[data-exr] button|填這次歸還的數量和狀況。',
   '[data-mode]|切換月曆、週曆或甘特圖。', '#cprev,#cnext|看前一段或後一段時間。', '#ctoday|回到今天。', '#calbox [data-id]|打開這張借用單。', '#calall|取消反查，行事曆恢復顯示全部。', '#aa_b,#ab_b|要查詢的日期範圍。', '#aq|輸入器材名稱或代號，直接找某一項。', '[data-acat]|看這一類有哪些器材、還能借幾台。', '[data-ait]|看這項器材還剩幾台、被哪些單借走。', '#aback|回到上一層。', '#abook|帶著這段日期打開代訂頁。',
   '[data-itab=""]|回到器材清單。', '[data-itab="ex"]|設定取件時「加借配件」的快速按鈕。', '#inew|建立一項新器材。', '#iq|用名稱或代號找器材。', '#icat|只看這一類的器材。', '#many|一次上架、下架或刪除好幾項器材。', '#imoff,#imon,#imdel,#imend,#inone,#iall,[data-isel]|批次處理勾選的器材。', '[data-pick]|打開這項器材的資料。', '#tolist|回到上面的器材清單。', '#ishelf|下架後申請頁看不到、也借不到，資料都會保留。', '#idel|刪除這項器材。借過的器材不能刪，請改用下架。', '#uadd|加入這項器材的另一台。', '[data-uedit]|修改這一台的編號、狀態和備註。', '#e_code|器材的代號，建立後不能修改。', '#e_cat|這項器材屬於哪個設備分類。', '#e_name|申請頁顯示的名稱。', '#e_tag,#e_tagin,#tagadd,[data-tdel]|幫助搜尋的關鍵字。', '#e_acc,#accadd,[data-an],[data-aq],[data-adel]|每一台都會附的配件，取件和歸還時會逐項核對。', '#e_rel,.rel input|在器材頁推薦一起借的器材。', '#e_desc|申請頁上的器材說明。', '#e_order|數字小的排前面。', '#e_limit|每張申請單最多能借幾台，留空就不限制。', '#pfile|上傳器材照片，會自動縮小。', '[data-pcov]|用這張當封面。', '[data-pmv]|調整照片順序。', '[data-pdel]|刪除這張照片。',
   '[data-exn]|直接修改名稱，取件時的按鈕會跟著改。', '[data-exm]|調整按鈕的先後順序。', '[data-exd1]|從快速按鈕移除，不影響以前的借用單。', '#exnew,#exadd|輸入名稱後加入清單，用頓號可以一次加好幾項。', '[data-exty]|把這項常用配件加入清單。',
@@ -1098,6 +1098,12 @@ function head(title, right, crumb) {
   return (back ? '<div class="crumbs">' + crumb + '</div>' : '') + '<div class="ph1' + (crumb && !back ? ' hs' : '') + '"><h1>' + title + '</h1><span class="sp"></span>' + (right || '') + '</div>' + (crumb && !back ? '<p class="psub">' + crumb + '</p>' : '');
 }
 function badge(s) { return '<span class="badge b-' + esc(s) + '">' + esc(s) + '</span>'; }
+// 清單上的紅字：直接寫少了什麼
+function oweShort(l) {
+  var a = [], dep = false;
+  (l.owe || []).forEach(function (x) { var i = x.indexOf(' 的配件：'); if (i < 0) { dep = true; return; } x.slice(i + 5).split('、').forEach(function (y) { if (y && a.indexOf(y) < 0) a.push(y); }); });
+  return (a.length ? ['少：' + a.join('、')] : []).concat(dep ? ['證件還沒還'] : []);
+}
 function loanState(l, today) { return !l.only && (l.status === '借出中' || l.status === '部分歸還') && l.end < today ? '逾期' : l.status; }
 // 總清單的日期：今年的只寫月/日，其他年份加上年
 function fmtDay(d) { if (!d) return ''; return (d.slice(0, 4) === CAT.today.slice(0, 4) ? '' : d.slice(0, 4) + '/') + fmtMD(d) + '（' + WK[dObj(d).getDay()] + '）'; }
@@ -1420,8 +1426,8 @@ PAGES.loan = function (id) {
     if (l.status === '預訂' && ME.can.pickup) body = pickupHtml(l);
     else if ((l.status === '借出中' || l.status === '部分歸還') && !l.only && ME.can.pickup) body = returnHtml(l);
     body += historyHtml(l);
-    setMain(head(title, acts, '<a data-nav="' + (CUR.from || 'home') + '">‹ 返回</a>') + '<section class="panel">' + info + '</section>' + ((l.owe || []).length ? '<section class="panel" id="owe"><div class="offnote oweb"><div><b>' + (l.only && !l.oweAcc ? '證件還沒還' : '還有東西沒還') + (l.only ? '，先不結案' : '') + '</b><ul>' + l.owe.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' + (ME.can.pickup ? (l.oweAcc ? '<button class="btn sm" data-settle="acc">配件已補齊</button>' : '') + (l.oweDep ? '<button class="btn sm' + (l.only ? ' pri' : '') + '" data-settle="dep">證件已歸還' + (l.only ? '，結案' : '') + '</button>' : '') : '') + '</div></section>' : '') + body);
-    $$('[data-settle]').forEach(function (b) { b.onclick = function () { var re = function () { go('loan', l.id); }, w = b.dataset.settle; busy(b, true); saveWith({ done: w === 'acc' ? '已記錄 ' + l.id + ' 配件補齊' : l.only ? '證件已歸還，' + l.id + ' 已結案' : '已記錄 ' + l.id + ' 證件歸還', run: function () { return call('admLoanSettle', l.id, w); }, undo: undoOf, after: re, afterUndo: re, onError: function () { busy(b, false); } }); }; });
+    setMain(head(title, acts, '<a data-nav="' + (CUR.from || 'home') + '">‹ 返回</a>') + '<section class="panel">' + info + '</section>' + ((l.owe || []).length ? '<section class="panel" id="owe"><div class="offnote oweb"><div><b>' + (l.only && !l.oweAcc ? '證件還沒還' : '還有東西沒還') + (l.only ? '，先不結案' : '') + '</b><ul>' + l.owe.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' + (ME.can.pickup ? (l.oweAcc ? '<button class="btn sm" data-settle="acc">配件已補齊</button>' : '') + (l.oweDep ? '<button class="btn sm' + (l.only ? ' pri' : '') + '" data-settle="dep">證件已歸還' + (l.only && !l.oweAcc ? '，結案' : '') + '</button>' : '') : '') + '</div></section>' : '') + body);
+    $$('[data-settle]').forEach(function (b) { b.onclick = function () { var re = function () { go('loan', l.id); }, w = b.dataset.settle; busy(b, true); var more = l.rets.some(function (x) { return !x.ok; }) || (l.extras || []).some(function (x) { return x.back.some(function (y) { return !y.ok; }); }); saveWith({ done: w === 'acc' ? (l.status === '歸還異常' && !more ? '配件已補齊，' + l.id + ' 已結案' : '已記錄 ' + l.id + ' 配件補齊') : l.only && !l.oweAcc && !more ? '證件已歸還，' + l.id + ' 已結案' : '已記錄 ' + l.id + ' 證件歸還', run: function () { return call('admLoanSettle', l.id, w); }, undo: undoOf, after: re, afterUndo: re, onError: function () { busy(b, false); } }); }; });
     if ($('#ldel')) $('#ldel').onclick = function () { delLoans([l.id], function () { go('home'); }); };
     $('#reprint').onclick = function () {
       showPrint({ applyDate: l.applyDate, term: l.term, name: l.name, dept: l.dept, phone: l.phone, place: l.place, start: l.start, end: l.end, ext: l.ext,
@@ -1441,7 +1447,7 @@ PAGES.loan = function (id) {
         after: function () { go('loan', l.id); }, afterUndo: function () { go('loan', l.id); } });
     };
     if ($('#resolve')) $('#resolve').onclick = function () {
-      confirmBox('異常結案', '確定這張單的異常已處理完畢（例如已維修或完成賠償）？\n器材的維修狀態請到「器材管理」修改。', '結案').then(function (ok) {
+      confirmBox('異常結案', '確定這張單的異常已處理完畢（例如已維修或完成賠償）？\n' + (l.oweAcc ? '少的配件會記錄成「已結案」，之後不再提醒。如果配件已經還了，請改按「配件已補齊」。\n' : '') + '器材的維修狀態請到「器材管理」修改。', '結案').then(function (ok) {
         if (ok) call('admResolve', l.id).then(function () { toast('已結案'); go('loan', l.id); }).catch(fail);
       });
     };
@@ -1667,7 +1673,7 @@ function bindReturn(l) {
     var b = this, dd = { items: items, extras: exs, date: $('#rd').value, time: $('#rtm').value, returner: $('#rp').value, tel: $('#rt').value, depositBack: $('#rdep') ? $('#rdep').checked : false };
     var all = allBack(exs), acc = owe.length > 0, noDep = all && $('#rdep') && !dd.depositBack;
     if (noDep) owe.push('抵押證件還沒還給借用人');
-    (owe.length ? confirmBox('有東西還沒還', owe.join('\n') + '\n\n' + (noDep ? '證件還沒還，完成點收後先不結案。把證件還給借用人後，再按「證件已歸還」。' : all ? '完成後會結案。' : '其他器材會照常點收。') + (acc ? '\n少的配件會用紅字留在這張單上，補齊後再按「配件已補齊」。' : ''), '仍要完成點收') : Promise.resolve(true)).then(function (ok) { if (!ok) return; busy(b, true);
+    (owe.length ? confirmBox('有東西還沒還', owe.join('\n') + '\n\n' + (noDep ? '證件還沒還，完成點收後先不結案。把證件還給借用人後，再按「證件已歸還」。' : all ? '完成後這張單會列在「異常」。' : '其他器材會照常點收。') + (acc ? '\n配件補齊後，再按「配件已補齊」。' : ''), '仍要完成點收') : Promise.resolve(true)).then(function (ok) { if (!ok) return; busy(b, true);
     saveWith({ wait: '即將點收 ' + items.length + ' 台（' + l.id + '）…', done: '已點收' + (items.length ? ' ' + items.length + ' 台' : '') + (exs.length ? (items.length ? '、' : '') + '加借配件 ' + exs.length + ' 種' : ''),
       run: function () { return call('admReturn', l.id, dd); }, undo: undoOf,
       after: function (r) { go('loan', l.id); if (r.hit && r.hit.length) dialog('有 ' + r.hit.length + ' 張單會借不到', '<p style="margin:0;white-space:pre-line">' + esc('異常的器材已經改成「維修中」。\n\n' + hitLines(r.hit) + '\n\n' + HIT_U) + '</p>', [{ label: '知道了', cls: 'dark', value: true }]); }, afterUndo: function () { go('loan', l.id); },
@@ -1680,7 +1686,7 @@ function historyHtml(l) {
   else rows = l.outs.map(function (o) {
     var r = l.rets.filter(function (x) { return x.u === o.u; })[0];
     return '<tr><td>' + esc((l.itemInfo[o.c] || {}).name || o.c) + '</td><td>' + esc(o.u) + '</td><td>' + esc((o.acc || []).join('、') || '無') + '</td><td>' +
-      (r ? (r.ok ? '已歸還 ' + fmtMD(r.date) + (r.time ? ' ' + esc(r.time) : '') + (r.note ? '<br><span style="' + (/未歸還配件：/.test(r.note) && !r.set ? 'color:var(--danger-t)' : '') + '">' + esc(r.note) + (r.set && /未歸還配件：/.test(r.note) ? '（' + esc(r.set) + ' 補齊）' : '') + '</span>' : '') : '<span style="color:var(--danger-t)">異常：' + esc(r.note) + '</span><br><span class="muted" style="font-size:12px">' + fmtMD(r.date) + (r.time ? ' ' + esc(r.time) : '') + '</span>') + '<br><span class="muted" style="font-size:12px">收件 ' + esc(r.by) + '</span>' : '<b>借出中</b>') + '</td></tr>';
+      (r ? (r.ok ? '已歸還 ' + fmtMD(r.date) + (r.time ? ' ' + esc(r.time) : '') + (r.note ? '<br><span style="' + (/未歸還配件：/.test(r.note) && !r.set ? 'color:var(--danger-t)' : '') + '">' + esc(r.note) + (r.set && /未歸還配件：/.test(r.note) ? '（' + esc(r.set) + (r.fin ? ' 結案）' : ' 補齊）') : '') + '</span>' : '') : '<span style="color:var(--danger-t)">異常：' + esc(r.note) + (r.set && /未歸還配件：/.test(r.note) ? '（配件 ' + esc(r.set) + (r.fin ? ' 結案）' : ' 補齊）') : '') + '</span><br><span class="muted" style="font-size:12px">' + fmtMD(r.date) + (r.time ? ' ' + esc(r.time) : '') + '</span>') + '<br><span class="muted" style="font-size:12px">收件 ' + esc(r.by) + '</span>' : '<b>借出中</b>') + '</td></tr>';
   });
   return '<section class="panel"><h2>器材明細</h2><div class="scroll"><table class="t"><thead><tr><th>器材</th><th>' + (l.outs.length ? '編號' : '數量') + '</th>' + (l.outs.length ? '<th>附帶配件</th><th>狀態</th>' : '<th colspan="3"></th>') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
     ((l.extras || []).length ? '<h2 style="border-top:1px solid var(--line)">加借配件</h2><div class="scroll"><table class="t"><thead><tr><th>配件</th><th>數量</th><th>狀態</th></tr></thead><tbody>' + l.extras.map(function (x) {
@@ -1732,7 +1738,7 @@ function loanList(d, box) {
     var isSuper = ME.role === '最高管理員';
     var catOf = {}; CAT.items.forEach(function (x) { catOf[x.code] = x.cat; });
     d.loans.forEach(function (l) { l.st = loanState(l, d.today); l.units = l.outs.map(function (o) { return o.u; }).join(' '); l.wait = l.status === '預訂' && l.start <= d.today; });
-    // 條件：未提領＝預訂（含逾期提領）；未歸還＝借出中、逾期、部分歸還；異常＝歸還時發現損壞（歸還異常）
+    // 條件：未提領＝預訂（含逾期提領）；未歸還＝借出中、逾期、部分歸還；異常＝歸還時發現損壞或少配件（歸還異常）
     function match(l, st) {
       if (st === '全部') return true;
       if (st === '未提領') return l.status === '預訂';
@@ -1803,7 +1809,7 @@ function loanList(d, box) {
           (d.canExport ? '<button class="btn sm" id="exsel">匯出所選</button>' : '') + (ME.can.edit && d.loans.some(function (l) { return sel[l.id] && l.status === '預訂'; }) ? '<button class="btn sm pri" id="bcancel">批次取消預訂</button>' : '') + (isSuper ? '<button class="btn sm" id="bdel" style="color:var(--danger-t)">刪除所選</button>' : '') + '</div>' : '') +
         (shown.length ? '<div class="scroll"><table class="t"><thead><tr><th class="ck"><input type="checkbox" id="lck" aria-label="全選這頁" ' + (allOn ? 'checked' : '') + '></th>' + th('id', '單號') + th('st', '狀態') + th('name', '借用人／單位') + th('summary', '器材') + th('start', '借用日') + th('end', '歸還日') + th('how', '建立方式') + '<th>' + (F.sk ? '<button class="link" id="lsr" style="font-size:12px">恢復預設排序</button>' : '') + '</th></tr></thead><tbody>' +
           shown.map(function (l) {
-            return '<tr class="' + (sel[l.id] ? 'sel' : '') + (l.st === '逾期' ? ' r-over' : l.wait ? ' r-wait' : '') + '"><td class="ck"><input type="checkbox" data-sel="' + esc(l.id) + '" ' + (sel[l.id] ? 'checked' : '') + ' aria-label="選取 ' + esc(l.id) + '"></td><td class="num">' + esc(l.id) + '</td><td>' + badge(l.st) + ((l.owe || []).length ? '<br><span class="owet" title="' + esc(l.owe.join('；')) + '">' + (l.only ? '證件還沒還' : '有東西沒還') + '</span>' : '') + '</td>' +
+            return '<tr class="' + (sel[l.id] ? 'sel' : '') + (l.st === '逾期' ? ' r-over' : l.wait ? ' r-wait' : '') + '"><td class="ck"><input type="checkbox" data-sel="' + esc(l.id) + '" ' + (sel[l.id] ? 'checked' : '') + ' aria-label="選取 ' + esc(l.id) + '"></td><td class="num">' + esc(l.id) + '</td><td>' + badge(l.st) + ((l.owe || []).length ? '<br><span class="owet" title="' + esc(l.owe.join('；')) + '">' + oweShort(l).map(esc).join('<br>') + '</span>' : '') + '</td>' +
               '<td><b>' + esc(l.name) + '</b><br><span class="muted" style="font-size:12px">' + esc(l.dept) + '</span></td><td>' + esc(l.summary) + ((l.extras || []).length ? '<div class="muted" style="font-size:12px">加借：' + esc(l.extras.map(function (x) { return x.n + '×' + x.q; }).join('、')) + (l.outs.length && !l.outUnits.length && l.extras.some(function (x) { return x.left; }) ? '（配件還沒還完）' : '') + '</div>' : '') + (l.note ? '<div class="anote">備註：' + esc(l.note) + '</div>' : '') + '</td><td class="num">' + fmtDay(l.start) + '</td><td class="num">' + fmtDay(l.end) + '</td><td>' + esc(l.how === '代填' ? '代訂' : l.how) + '</td><td><a data-loan="' + esc(l.id) + '">查看</a></td></tr>';
           }).join('') + '</tbody></table></div>' : '<p class="empty">沒有符合條件的借用單。</p>') +
         (d.older ? '<div class="lolder"><span>目前只列出近 6 個月和還沒結案的借用單，另有 ' + d.older + ' 張更早的。</span><button class="btn sm" id="lold">載入更早的紀錄</button></div>' : '') +
