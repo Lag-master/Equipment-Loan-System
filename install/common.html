@@ -453,7 +453,19 @@ h1[tabindex="-1"],h2[tabindex="-1"]{outline:0}
 .cbar2{padding-left:0;padding-right:0}.citem .cck{padding-left:0}.citem.sel{box-shadow:-10px 0 0 var(--pre),10px 0 0 var(--pre)}
 .fmap .end{position:relative;border-top:0}.fmap .end::before{content:"";position:absolute;top:0;left:24px;right:24px;border-top:1px solid rgba(255,255,255,.28)}
 @media(min-width:1430px){.fmap .end{padding-right:24px}}
-.mega .mth{display:flex;align-items:center;gap:12px;padding-top:16px;font-size:15px}.mega .mrp{margin-top:16px}.mega .mrp .pill{display:inline-flex}
+/* 手機選單：最上面兩顆按鈕＋收合的分類，每一行同高 */
+.mgrp summary{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-size:16px;font-weight:500;line-height:1.4;text-align:left;cursor:pointer}
+.mbtns{display:flex;gap:10px;padding:8px 0 18px}.mbtns:empty{display:none}
+.mrow{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 6px;border:1px solid var(--field);border-radius:24px;background:none;color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .15s,transform .12s ease-out}.mrow svg{flex:none;width:20px;height:20px}
+.mgrp{border-top:1px solid var(--line)}.mgrp summary{justify-content:space-between;font-weight:700;list-style:none}.mgrp summary::-webkit-details-marker{display:none}.mgrp summary svg{flex:none;width:14px;height:14px;margin-right:2px;transition:transform .16s ease-out}.mgrp[open] summary svg{transform:rotate(180deg)}
+.mrow:active,.mgrp summary:active{background:var(--soft)}.mrow:active{transform:scale(.97)}.mrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.mgrp summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.mgrp ul{list-style:none;margin:0;padding:0 0 12px}.mgrp li button,.mgrp li a{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 0 8px 14px;border:0;background:none;color:var(--ink2);font-size:16px;line-height:1.45;text-align:left}.mgrp li small{flex:none;color:var(--muted)}.mgrp li [aria-current]{color:var(--accent-t);font-weight:700}
+.mgrp .mct{padding:0 0 14px 14px}.mgrp .mct p{margin:0;padding:5px 0;color:var(--ink2);font-size:16px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.mgrp summary svg,.mrow{transition:none}.mrow:active{transform:none}}
+@media(max-width:900px){body:has(.nxhd.open) #totop{opacity:0;visibility:hidden}.fcol.site{grid-column:1/-1}}
+/* 版權文字只在空格處換行 */
+.fmap .end>span{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:640px){.fmap .end{padding-right:68px}.nx #submit .bt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}.nx #submit .en{margin:0;font-size:14px;white-space:nowrap}.nx #submit{gap:12px;min-height:60px!important}}
 @media(max-width:800px){.nx .detail{grid-template-columns:minmax(0,1fr);gap:20px}.nx .dinfo{padding-top:0}.nx .dinfo>*{order:0!important}.nx .detail h1{font-size:26px;margin:6px 0 10px}.nx .dqty{margin-bottom:14px}.nx .dinfo>.dacc{margin-top:4px}}
 @media(max-width:640px){.fmap .end::before{left:16px;right:16px}.ctiles{margin:7px -16px 20px;padding:3px 16px;scroll-padding:16px}}
 /* 選日期：按鈕列不再浮在日期上；畫面矮的時候日期自動縮小，又寬又矮時改成左右兩欄 */
@@ -576,8 +588,8 @@ function footInfo(s, F) {
 }
 // o：s＝中心資訊、foot、cat／help＝各欄的項目、logo＝Logo 圖片、look
 function footHtml(o) {
-  var F = footCfg(o.foot), n = 0, h = '', P = { cat: o.cat, help: o.help, site: F.links.filter(function (x) { return /^https?:\/\//i.test(x[1]); }).map(function (x) { return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + ' ↗</a></li>'; }).join('') };
-  ['cat', 'help', 'site'].forEach(function (k) { if (F.on[k] && P[k]) { n++; h += '<div class="fcol"><h2>' + esc(F.t[k]) + '</h2><ul>' + P[k] + '</ul></div>'; } });
+  var F = footCfg(o.foot), n = 0, h = '', P = { cat: o.cat, help: o.help, site: F.links.filter(function (x) { return /^https?:\/\//i.test(x[1]); }).map(function (x) { return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + '\u00a0↗</a></li>'; }).join('') };
+  ['cat', 'help', 'site'].forEach(function (k) { if (F.on[k] && P[k]) { n++; h += '<div class="fcol ' + k + '"><h2>' + esc(F.t[k]) + '</h2><ul>' + P[k] + '</ul></div>'; } });
   if (F.on.me) h += '<div class="fcol me"><span class="lgc' + (o.look.logoDark ? ' dk' + (/^#f/i.test(Theme.onColor(o.look.accent)) ? ' inv' : '') : '') + '">' + o.logo + '</span>' + footInfo(o.s, F) + '</div>';
   return '<footer class="fmap">' + (h ? '<nav class="wrap cols' + (F.on.me ? '' : ' nome') + '" style="--n:' + Math.max(1, n) + '" aria-label="網站地圖">' + h + '</nav>' : '') +
     '<div class="wrap end"><span>' + esc(F.end || o.s['中心名稱']) + '</span></div></footer>';
@@ -946,12 +958,13 @@ function datePick(o) { return rangePick(Object.assign({}, o, { one: true, start:
 
 /* 深淺色切換（外觀設定是「自動」時，每個人可以在頁面上自己選） */
 // 三段：淺色（太陽）→ 跟隨裝置（圓圈 A，預設）→ 深色（月亮），按一下換下一段。kind：hd 申請頁頁首、row 手機選單、sd 後台選單
-var THM = { '淺色': ['自動', '淺色'], '自動': ['深色', '跟隨裝置'], '深色': ['淺色', '深色'] };
+var THM = { '淺色': ['自動', '關閉'], '自動': ['深色', '跟隨裝置'], '深色': ['淺色', '開啟'] };
 function themeBtn(kind) {
   if ((LOOK.mode || '自動') !== '自動') return '';
-  var p = Theme.pref(), k = kind || 'hd', tip = '畫面明暗：' + THM[p][1] + '。按一下改成' + THM[THM[p][0]][1];
+  var p = Theme.pref(), k = kind || 'hd', tip = '深色模式：' + THM[p][1] + '。按一下改成' + THM[THM[p][0]][1];
   var ic = p === '自動' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.4 16.4L12 7.4l3.6 9M9.7 13.4h4.6"/></svg>' : p === '深色' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>';
-  return '<button type="button" class="thb ' + k + (k === 'hd' ? ' thmi' : '') + '" data-theme-sw="' + p + '" data-theme-ui="' + k + '" title="' + tip + '" aria-label="' + tip + '">' + ic + (k === 'row' ? '<span>' + (p === '自動' ? '跟隨裝置' : p + '模式') + '</span>' : '') + '</button>';
+  if (k === 'row') return '<button type="button" class="mrow" data-theme-sw="' + p + '" data-theme-ui="row" aria-label="' + tip + '">' + ic + '<span>深色模式</span></button>';
+  return '<button type="button" class="thb ' + k + (k === 'hd' ? ' thmi' : '') + '" data-theme-sw="' + p + '" data-theme-ui="' + k + '" title="' + tip + '" aria-label="' + tip + '">' + ic + '</button>';
 }
 function themeRedraw() {
   var a = document.activeElement, at = a && a.matches && a.matches('[data-theme-ui]') ? $$('[data-theme-ui]').indexOf(a) : -1;
@@ -1005,7 +1018,7 @@ function themeSet(p, el) {
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-theme-sw]'); if (!b) return;
   var p = THM[Theme.pref()][0]; themeSet(p, b);
-  toast(p === '自動' ? '已改成 AUTO：跟隨裝置的明暗設定' : '已固定為' + p + '模式');
+  toast(p === '自動' ? '深色模式：跟隨裝置的設定' : p === '深色' ? '已開啟深色模式' : '已關閉深色模式');
 });
 // 裝置切換深淺色時，按鈕也要更新
 try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(themeRedraw, 0); }); } catch (e) {}
@@ -1567,13 +1580,21 @@ function Shop(opt) {
     var items = '<div class="mcats">' + [['全部', '全部器材', C.items.length]].concat(cs.map(function (c) { return [c, c, catItems(c).length]; })).map(function (x) {
       return '<button data-cat="' + esc(x[0]) + '"' + (S.view === 'list' && S.cat === x[0] ? ' aria-current="true"' : '') + '><b>' + esc(x[1]) + '</b><small>' + x[2] + ' 項</small></button>'; }).join('') + '</div>';
     var news = (C.news || []).slice(0, 4), g = [['借用規定', guideLinks().filter(function (x) { return !/教學|導覽/.test(x[1]); })], ['使用幫助', guideLinks().filter(function (x) { return /教學|導覽/.test(x[1]); })]];
+    if (k === 'all') {   // 手機：深色模式、重印申請單在最上面；分類先收合，一次只展開一組
+      var grp = function (t, h) { return h ? '<details class="mgrp" name="mgrp"><summary>' + t + DOWN + '</summary>' + h + '</details>' : ''; }, ul = function (h) { return h ? '<ul>' + h + '</ul>' : ''; };
+      var cat = function (v, t, n) { return '<li><button data-cat="' + esc(v) + '"' + (S.view === 'list' && S.cat === v ? ' aria-current="true"' : '') + '><span>' + esc(t) + '</span><small>' + n + ' 項</small></button></li>'; };
+      return '<div class="mbtns">' + themeBtn('row') + (opt.reprint ? '<button type="button" class="mrow" data-act="reprint">' + ICON.print + '<span>重印申請單</span></button>' : '') + '</div>' +
+        grp('找器材', ul(cat('全部', '全部器材', C.items.length) + cs.map(function (c) { return cat(c, c, catItems(c).length); }).join(''))) +
+        g.map(function (x) { return grp(x[0], ul(x[1].map(function (y) { return li(y[0], y[1]); }).join('') + (x[0] === '使用幫助' && aiUrl() ? '<li><a href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">問 AI 怎麼選器材 ↗</a></li>' : ''))); }).join('') +
+        grp('公告', ul(news.map(function (x) { return li('data-news="' + esc(x.id) + '"', x.title); }).join(''))) + grp('中心資訊', contact() ? '<div class="mct">' + contact() + '</div>' : '');
+    }
     var cols = 0, guide = g.map(function (x) {
         var ai = x[0] === '使用幫助' && aiUrl() ? '<li><a href="' + esc(aiUrl()) + '" target="_blank" rel="noopener noreferrer">問 AI 怎麼選器材 ↗</a></li>' : '', l = x[1].map(function (y) { return li(y[0], y[1]); }).join('') + ai;
         if (l) cols++; return l ? '<div class="mcol"><h3>' + x[0] + '</h3><ul>' + l + '</ul></div>' : ''; }).join('') +
       (news.length ? '<div class="mcol"><h3>公告</h3><ul>' + news.map(function (x) { return li('data-news="' + esc(x.id) + '"', x.title); }).join('') + '</ul></div>' : '') +
       (contact() ? '<div class="mcol"><h3>中心資訊</h3>' + contact() + '</div>' : '');
     guide = '<div class="mcols" style="--n:' + (cols + (news.length ? 1 : 0) + (contact() ? 1 : 0)) + '">' + guide + '</div>';
-    return k === 'all' ? items + (opt.reprint ? '<div class="mrp"><button class="pill ln" data-act="reprint">重印申請單</button></div>' : '') + '<div style="height:18px"></div>' + guide + '<div class="mth"><span>畫面明暗</span>' + themeBtn('row') + '</div>' : k === 'items' ? items : guide;
+    return k === 'items' ? items : guide;
   }
   var Menu = { k: '', at: 0,
     open: function (k, focus) {
@@ -1587,7 +1608,7 @@ function Shop(opt) {
       var q = focus && $('.mcats button', m); if (q) q.focus();
     },
     close: function () { clearTimeout(Menu.t); if (!Menu.k) return; Menu.k = ''; var m = $('#mega', root), d = $('.nxdim', root), h = $('.nxhd', root); if (m) m.remove(); if (d) d.remove(); if (h) { h.classList.remove('open'); $$('[data-menu]', h).forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); } },
-    leave: function () { clearTimeout(Menu.t); Menu.t = setTimeout(function () { Menu.close(); }, 260); }
+    leave: function () { clearTimeout(Menu.t); if (Menu.k === 'all') return; Menu.t = setTimeout(function () { Menu.close(); }, 260); }
   };
   // 頁首的放大鏡：在原位置往左展開輸入，下方直接列出符合的器材；按 Enter 才換到清單
   var HS = { on: false, q: '', w: 356,
@@ -1958,7 +1979,7 @@ function Shop(opt) {
       (opt.staff ? '' : '<div class="rules"><b>注意事項' + en('Terms') + '</b><ol>' + allNotes(s).map(noteLi).join('') + '</ol>' + (C.rule ? '<button type="button" class="link" data-act="rulepop">看「' + esc(C.rule.title) + '」全文</button>' : '') + '</div>' +
         '<label class="check"><input type="checkbox" id="agree"' + (f.agree ? ' checked' : '') + '><span>我已閱讀並同意注意事項' + en('I have read and agree to the terms.') + '</span></label>') +
       '<div id="ferr" role="alert" style="color:var(--danger-t);font-size:14px"></div>' +
-      '<button class="btn pri" id="submit" style="min-height:52px;font-size:17px">' + ICON.print + esc(opt.submitLabel || '送出並列印申請單') + en('Submit & print') + '</button>' +
+      '<button class="btn pri" id="submit" style="min-height:52px;font-size:17px">' + ICON.print + '<span class="bt">' + esc(opt.submitLabel || '送出並列印申請單') + en('Submit & print') + '</span></button>' +
       (opt.extraButtons || '') + '</div></section></div></main>';
   }
   // 聯絡電話：勾「校內分機」→ 自動帶入學校總機前段，只要填 4 位數；不勾 → 填手機或市話
@@ -2157,6 +2178,7 @@ function Shop(opt) {
     if (d.act === 'hsall') return HS.all();
     if (HS.on && t.closest('.hsp') && d.open) { if (S.view === 'cart') readForm(); HS.on = false; }
     if (d.sub) { var sx = S.cart.findIndex(function (x) { return x.c === d.sub; }); if (sx >= 0) { if (S.cart[sx].q > 1) S.cart[sx].q--; else S.cart.splice(sx, 1); save(); redraw(); } return; }
+    if (d.themeSw && Menu.k) return;   // 在選單裡切換深色模式時，選單留著
     if (NX && Menu.k) Menu.close();
     S.back = !!t.closest('.crumb,.goback');
     if (d.go) { if (S.view === 'cart') readForm(); if (d.go === 'list' && opt.onHome && S.view === 'list') return opt.onHome(); go(d.go); }
